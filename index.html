@@ -594,6 +594,12 @@ th{font-weight:600}
 h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
 @media (max-width:900px){.bgfile{height:36px} #bgTable input.bgp{height:36px;font-size:16px;width:104px} #bgTable select.bgg{height:36px;font-size:16px} .bgact button{flex:1 1 auto}}
 @media (min-width:901px){#pTiles{grid-template-columns:repeat(auto-fit,minmax(205px,1fr))}#pTiles .tile .v{white-space:normal;overflow-wrap:break-word}}
+.smr-review {margin: 0 0 16px; min-width: 0}
+.smr-review label {display: grid; gap: 5px; margin: 10px 0; max-width: 420px}
+.smr-review input, .smr-review select {max-width: 100%; min-width: 0; font-size: 16px}
+.smr-review table {min-width: 0; width: 100%}
+.smr-review th, .smr-review td {white-space: normal; overflow-wrap: anywhere}
+.smr-review summary {cursor: pointer; padding: 10px 0}
 /*/PLUS-CSS*/
 </style></head><body>
 
@@ -1558,6 +1564,7 @@ const TOOL_LABEL={foreman:["Мой день",'<svg viewBox="0 0 24 24"><circle c
 let ROLE="director";
 function setRole(r){
   ROLE=r; const R=ROLES[r];
+  document.querySelectorAll("[data-pilot-boss]").forEach(el=>el.hidden=!["director","pto"].includes(r));
   document.getElementById("whoName").firstChild.textContent=R.name; document.getElementById("whoRole").textContent=R.role;
   const nav=document.getElementById("nav");
   // пункты ролевых экранов добавляем в начало, остальные показываем/прячем
@@ -2458,6 +2465,213 @@ function bgInit(){const $=id=>document.getElementById(id);if(!$("bgFile"))return
   $("bgXls").addEventListener("click",()=>{const out=XLSX.write(bgBook(),{bookType:"xlsx",type:"array"});saveFile("Предбюджет_"+BG.name.replace(/\.[a-z]+$/i,"").replace(/[^\wа-яё]+/gi,"_").slice(0,40)+".xlsx",new Blob([out],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));BG.log.push("Выгружен файл Excel: листы «Сводный расчет», «материалы» (итоги формулами), «Проверка».");bgRender()});
   $("bgKeep").addEventListener("click",()=>{const R=BG.rows.filter(r=>!r.off&&r.pm>0);R.forEach(r=>BG_STORE.push([[r.name,r.mark].filter(Boolean).join(" "),r.pm,r.pj||0,"предбюджет «"+BG.name.slice(0,40)+"»","2026-11-12"]));BG_STORE=BG_STORE.slice(-3000);bgSave();BG.log.push(`Цены ${R.length} позиций сохранены в свою базу — будут предлагаться в следующих предбюджетах.`);bgRender();toast("Сохранено в базу цен",R.length+" позиций")});
   ["bgF","bgS"].forEach(i=>$(i).addEventListener("change",bgTable));$("bgQ").addEventListener("input",bgTable)}
+// Сверка трёх форм АСТЭКС. Значения читаются из выбранных книг только в браузере.
+function compareKsBooks(books) {
+  const norm = v => String(v ?? "").trim().toLowerCase().replace(/\s+/g," ");
+  const fail = message => { throw new Error(message) };
+  const value = (sheet,address) => sheet[address]?.v;
+  const number = v => typeof v === "number" && Number.isFinite(v);
+  const cents = v => Math.round(v * 100);
+  const forms = {};
+  for (const book of books) {
+    const found = [];
+    for (const name of book.SheetNames) {
+      const s = book.Sheets[name];
+      if (/форма № кс-6а/i.test(norm(value(s,"J4")))) found.push(["journal",s]);
+      if (norm(value(s,"E28")) === "акт" && /кс-2/i.test(norm(value(s,"M5")))) found.push(["act",s]);
+      if (/форма № кс-3/i.test(norm(value(s,"A5")))) found.push(["cert",s]);
+    }
+    if (found.length !== 1 || forms[found[0][0]]) fail("Выберите три разные книги в формате АСТЭКС: КС-6а, КС-2 и КС-3.");
+    forms[found[0][0]] = found[0][1];
+  }
+  const {journal,act,cert} = forms;
+  if (!journal || !act || !cert) fail("Для проверки нужны все три формы.");
+  function same(values, message) {
+    if (!norm(values[0]) || !values.every(v => norm(v) === norm(values[0]))) fail(message);
+  }
+  same([value(act,"L22"),value(cert,"M22"),value(journal,"M19")],"В формах различаются договоры или отсутствует номер договора.");
+  const address = v => norm(v).replace(/\.+$/, "");
+  same([value(act,"D17"),value(cert,"D17"),value(journal,"C13")].map(address),"Проверьте стройку в трёх формах.");
+  const object=address(value(act,"D19")), journalObject=address(value(journal,"C15"));
+  same([object,address(value(cert,"D19"))],"Объекты КС-2 и КС-3 различаются.");
+  if (!journalObject || (object!==journalObject && !object.startsWith(journalObject+". "))) fail("Объект КС-6а отличается от объекта акта.");
+  same([value(act,"G28"),value(cert,"E30")],"Номера КС-2 и КС-3 различаются или отсутствуют.");
+  const no = Number(value(act,"G28"));
+  if (!Number.isSafeInteger(no) || no < 1) fail("Не удалось определить номер акта.");
+  function day(v) {
+    if (!number(v)) fail("Проверьте заполнение дат в КС-2 и КС-3.");
+    const d = XLSX.SSF.parse_date_code(v);
+    if (!d || !(d.y && d.m && d.d)) fail("В документе указана некорректная дата.");
+    return [String(d.d).padStart(2,"0"),String(d.m).padStart(2,"0"),d.y].join(".");
+  }
+  const start=day(value(act,"J28")), end=day(value(act,"K28")), date=day(value(act,"H28"));
+  if (start!==day(value(cert,"K30")) || end!==day(value(cert,"L30"))) fail("Отчётные периоды КС-2 и КС-3 различаются.");
+  const enc = XLSX.utils.encode_col;
+  const cols = [];
+  for (let i=8;i<XLSX.utils.decode_range(journal["!ref"]).e.c;i++) {
+    const h=norm(value(journal,enc(i)+"41")).match(/^кс\s*№\s*(\d+)\b/);
+    if (h && Number(h[1])===no) cols.push(i);
+  }
+  if (cols.length!==1) fail("В КС-6а не найдена единственная колонка для акта № "+no+".");
+  const col=cols[0], journalHeader=norm(value(journal,enc(col)+"41"));
+  const dates=journalHeader.match(/(\d{1,2})\s+(января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)\s+(\d{4})/);
+  const months="января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split(" ");
+  const journalDate=dates ? [dates[1].padStart(2,"0"),String(months.indexOf(dates[2])+1).padStart(2,"0"),dates[3]].join(".") : "";
+  const issues=[];
+  if (journalDate!==date) issues.push(["Дата КС-6а", journalDate || journalHeader,date]);
+  const certDate=day(value(cert,"G30"));
+  if (certDate!==date) issues.push(["Дата КС-3",certDate,date]);
+  function lines(s,isJournal,actLines) {
+    const list=new Map(), from=isJournal?44:34, max=XLSX.utils.decode_range(s["!ref"]).e.r+1;
+    const volume=isJournal?enc(col):"G", sum=isJournal?enc(col+2):"M";
+    let total;
+    for (let i=from;i<=max;i++) {
+      const label=norm(value(s,"A"+i));
+      if (isJournal ? /^итого\s*:?$/.test(label) : /^всего по акту с ндс/.test(label)) {
+        total=value(s,sum+i); break;
+      }
+      const unit=value(s,"E"+i), qty=value(s,volume+i), amount=value(s,sum+i);
+      const code=String(value(s,"B"+i)??"").trim();
+      if (!unit || (qty==null && amount==null)) continue;
+      if (isJournal && !qty && !amount && !actLines.has(code)) continue;
+      if (!code || !number(qty) || !number(amount)) fail("Проверьте шифр, объём и сумму в строке "+i+" формы "+(isJournal?"КС-6а":"КС-2")+".");
+      if (list.has(code)) fail("Шифр "+code+" повторяется в одной форме. Требуется ручная сверка.");
+      list.set(code,{name:value(s,(isJournal?"C":"D")+i),unit,qty,amount,row:i});
+    }
+    if (!number(total)) fail("Не найдена итоговая сумма "+(isJournal?"КС-6а":"КС-2")+".");
+    if (cents([...list.values()].reduce((n,r)=>n+r.amount,0))!==cents(total)) issues.push([isJournal?"КС-6а: сумма строк":"КС-2: сумма строк","Итог отличается от строк","Проверить исходник"]);
+    return {list,total};
+  }
+  const a=lines(act,false), j=lines(journal,true,a.list);
+  let certTotal;
+  for(let i=37;i<=XLSX.utils.decode_range(cert["!ref"]).e.r+1;i++) {
+    if (/^всего с уч[её]том ндс/.test(norm(value(cert,"J"+i)))) {certTotal=value(cert,"M"+i);break}
+  }
+  if (!number(certTotal)) fail("Не найден итог КС-3 с НДС за отчётный период.");
+  for (const code of new Set([...j.list.keys(),...a.list.keys()])) {
+    const x=j.list.get(code),y=a.list.get(code);
+    if (!x || !y) { issues.push([code,x?"Есть в КС-6а":"—",y?"Есть в КС-2":"—"]);continue }
+    const ref=code+" · строки "+x.row+" / "+y.row;
+    if (norm(x.name)!==norm(y.name) || address(x.unit)!==address(y.unit)) issues.push([ref,x.name+" · "+x.unit,y.name+" · "+y.unit]);
+    if (Math.abs(x.qty-y.qty)>1e-8) issues.push([ref+" · объём",String(+x.qty.toFixed(8)),String(+y.qty.toFixed(8))]);
+    if (cents(x.amount)!==cents(y.amount)) issues.push([ref+" · сумма, ₽",(cents(x.amount)/100).toFixed(2),(cents(y.amount)/100).toFixed(2)]);
+  }
+  return {no,start,end,date,lines:a.list.size,journal:cents(j.total)/100,act:cents(a.total)/100,cert:cents(certTotal)/100,issues};
+}
+// Один интерфейс для учебной и серверной версий. Рабочую сводку передаёт сервер.
+function mountSmrReview(journalView, payrollView, reference) {
+  const rub = n => n.toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2})+" ₽";
+  function append(parent,tag,text,cls) {
+    const el=document.createElement(tag);
+    if (text!=null) el.textContent=text;
+    if (cls) el.className=cls;
+    parent.append(el);
+    return el;
+  }
+  function panel(view,title) {
+    const box=document.createElement("div");
+    box.className="panel smr-review";
+    box.dataset.pilotBoss="";
+    box.hidden=!["director","pto"].includes(ROLE);
+    const anchor=view.querySelector(":scope > .jgrid, :scope > .tiles, :scope > .panel, #sTiles");
+    view.insertBefore(box,anchor?.parentNode===view?anchor:null);
+    append(box,"h2",title);
+    return box;
+  }
+  function table(parent,labels) {
+    const wrap=append(parent,"div",null,"wrap");
+    const t=append(wrap,"table"), header=append(append(t,"thead"),"tr");
+    for (const label of labels) append(header,"th",label).scope="col";
+    return append(t,"tbody");
+  }
+  function row(body,values) {
+    const tr=append(body,"tr");
+    for(const v of values) append(tr,"td",v);
+    return tr;
+  }
+  function showResult(parent,r) {
+    parent.replaceChildren();
+    append(parent,"p","КС № "+r.no+" · "+r.start+" – "+r.end+" · строк КС-2: "+r.lines);
+    if (r.start.slice(3)!==r.end.slice(3)) append(parent,"p","Период охватывает несколько месяцев. Итоги ниже даны за весь акт.","hint");
+    const amounts=table(parent,["КС-6а","КС-2","КС-3 за период"]);
+    row(amounts,[r.journal,r.act,r.cert].map(rub));
+    const diff=(a,b)=>rub((Math.round(a*100)-Math.round(b*100))/100);
+    append(parent,"p","Разница КС-6а и КС-2: "+diff(r.journal,r.act)+". Разница КС-2 и КС-3: "+diff(r.act,r.cert)+".");
+    if(r.issues.length) {
+      const body=table(parent,["Что проверить","В журнале / проверяемой форме","В акте / для проверки"]);
+      for (const issue of r.issues) row(body,issue);
+    } else if(r.act===r.cert && r.journal===r.act) append(parent,"p","Строки, даты и суммы совпали.","note");
+  }
+  const box=panel(journalView,"Сверка КС-6а, КС-2 и КС-3");
+  if(reference) {
+    const label=append(box,"label",reference.demo?"Учебный комплект":"Сверка по К11 от "+reference.actAsOf);
+    const picker=append(label,"select"); picker.id="ksReviewPick";
+    for (const r of reference.acts) picker.add(new Option("КС № "+r.no+" от "+r.date,String(r.no)));
+    const result=append(box,"div");
+    picker.onchange=()=>showResult(result,reference.acts[picker.selectedIndex]);
+    picker.onchange();
+    if (reference.budget) {
+      const b=reference.budget;
+      const detail=append(box,"details");
+      append(detail,"summary","Сопоставление с бюджетом · проверенные строки");
+      append(detail,"p",b.both+" строк с двумя ставками — "+rub(b.sum)+". Ещё "+b.mat+" строк только по материалам — "+rub(b.matSum)+".");
+      append(detail,"p","Ожидают проверки спецификации: "+b.pending+". "+b.note);
+    }
+    if (!reference.demo) {
+      const link=append(box,"a","Скачать сверку всех актов с бюджетом (.xlsx)");
+      link.href="/api/k11-review.xlsx";
+    }
+  }
+  const label=append(box,"label","Проверить три файла Excel");
+  const files=append(label,"input"); files.type="file"; files.multiple=true; files.accept=".xlsx"; files.id="ksReviewFiles";
+  append(box,"p","Выберите вместе журнал КС-6а и пару КС-2/КС-3 одного номера в формате АСТЭКС. Сверка выполняется на устройстве. Статус подписания и оплаты проверяется отдельно.","note");
+  const check=append(box,"div"); check.setAttribute("aria-live","polite");
+  let latest=0;
+  files.onchange=async()=>{
+    const seq=++latest, selected=Array.from(files.files);
+    check.replaceChildren();
+    if (!selected.length) return;
+    if (selected.length!==3) {check.textContent="Выберите ровно три книги Excel.";return}
+    try {
+      if(typeof XLSX==="undefined") throw new Error("Не удалось загрузить модуль Excel. Проверьте соединение и обновите страницу.");
+      check.textContent="Читаем книги…";
+      const books=await Promise.all(selected.map(async f=>XLSX.read(await f.arrayBuffer(),{type:"array"})));
+      if(seq===latest) showResult(check,compareKsBooks(books));
+    } catch(e) {if(seq===latest) check.textContent=e.message || "Не удалось прочитать книги Excel."}
+  };
+  if (!payrollView || !reference) return;
+  const staff=panel(payrollView,"ИТР · распределение по корпусам");
+  append(staff,"p",(reference.demo?"Учебный пример. ":"")+"Состав и доли на "+reference.asOf+". Для октября 2026 состав и доли ожидают подтверждения. Расходы ИТР учитываются отдельной статьёй.");
+  const body=table(staff,["Сотрудник","К11","К12","На проект"]);
+  for(const [name,k11,k12] of reference.staff) row(body,[name,k11+"%",k12+"%",(k11+k12)+"%"]);
+  const calc=append(staff,"details");
+  append(calc,"summary","Рассчитать доли по полной сумме начисления");
+  const employee=append(append(calc,"label","Сотрудник"),"select");
+  for(const [name] of reference.staff) employee.add(new Option(name));
+  const salary=append(append(calc,"label","Начислено сотруднику за все проекты, ₽"),"input");
+  salary.type="number"; salary.min="0"; salary.step="0.01"; salary.inputMode="decimal";
+  const result=append(calc,"p"); result.setAttribute("aria-live","polite");
+  function calculate() {
+    const money=Math.round(salary.valueAsNumber*100);
+    if (!salary.validity.valid || !Number.isSafeInteger(money) || money>Number.MAX_SAFE_INTEGER/100) {
+      result.textContent=salary.value || salary.validity.badInput?"Введите сумму в рублях с точностью до копейки.":"";return;
+    }
+    const [,a,b]=reference.staff[employee.selectedIndex];
+    const total=Math.round(money*(a+b)/100), first=Math.round(money*a/100);
+    result.textContent="К11 — "+rub(first/100)+" · К12 — "+rub((total-first)/100)+" · Всего на «Публицист» — "+rub(total/100);
+  }
+  employee.onchange=salary.oninput=calculate;
+  append(calc,"p","Расчёт справочный. Введённая сумма не сохраняется и не добавляется в табель.","note");
+}
+
+function smrReviewExample() {
+  return {demo:true,asOf:"25.11.2026",staff:[["Сотрудник А",25,25],["Сотрудник Б",50,50],["Сотрудник В",0,100]],
+    budget:{both:1,sum:2300,mat:0,matSum:0,pending:1,note:"В учебной позиции 1.2 различаются характеристики материала, требуется решение ПТО."},
+    acts:[
+      {no:1,date:"21.10.2026",start:"01.10.2026",end:"21.10.2026",lines:1,journal:5000,act:5000,cert:5000,issues:[]},
+      {no:2,date:"02.11.2026",start:"22.10.2026",end:"02.11.2026",lines:1,journal:10010,act:10008,cert:10008,issues:[["1.2 · объём","10.01","10.008"],["1.2 · сумма, ₽","10010.00","10008.00"]]}
+    ]};
+}
 /*/PLUS-JS*/
 
 // init
@@ -2472,7 +2686,7 @@ staff();extra();acts();roleMenu();foreman();subcab();clientcab();cash();piece();
 function tbSharedSheet(T){
   return T.month==="2026-10" && /^публицист\s*11(?:\s*·\s*демо)?$/i.test(String(T.sheet).trim());
 }
-const tbSharedNote="Табель объединяет К11, К12 и ВЗУ. В рассматриваемом периоде работ на ВЗУ не было. В разбивке К11/К12 штатные монтажники указаны одной суммой, ИТР учитываются отдельно.";
+const tbSharedNote="Табель объединяет К11, К12 и ВЗУ. В октябре работ на ВЗУ не было. По монтажникам лист содержит фактические начисления. В разбивке К11/К12 они указаны общей суммой. Расходы ИТР учитываются отдельно, в табеле они отражены частично.";
 function tbZupBook(T){
   const data=[["Объект (лист табеля)","Месяц","Сотрудник","Дни по табелю","Дни по ЗУП","Разница дней (ЗУП − табель)","Премия по табелю, ₽","Сопоставимая премия по ЗУП, ₽","Разница премий (ЗУП − табель), ₽","Документ отклонения / пояснение"]];
   for(const p of T.people){
@@ -2557,6 +2771,7 @@ function demoPayroll() {
 }
 demoForemanFilters();
 demoPayroll();
+mountSmrReview(document.getElementById("v-journal"),document.getElementById("v-staff"),smrReviewExample());
 
 </script>
 </body></html>
