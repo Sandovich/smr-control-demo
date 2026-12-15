@@ -129,8 +129,16 @@ table.mini td,table.mini th{padding:4px 8px}
 .inbox .it.new{box-shadow:inset 3px 0 0 var(--accent);background:var(--soft2,#fafafa)}
 .inbox .it small{display:block;color:var(--muted);margin-bottom:2px}
 .inbox .it .act-btn{margin-top:6px}
-.toast{position:fixed;right:16px;bottom:16px;max-width:min(440px,calc(100vw - 32px));background:hsl(200,8%,12%);color:#fff;border-radius:var(--r);padding:12px 14px;box-shadow:var(--shadow2);z-index:60;pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;line-height:1.4}
-.toast.on{opacity:1;transform:none}.toast b{display:block;margin-bottom:4px}.toast span{color:rgba(255,255,255,.8)}
+.toast{position:fixed;right:16px;bottom:16px;width:min(420px,calc(100vw - 32px));background:var(--ui-dark,#173c34);color:#fff;border-radius:12px;box-shadow:var(--shadow2);z-index:60;padding:8px 8px 14px 16px;line-height:1.4;overflow-wrap:anywhere}
+.toast[hidden]{display:none!important}
+.toast.on{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:0 8px;align-items:start}
+.toast .toast-copy{display:contents}
+.toast b{grid-column:1;grid-row:1;align-self:center;font-size:16px;line-height:1.35}
+.toast span{grid-column:1/-1;grid-row:2;color:#f0f7f4;max-height:32vh;max-height:32dvh;overflow:auto;overscroll-behavior:contain;padding:3px 8px 0 0;font-size:14px}
+#toastClose{grid-column:2;grid-row:1;display:grid;place-items:center;width:44px;height:44px;padding:0;margin:0;background:transparent;border:0;border-radius:9px;color:white;touch-action:manipulation}
+#toastClose svg{width:22px;height:22px;stroke:currentColor;stroke-width:2;stroke-linecap:round;pointer-events:none}
+#toastClose:active,#toastClose:hover{background:rgba(255,255,255,.14)}
+#toastClose:focus-visible{outline:2px solid white;outline-offset:-3px}
 #gate{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;overflow:auto}
 .gside{flex:0 0 44%;max-width:560px;background:hsl(200,10%,11%);color:#fff;padding:40px 48px;display:flex;flex-direction:column;gap:28px}
 .gbrand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.6px;font-size:15px;white-space:nowrap}
@@ -991,6 +999,18 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
 
 @media screen and (max-width:740px),screen and (pointer:coarse) and (max-width:1024px) {
   body:has(#mobnav) .toast {bottom:calc(84px + env(safe-area-inset-bottom))!important;background:var(--ui-dark)}
+  #v-dashboard > .panel:has(#alerts) + .grid2,
+  #v-staff > .panel + .panel:has(#sTable){margin-block-start:16px}
+  #v-foreman .m-records summary{padding-block:13px;gap:6px}
+  #v-foreman .m-records summary::after{top:12px}
+  #v-foreman .fgrid + #fTiles {margin-block-start:20px;gap:12px}
+  #v-foreman #fTiles>.tile {padding:14px 12px}
+  #v-foreman #fTiles .tile .v{font-size:22px!important}
+  #clNotes.m-actrows td:nth-child(3){min-width:0;grid-template-columns:minmax(0,1fr);gap:6px;text-align:left!important;line-height:1.45}
+  #clNotes.m-actrows td:nth-child(3) .who{margin:0;color:var(--ui-muted);font-size:14px}
+  #clNotes.m-actrows td.m-controls{display:grid!important;grid-template-columns:minmax(0,1fr);gap:10px;padding-top:12px!important}
+  #clNotes.m-actrows td.acts2 button{margin:0;width:100%;justify-content:center}
+  #clNotes.m-actrows td.acts2:empty{display:none!important}
   .view select{padding-block:0!important;line-height:normal}
   #smrDistribution {overflow:visible}
   #smrDistribution h2{margin-bottom:5px;font-size:18px!important}
@@ -1802,7 +1822,10 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
   <span class="sp"><span class="period">май – октябрь 2026 · без НДС</span><span class="stamp">демо</span><button class="bell" id="bellBtn" type="button" aria-label="Входящие и отправленные" title="Входящие и отправленные"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z M10 20a2 2 0 0 0 4 0"/></svg><b id="bellN" hidden>0</b></button><div class="rolemenu inbox" id="inbox" hidden></div><button class="who" id="whoBtn" type="button" aria-haspopup="true"><span class="av"></span><span class="whoName" id="whoName">Берг М. С.<small id="whoRole">руководитель</small></span></button><div class="rolemenu" id="roleMenu" hidden><div class="cap">Войти как</div></div></span>
 </header>
 
-<div id="gate" hidden></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="gate" hidden></div><div class="toast" id="toast" hidden>
+  <div class="toast-copy" role="status" aria-live="polite" aria-atomic="true"><b id="toastTitle"></b><span id="toastBody"></span></div>
+  <button type="button" id="toastClose" aria-label="Закрыть уведомление"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
+</div>
 <main>
 <!-- ───────── СВОДКА ───────── -->
 <section class="view" id="v-dashboard">
@@ -2753,6 +2776,7 @@ const ROLES={
 const TOOL_LABEL={foreman:["Мой день",'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>'],sub:["Мои объёмы и акты",'<svg viewBox="0 0 24 24"><path d="M6 3h9l5 5v13H6z M14 3v6h6"/></svg>'],client:["Ход работ",'<svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l4-6 4 3 4-7"/></svg>']};
 let ROLE="director";
 function setRole(r){
+  dismissToast();
   ROLE=r; const R=ROLES[r];
   document.querySelectorAll("[data-pilot-boss]").forEach(el=>el.hidden=!["director","pto"].includes(r));
   document.getElementById("whoName").firstChild.textContent=R.name; document.getElementById("whoRole").textContent=R.role;
@@ -2771,7 +2795,7 @@ function roleMenu(){
   const m=document.getElementById("roleMenu");
   m.innerHTML='<div class="cap">Войти как</div>'+Object.entries(ROLES).map(([k,v])=>`<button type="button" data-role="${k}">${v.name}<small>${v.role}</small></button>`).join("");
   m.querySelectorAll("button").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();pickRole(b.dataset.role)}));
-  document.getElementById("whoBtn").addEventListener("click",e=>{e.stopPropagation();m.hidden=!m.hidden});
+  document.getElementById("whoBtn").addEventListener("click",e=>{e.stopPropagation();dismissToast();document.getElementById("inbox").hidden=true;m.hidden=!m.hidden});
   document.addEventListener("click",e=>{if(!m.contains(e.target))m.hidden=true});
 }
 // прораб
@@ -2976,7 +3000,6 @@ const LOCKED=["director","pto"];
 let UNLOCKED=false;
 const OUTBOX=[]; // кто → кому, что, куда ведёт
 const ROLE_ADDR={director:"Руководитель · Берг М. С.",pto:"ПТО · Костылева Е. Ю.",foreman:"Прораб · Иванов А. В.",sub:"Подрядчик Б",client:"Заказчик · Монолит"};
-const CHANNEL={client:"ЭДО (Диадок / СБИС) и почта технадзора",sub:"почта и ссылка в кабинет субподрядчика",director:"уведомление в системе и Telegram",pto:"уведомление в системе",foreman:"уведомление на телефон прораба",ext:"почта и ссылка в кабинет субподрядчика"};
 const ROLE_RU={director:"Руководитель",pto:"ПТО",foreman:"Прораб",sub:"Субподрядчик",client:"Заказчик"};
 // to: роль или массив ролей; ext — субподрядчик без демо-кабинета (label — его имя)
 function send(to,what,link,label){
@@ -2984,12 +3007,39 @@ function send(to,what,link,label){
   const list=[].concat(to);
   list.forEach(r=>OUTBOX.unshift({t,from:ROLE,to:r,label:r==="ext"?label:ROLE_ADDR[r],what,link:link||(ROLES[r]?ROLES[r].home:""),read:false}));
   bell();
-  toast("Отправлено → "+list.map(r=>r==="ext"?label:ROLE_ADDR[r]).join(", "),
-    what+". В платформе: "+[...new Set(list.map(r=>CHANNEL[r]))].join("; ")+". В демо отправка имитируется — получатель видит это во «Входящих» под своей ролью"+(list.includes("ext")?" (у этого субподрядчика в демо нет кабинета — запись в «Отправлено»)":"")+".");
+  const recipients=list.map(r=>r==="ext"?label:ROLE_RU[r]).join(", ");
+  toast("Отправлено → "+recipients,what+". "+(list.includes("ext")?"В демо запись видна в «Отправлено».":"В демо сообщение видно во «Входящих»."));
 }
 function sendSub(who,what,link){who==="Подрядчик Б"?send("sub",what,link||"sub"):send("ext",what,"",who)}
 let TOAST_T=0;
-function toast(title,text){const el=document.getElementById("toast");el.innerHTML=`<b>${title}</b><span>${text}</span>`;el.classList.add("on");clearTimeout(TOAST_T);TOAST_T=setTimeout(()=>el.classList.remove("on"),7000)}
+const toastPanel=document.getElementById("toast");
+function dismissToast(){
+  clearTimeout(TOAST_T);
+  toastPanel.hidden=true;
+  toastPanel.classList.remove("on");
+}
+function toast(title,text){
+  clearTimeout(TOAST_T);
+  document.getElementById("toastTitle").textContent=title;
+  const message=document.getElementById("toastBody");
+  message.textContent=text;
+  toastPanel.hidden=false;
+  toastPanel.classList.add("on");
+  message.scrollTop=0;
+  TOAST_T=setTimeout(dismissToast,7000);
+}
+document.getElementById("toastClose").addEventListener("click",dismissToast);
+document.addEventListener("keydown",event=>{
+  if(event.key!=="Escape"||document.querySelector("dialog[open]"))return;
+  if(!toastPanel.hidden){dismissToast();return}
+  for(const [panel,trigger] of [["roleMenu","whoBtn"],["inbox","bellBtn"]]){
+    const box=document.getElementById(panel);
+    if(box&&!box.hidden){
+      box.hidden=true;
+      document.getElementById(trigger).focus({preventScroll:true});
+    }
+  }
+});
 let INBOX_TAB="in";
 function bell(){
   const n=OUTBOX.filter(x=>x.to===ROLE&&!x.read).length, b=document.getElementById("bellN");
@@ -3003,7 +3053,7 @@ function bell(){
 }
 function inboxInit(){
   const btn=document.getElementById("bellBtn"),box=document.getElementById("inbox");
-  btn.addEventListener("click",e=>{e.stopPropagation();box.hidden=!box.hidden;if(!box.hidden){INBOX_TAB="in";bell();OUTBOX.filter(x=>x.to===ROLE).forEach(x=>x.read=true);setTimeout(()=>{const b=document.getElementById("bellN");b.hidden=true},0)}});
+  btn.addEventListener("click",e=>{e.stopPropagation();dismissToast();document.getElementById("roleMenu").hidden=true;box.hidden=!box.hidden;if(!box.hidden){INBOX_TAB="in";bell();OUTBOX.filter(x=>x.to===ROLE).forEach(x=>x.read=true);setTimeout(()=>{const b=document.getElementById("bellN");b.hidden=true},0)}});
   box.addEventListener("click",e=>e.stopPropagation());
   document.addEventListener("click",()=>{box.hidden=true});
 }
@@ -3017,6 +3067,7 @@ function pickRole(r){
   f.querySelector("button").addEventListener("click",e=>{e.stopPropagation();go()});f.querySelector("input").addEventListener("keydown",e=>{if(e.key==="Enter")go()});f.addEventListener("click",e=>e.stopPropagation());f.querySelector("input").focus();
 }
 function gate(){
+  dismissToast();
   const q=new URLSearchParams(location.search);
   if(navigator.webdriver&&!q.has("gate")){UNLOCKED=true;lockMarks();return} // автотесты и скриншоты — без экрана входа
   const g=document.getElementById("gate");
