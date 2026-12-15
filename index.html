@@ -629,12 +629,215 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
   .smr-review .review-issues{table-layout:fixed}
 }
 /*/PLUS-CSS*/
+</style><style>.smr-distribution {
+  container-type: inline-size;
+  margin-bottom: 16px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.panel.smr-distribution > h2 {
+  font-size: 17px;
+  line-height: 22px;
+  text-transform: none;
+  letter-spacing: 0;
+  margin-bottom: 4px;
+}
+.smr-distribution .dist-intro {font-size:15px;line-height:1.4;margin:0 0 12px;color:var(--fg2)}
+.smr-distribution .dist-signed p,
+.smr-distribution #distHistory p {
+  color: var(--fg2);
+  font-size: 13px;
+  line-height: 18px;
+  margin: 6px 0 0;
+}
+.smr-distribution .dist-layout {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+.smr-distribution .dist-inputs,
+.smr-distribution .dist-line,
+.smr-distribution .dist-balance {
+  display: grid;
+  align-items: end;
+  gap: 8px;
+}
+.smr-distribution .dist-inputs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.smr-distribution .dist-signed {
+  margin-top: 10px;
+  display: grid;
+  gap: 8px;
+}
+.smr-distribution #distPending {
+  color: var(--warn);
+  background: var(--warn-bg);
+  margin: 0;
+  padding: 9px;
+  border-left: 3px solid var(--warn-mark);
+  font-weight: 600;
+}
+.smr-distribution label {
+  display: grid;
+  gap: 4px;
+  color: var(--fg2);
+  line-height: 18px;
+  font-size: 13px;
+  font-weight: 500;
+  margin: 0;
+  min-width: 0;
+}
+.smr-distribution input,
+.smr-distribution select,
+.smr-distribution input[type=date] {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 44px;
+  font-size: 16px;
+  padding: 0 8px;
+  border-radius: 5px;
+  font-variant-numeric: tabular-nums;
+}
+.smr-distribution input:read-only {
+  background: var(--soft);
+  border-color: var(--line2);
+}
+.smr-distribution input[aria-invalid=true] {
+  border-color: var(--bad);
+}
+.smr-distribution .dist-balance {
+  align-items: stretch;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 10px;
+  border-radius: 6px;
+  background: var(--mobileTint, var(--soft));
+}
+.smr-distribution .dist-balance > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 13px;
+  line-height: 17px;
+}
+.smr-distribution #distBalanceLabel {
+  font-size: inherit;
+  line-height: inherit;
+}
+.smr-distribution .dist-balance strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 18px;
+  line-height: 24px;
+}
+.smr-distribution .dist-line {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1.1fr);
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line2);
+}
+.smr-distribution .dist-line > div {
+  padding: 1px 0;
+}
+.smr-distribution .dist-line span {
+  display: block;
+  color: var(--fg2);
+}
+.smr-distribution .dist-summary dl {
+  margin: 10px 0;
+}
+.smr-distribution .dist-summary dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 3px 10px;
+  flex-wrap: wrap;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line2);
+}
+.smr-distribution .dist-summary dd {
+  text-align: right;
+  font-weight: 600;
+  margin: 0 0 0 auto;
+}
+.smr-distribution .dist-over {
+  color: #a02320;
+}
+.smr-distribution #distStatus {
+  margin: 10px 0;
+  font-weight: 500;
+}
+.smr-distribution #distStatus.dist-over {
+  background: var(--bad-bg);
+  padding: 9px;
+  border-left: 3px solid var(--bad);
+}
+.smr-distribution .dist-summary button {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  height: auto;
+  min-height: 46px;
+  padding: 9px 12px;
+  color: white;
+  background: var(--mobileAccent, #ad3d13);
+}
+.smr-distribution .dist-summary button:disabled {
+  color: var(--fg2);
+  background: var(--line2);
+  cursor: not-allowed;
+}
+.smr-distribution #distHistory summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 13px 0;
+}
+.smr-distribution #distHistory ol {
+  padding-left: 22px;
+  margin: 0;
+}
+.smr-distribution #distHistory li {
+  padding: 7px 0;
+}
+@container (min-width: 735px) {
+  .smr-distribution .dist-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  }
+  .smr-distribution .dist-summary {
+    grid-column: 1 / -1;
+  }
+}
+@container (min-width: 1030px) {
+  .smr-distribution .dist-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 24px;
+  }
+  .smr-distribution .dist-summary {
+    grid-column: auto;
+  }
+}
+@container (max-width: 296px) {
+  .smr-distribution .dist-line {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .smr-distribution .dist-line > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 5px;
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
+  }
+  .smr-distribution input[type=date] {
+    padding: 0 3px;
+  }
+}
 </style></head><body>
 
 <header class="top">
   <a class="home" href="#dashboard" aria-label="Сводка"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
   <span class="brand">СМР·КОНТРОЛЬ</span>
-  
+
   <nav id="nav">
     <a href="#dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>Сводка</a>
     <a href="#journal"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Журнал КС</a>
@@ -657,9 +860,9 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
 <!-- ───────── СВОДКА ───────── -->
 <section class="view" id="v-dashboard">
   <h1>Сводная панель руководителя</h1>
-  <p class="sub">Договор по СМР против того, что сдано заказчику и принято у субподрядчиков. Красное — деньги ушли подрядчику раньше, чем пришли от заказчика.</p>
-  <p class="tz"><b>ТЗ · блок 5 «Сводная аналитика»</b> — сделано: % выполнения по 15 системам; баланс «заказчик ↔ подрядчик» по каждому субподрядчику; перекос по позициям и по месяцам; маржа план/факт и потеря маржи в п. п.; маржа по слоям и «Непокрытый ФОТ»; прогноз срока и % прошедшего срока; деньги на 30/60/90 дней; «Требует решения»; выгрузка всего в Excel. Фаза 1: поставка и ПНР из договора и Синтеки, сводка руководителю в Telegram по понедельникам.</p>
-  <p class="terms">Статусы объёма везде одинаковые: <b>принято прорабом</b> → <b>заактировано</b> (акт субподрядчику) → <b>оплачено</b>. Заказчику: <b>сдано по КС-2</b> → <b>оплачено по КС-3</b>.</p>
+
+
+
   <div class="tiles" id="tiles"></div>
   <div class="grid2">
     <div class="panel">
@@ -686,7 +889,7 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
     <div class="panel">
       <h2>Прогноз <span>по темпу последних 4 недель</span></h2>
       <div class="wrap"><table id="forecast"></table></div>
-      <p class="note">Прогноз пересчитывается каждый понедельник и уходит руководителю в Telegram одной картинкой.</p>
+
     </div>
   </div>
   <div class="panel" style="margin-bottom:16px">
@@ -697,16 +900,16 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
   <div class="panel">
     <h2>Деньги на 30 / 60 / 90 дней <span>поступления по КС-3 минус оплаты субподрядчикам и ФОТ, ₽ без НДС</span></h2>
     <div class="wrap"><table id="cash"></table></div>
-    <p class="note"><b>Поступления здесь — только СМР-часть договора, а ФОТ своих — весь.</b> Поэтому минус — не убыток объекта, а дыра СМР-части: поступления по поставке и ПНР подключаются из договора и Синтеки в фазе 1. Поступления — подписанные и ожидаемые КС-3 по графику оплаты договора (отсрочка заказчика 30 дней). Оплаты — подтверждённые акты субподрядчиков (отсрочка 15 дней) и ФОТ своих. Возврат удержаний — по срокам договоров. В демо поступления условные, ФОТ — по табелю октября.</p>
+
   </div>
-  <div class="toolbar" style="margin-top:16px"><button class="sec" id="xlsAll" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Выгрузить все данные в Excel</button><span class="note" style="margin:0">Смета, журнал, субподрядчики, акты, допработы, персонал — отдельными листами. Ваши данные можно забрать в любой момент.</span></div>
+  <div class="toolbar" style="margin-top:16px"><button class="sec" id="xlsAll" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Выгрузить все данные в Excel</button></div>
 </section>
 
 <!-- ───────── ЖУРНАЛ ───────── -->
 <section class="view" id="v-journal" hidden>
   <h1>Журнал выполнения по позициям сметы</h1>
-  <p class="sub">Одна строка сметы — четыре цифры. Нельзя закрыть субподрядчику больше остатка без флага «допработа». Каждая запись — дата, прораб, фото: журнал фактов вместо КС-6а, доказательство для заказчика при споре по объёмам.</p>
-  <p class="tz"><b>ТЗ · блок 1 «Учёт выполненных работ по КС»</b> — сделано: четыре цифры по каждой позиции сметы (по договору, сдано заказчику, принято у субподрядчика, остаток); два потолка на строке и правило закрытия; «Закрыть остаток»; фильтры по системе и статусу; журнал фактов (дата, прораб). Фаза 1: импорт сметы из XML Гранд-Сметы, отчёт за период и нарастающим итогом, фото к записи.</p>
+
+
   <div class="jgrid">
     <div class="panel">
       <div class="toolbar">
@@ -730,9 +933,9 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
         <label for="pDate">Дата</label>
         <input id="pDate" type="date" value="2026-11-02">
         <div id="pWarn" class="warnbox" hidden></div>
-        <div id="pOk" class="ok" hidden>Записано. Запись #1 842 · в акт за ноябрь.</div>
+        <div id="pOk" class="ok" hidden>Записано в журнал выполнения.</div>
         <button class="pri" id="pSave">Записать</button>
-        <p class="hint">Так это выглядит у прораба на телефоне. Фото-подтверждение — по желанию.</p>
+
       </div>
     </div>
   </div>
@@ -741,17 +944,17 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
 <!-- ───────── СУБПОДРЯДЧИКИ ───────── -->
 <section class="view" id="v-contractors" hidden>
   <h1>Карточка субподрядчика</h1>
-  <p class="sub">Один клик по фамилии — всё, что он сделал: в метрах и штуках, в деньгах по его расценке и по сметной, что заактировано и что должны.</p>
-  <p class="tz"><b>ТЗ · блок 3 «Персонифицированный учёт» — субподрядчики</b> — сделано: по каждому — физобъёмы, деньги по его расценке и по сметной, сдано заказчику по его системам, заактировано, удержания по актам, паспорт денег, договор (коэффициент, удержание, генуслуги, НДС с датой, сумма не ниже заактированного), условия оплаты с паузой, причиной и датой. Фаза 1: документы субподрядчика со сроками, рейтинг.</p>
+
+
   <div class="toolbar"><label for="cSel">Исполнитель</label><select id="cSel"></select></div>
   <div class="tiles" id="cTiles"></div>
   <div class="panel" style="margin-bottom:14px"><h2>Паспорт денег <span>по цене субподрядчика, ₽ без НДС</span></h2><div class="chain" id="cChain"></div></div>
   <div class="grid2">
     <div>
-    <div class="panel"><h2>Гарантийные удержания <span>по договору субподряда</span></h2><div class="wrap"><table id="cRet"></table></div><p class="note">Ставка и срок возврата — из договора. Возврат удержания — отдельным документом после окончания гарантийного срока или по КС-11.</p></div>
-    <div class="panel" style="margin-top:14px"><h2>Договор субподряда <span>откуда берутся цены и вычеты в акте</span></h2><div class="wrap"><table id="cDog"></table></div></div>
+    <div class="panel"><h2>Гарантийные удержания <span>по договору субподряда</span></h2><div class="wrap"><table id="cRet"></table></div></div>
+    <div class="panel" style="margin-top:14px"><h2>Договор субподряда</h2><div class="wrap"><table id="cDog"></table></div></div>
     </div>
-    <div class="panel"><h2>Условия оплаты <span>платёж не уходит, пока не закрыто</span></h2><div class="chk" id="cPay"></div></div>
+    <div class="panel"><h2>Условия оплаты</h2><div class="chk" id="cPay"></div></div>
   </div>
   <div class="panel"><h2 id="cTitle">Позиции</h2><div class="wrap"><table id="cTable"></table></div></div>
 </section>
@@ -759,8 +962,8 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
 <!-- ───────── СВОЙ ПЕРСОНАЛ ───────── -->
 <section class="view" id="v-staff" hidden>
   <h1>Свой персонал на объекте</h1>
-  <p class="sub">Табель за октябрь 2026 как он есть: люди обезличены, часы и деньги настоящие. Прораб вносит часы с телефона с указанием системы — тогда ФОТ ложится в себестоимость системы, а не висит на объекте.</p>
-  <p class="tz"><b>ТЗ · блок 3 «Персонифицированный учёт» — свой персонал</b> — сделано: табель октября по людям (часы, зарплата, премия, наличные), ФОТ по месяцам, полная стоимость часа (НДФЛ, взносы, травматизм), разнесение ФОТ по системам (пока условно), проверки табеля, сдельная из принятых объёмов, правило для самозанятых. Фаза 1: часы из сетки прораба — сразу в себестоимость систем, выгрузка в 1С:ЗУП.</p>
+
+
   <div class="tiles" id="sTiles"></div>
   <div class="grid2">
     <div class="panel">
@@ -770,16 +973,16 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
     <div class="panel">
       <h2>Разнесение ФОТ октября по системам <span>условно: пропорционально сданному заказчику</span></h2>
       <div class="wrap"><table id="sSys"></table></div>
-      <p class="note">Точный вариант — отметка системы прорабом при вводе часов. Пока её нет, строка «без системы» на сводной горит красным.</p>
+
     </div>
   </div>
   <div class="panel" style="margin-bottom:14px">
-    <h2>Проверки табеля <span>инструмент делает их сам при каждом вводе</span></h2>
+    <h2>Проверки табеля</h2>
     <ul class="alerts" id="sAlerts"></ul>
   </div>
-  <div class="panel" style="margin-bottom:16px"><h2>Сдельная оплата из закрытых позиций <span>бригада — по объёмам, принятым прорабом, а не «по запискам»</span></h2><div class="wrap"><table id="sPiece"></table></div><p class="note">Расценка сдельной — за единицу позиции сметы. Сумма за месяц считается сама из журнала фактов; спорный объём виден по дате и фото. Самозанятым — акт на результат, не табель.</p></div>
+  <div class="panel" style="margin-bottom:16px"><h2>Сдельная оплата из закрытых позиций <span>бригада — по объёмам, принятым прорабом, а не «по запискам»</span></h2><div class="wrap"><table id="sPiece"></table></div></div>
 <!--PLUS-WORK-->
-<div class="panel" style="margin-bottom:16px"><h2>Монтажники: сделка и почасовка <span>каждый человек привязан к работе и объёму · сколько стоит единица своими и у субподрядчика</span></h2><div class="wrap"><table id="sWork"></table></div><p class="note" id="sWorkNote"></p></div>
+<div class="panel" style="margin-bottom:16px"><h2>Монтажники: сделка и почасовка</h2><div class="wrap"><table id="sWork"></table></div><p class="note" id="sWorkNote"></p></div>
 <!--/PLUS-WORK-->
   <div class="panel"><h2>Люди на объекте <span>октябрь 2026 · 21 человек</span></h2><div class="wrap"><table id="sTable"></table></div></div>
 </section>
@@ -789,8 +992,8 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
 <!-- ───────── ПРОГНОЗ И «ЧТО ЕСЛИ» ───────── -->
 <section class="view" id="v-forecast" hidden>
   <h1>Прогноз экономики объекта</h1>
-  <p class="sub">Куда идёт объект, если всё останется как сейчас. Пересчёт каждый понедельник: темп сдачи, перекос закрытия, свой ФОТ. Ниже можно подвигать срок, темп и цены и сразу увидеть, что станет с деньгами.</p>
-  <p class="tz"><b>Новое по их запросу · еженедельный мониторинг и прогноз</b> — сделано: прогноз результата СМР на конец объекта, история прогноза по неделям, «что если» по четырём рычагам, сводка недели одним файлом.</p>
+
+
   <div class="tiles" id="pTiles"></div>
   <div class="grid2">
     <div class="panel">
@@ -798,7 +1001,7 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
       <div id="pChart"></div>
     </div>
     <div class="panel">
-      <h2>Что если <span>подвигайте — пересчёт сразу</span></h2>
+      <h2>Что если</h2>
       <div class="wi" id="wiBox">
         <label>Сдвиг срока <b id="wiDv">0 мес.</b><input type="range" id="wiD" min="0" max="6" step="1" value="0"></label>
         <label>Темп сдачи заказчику <b id="wiPv">как сейчас</b><input type="range" id="wiP" min="-30" max="30" step="5" value="0"></label>
@@ -814,7 +1017,7 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
     <div class="wrap"><table id="pWeeks"></table></div>
   </div>
   <div class="panel">
-    <h2>Сводка недели для руководителя <span>собирается сама в понедельник 8:00 и уходит в Telegram и на почту</span></h2>
+    <h2>Сводка недели для руководителя</h2>
     <div id="pDigest" class="digest"></div>
     <div class="toolbar" style="margin-top:12px"><button class="pri" type="button" id="pDigestPdf">Скачать сводку (Word)</button><button class="sec" type="button" id="pDigestAsk">Спросить ИИ-агента про эту неделю</button></div>
   </div>
@@ -823,8 +1026,8 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
 <!-- ───────── ПОМОЩНИК ───────── -->
 <section class="view" id="v-ai" hidden>
   <h1>ИИ-агент руководителя</h1>
-  <p class="sub">Спрашивайте обычными словами. Цифры считает программа — те же, что на сводной. ИИ-агент их объясняет, показывает, откуда взял, и предлагает действия. Сам ничего не меняет: каждое действие — только после вашего «Подтвердить».</p>
-  <p class="tz"><b>Новое · ИИ-агент</b> — сделано: вопросы словами, ответ с таблицей и источниками, предложения с подтверждением, журнал действий ИИ-агента. В демо ответы собраны заранее на цифрах демо. В платформе вопрос понимает языковая модель на сервере компании — данные наружу не уходят, а считает всегда программа.</p>
+
+
   <div class="aigrid">
     <div class="panel aichat">
       <div class="aiq" id="aiChips"></div>
@@ -833,17 +1036,17 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
     </div>
     <div>
       <div class="panel" style="margin-bottom:14px">
-        <h2>Как устроен ИИ-агент <span>почему ему можно верить</span></h2>
+        <h2>Как устроен ИИ-агент</h2>
         <ol class="aisteps">
           <li><b>Данные</b> — Синтека, 1С, КС-2 от строителей, журнал прораба, табель. Одна база.</li>
           <li><b>Расчёт</b> — программа по формулам, которые можно проверить кнопкой «?».</li>
           <li><b>ИИ-агент</b> — читает только готовые расчёты и объясняет словами.</li>
           <li><b>Человек</b> — подтверждает каждое действие. Всё пишется в журнал.</li>
         </ol>
-        <p class="note">ИИ-агент видит ровно то же, что и роль, от имени которой спрашивают: субподрядчик не узнает маржу, заказчик — себестоимость.</p>
+
       </div>
       <div class="panel">
-        <h2>Журнал ИИ-агента <span>что предложил и кто решил</span></h2>
+        <h2>Журнал ИИ-агента</h2>
         <div class="wrap"><table id="aiJournal"></table></div>
       </div>
     </div>
@@ -853,34 +1056,34 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
 <!-- ───────── ПРЕДСМЕТЫ ───────── -->
 <section class="view" id="v-estimate" hidden>
   <h1>Предбюджет и предсметы</h1>
-  <p class="sub">Заказчик прислал ведомость материалов — программа сама переносит её в ваш шаблон, ловит задвоения, раскладывает по группам, подбирает цены из своей базы и говорит, что проверить лично. Ниже — прикидка нового объекта по аналогу.</p>
-  <p class="tz"><b>Новое · автоматизация предбюджета тендера</b> — сделано: перенос готовой ведомости с защитой от задвоения, группы по справочнику, цены из своей базы с указанием источника и даты, проверка крупных позиций, выгрузка в Excel с формулами. На сервере (в демо нет): спецификация из чертежей и PDF, поиск цен на 12 сайтах поставщиков, заполнение вашего файла-шаблона с сохранением оформления.</p>
+
+
   <div class="panel" id="bgBox" style="margin-bottom:14px">
-    <h2>Предбюджет из ведомости заказчика <span>загрузите таблицу — файл остаётся в вашем браузере, никуда не отправляется</span></h2>
+    <h2>Предбюджет из ведомости заказчика</h2>
     <div class="bg-import">
-      <label class="bgmode"><input type="checkbox" id="bgAstex"><span>Смета АСТЭКС<small>Группа товара в столбце B</small></span></label>
-      <label class="bgfile">Загрузить ведомость<input type="file" id="bgFile" accept=".xlsx,.xls,.csv" aria-describedby="bgFormats"></label>
+      <label class="bgmode"><input type="checkbox" id="bgAstex"><span>Смета АСТЭКС · группа в B</span></label>
+      <label class="bgfile">Загрузить ведомость<input type="file" id="bgFile" accept=".xlsx,.xls,.csv" title="XLSX, XLS, CSV"></label>
     </div>
-    <p class="note" id="bgFormats">Форматы файла: XLSX, XLS, CSV.</p>
+
     <div class="toolbar"><button type="button" id="bgDemo">Показать на примере</button><button type="button" id="bgPdf">Чертежи и PDF</button><span class="who" id="bgSrc"></span></div>
-    <ul class="alerts" id="bgRead"><li>Подойдёт и ведомость заказчика, и ваш готовый предбюджет (лист «материалы»). Программа сама найдёт шапку и поймёт, в какой колонке наименование, марка, количество и цена.</li></ul>
+    <ul class="alerts" id="bgRead"></ul>
   </div>
   <div id="bgWork" hidden>
     <div class="tiles" id="bgTiles"></div>
-    <div class="panel" style="margin-bottom:14px"><h2>Что проверить лично <span>программа ничего не объединяет и не подставляет молча</span></h2><ul class="alerts" id="bgTodo"></ul></div>
+    <div class="panel" style="margin-bottom:14px"><h2>Что проверить лично</h2><ul class="alerts" id="bgTodo"></ul></div>
     <div class="panel" style="margin-bottom:14px"><h2>По системам <span>₽ без НДС · сравнение доли работ с прошлым объектом</span></h2><div class="wrap"><table id="bgSys"></table></div></div>
     <div class="panel" style="margin-bottom:14px">
-      <h2>Позиции предбюджета <span>цену и группу можно поправить — исправление запоминается</span></h2>
+      <h2>Позиции предбюджета</h2>
       <div class="toolbar"><select id="bgF" aria-label="Что показать"><option value="">все позиции</option><option value="att">требуют проверки</option><option value="big">крупные (80 % суммы)</option><option value="nop">без цены</option></select><select id="bgS" aria-label="Система"></select><input id="bgQ" type="search" placeholder="поиск по названию и марке" style="flex:1 1 200px">
         <button type="button" class="pri" id="bgPrice">Подобрать цены из базы</button><button type="button" id="bgXls">Выгрузить в Excel</button><button type="button" id="bgKeep">Запомнить цены в базу</button></div>
       <div class="wrap"><table id="bgTable"></table></div><p class="note" id="bgNote"></p>
     </div>
-    <div class="panel" style="margin-bottom:14px"><h2>Журнал <span>что программа сделала и почему — каждое решение можно проследить</span></h2><ul class="bglog" id="bgLog"></ul></div>
+    <div class="panel" style="margin-bottom:14px"><h2>Журнал</h2><ul class="bglog" id="bgLog"></ul></div>
   </div>
   <h2 class="bgh">Предсмета нового объекта по аналогу</h2>
   <div class="grid2">
     <div class="panel">
-      <h2>Новый объект <span>что знаем на входе</span></h2>
+      <h2>Новый объект</h2>
       <div class="eform">
         <label>Название<input id="eName" value="ЖК «Новый», корпус 1"></label>
         <label>Площадь, м²<input id="eArea" type="number" value="52000" step="1000"></label>
@@ -890,7 +1093,7 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
       <div class="esys" id="eSys"></div>
     </div>
     <div class="panel">
-      <h2>ИИ-агент проверил комплектность <span>правила можно дописывать самим</span></h2>
+      <h2>ИИ-агент проверил комплектность</h2>
       <ul class="alerts" id="eChecks"></ul>
     </div>
   </div>
@@ -900,7 +1103,7 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
     <div class="wrap"><table id="eTable"></table></div>
   </div>
   <div class="panel">
-    <h2>Поиск позиции в базе <span>90 позиций демо · в платформе — вся база всех объектов</span></h2>
+    <h2>Поиск позиции в базе</h2>
     <div class="toolbar"><input id="eQ" type="search" placeholder="лоток, аккумулятор, панель вызова…" style="flex:1 1 260px"></div>
     <div class="wrap"><table id="eFind"></table></div>
   </div>
@@ -910,11 +1113,11 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
 <!-- ───────── СТОП-КРАН ОПЛАТЫ ───────── -->
 <section class="view" id="v-pay" hidden>
   <h1>Оплаты · стоп-кран</h1>
-  <p class="sub">Перед каждой оплатой субподрядчику программа сама проверяет шесть вещей и говорит: платить, придержать или нельзя — и почему. Ни один рубль не уходит раньше времени.</p>
-  <p class="tz"><b>Новое · стоп-кран оплаты (пилот)</b> — сделано: очередь актов на оплату, шесть проверок по каждому акту, сумма «к оплате» и «придержать», согласование одной кнопкой, готовый текст субподрядчику, журнал решений. В платформе оплаты заказчика и субподрядчикам придут из 1С.</p>
+
+
   <div class="tiles" id="payTiles"></div>
   <div class="panel" style="margin-bottom:14px">
-    <h2>Очередь на оплату <span>нажмите на строку — ниже разбор по акту · наведите на точку — что проверено</span></h2>
+    <h2>Очередь на оплату</h2>
     <div class="wrap"><table id="payTable"></table></div>
   </div>
   <div class="grid2">
@@ -925,13 +1128,13 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
     </div>
     <div>
       <div class="panel" style="margin-bottom:14px">
-        <h2>Правила стоп-крана <span>задаёт руководитель</span></h2>
+        <h2>Правила стоп-крана</h2>
         <label class="ck" style="margin-bottom:8px"><input type="checkbox" id="payAfter">Платим субподрядчику после оплаты заказчиком</label>
         <p class="note" id="payRule"></p>
-        <p class="note">Правило «после оплаты заказчиком» работает, только если оно записано в договоре субподряда. Гарантийное удержание — 5 % по договору.</p>
+
       </div>
       <div class="panel">
-        <h2>Журнал решений <span>кто, когда и что согласовал</span></h2>
+        <h2>Журнал решений</h2>
         <div class="wrap"><table id="payLog"></table></div>
       </div>
     </div>
@@ -940,8 +1143,8 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
 <!--/PLUS-VIEWS-->
 <section class="view" id="v-foreman" hidden>
   <h1>Мой день · прораб</h1>
-  <p class="sub">Телефон прораба: внести объём за четыре касания, посмотреть, что внесено сегодня, отправить допработу с фото. Без связи записи копятся и уходят, когда появится сеть.</p>
-  <p class="tz"><b>ТЗ · блоки 1 и 3 — ввод на объекте</b> — сделано: объём за четыре касания с подсказкой остатка и лимита; «Закрыть остаток»; допработа с объекта сразу в реестр допработ; часы бригады по системам; всё уходит в ПТО. Фаза 1: приложение на телефоне с фото и работой без связи.</p>
+
+
   <div class="tiles" id="fTiles"></div>
   <div class="jgrid fgrid">
     <div class="phone phone2">
@@ -967,9 +1170,9 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
       <div class="wrap"><table id="hTable"></table></div>
       <div id="hWarn" class="warnbox" hidden></div><div id="hOk" class="okbox" hidden></div>
       <button class="pri" id="hSave" type="button" style="margin-top:10px">Отправить часы</button>
-      <p class="note">Час без системы не сохраняется — тогда ФОТ ложится в себестоимость системы. Исправить после отправки — только с причиной: видно кто, когда, было/стало. Самозанятые сюда не вносятся: по ним акт «объём × расценка» и чек.</p></div>
+      </div>
     <div class="panel"><h2>Внесено сегодня <span id="fTodayCap">2 ноября</span></h2><div class="wrap"><table id="fToday"></table></div>
-      <p class="note">Записи с меткой «ожидает сети» отправятся сами. Исправить запись можно до конца дня, дальше — через ПТО.</p></div>
+      </div>
     </div>
   </div>
 </section>
@@ -977,12 +1180,12 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
 <!-- ───────── КАБИНЕТ СУБПОДРЯДЧИКА ───────── -->
 <section class="view" id="v-sub" hidden>
   <h1>Кабинет субподрядчика</h1>
-  <p class="sub">Субподрядчик видит только свои объёмы по своей расценке и свои акты. Сметные расценки, маржа и другие исполнители ему не показываются. Доступ бесплатный, по ссылке.</p>
-  <p class="tz"><b>ТЗ · блоки 3 и 4 — кабинет субподрядчика</b> — сделано: свои объёмы по своей расценке, свои акты, «где мой акт» по шагам, подтвердить или оспорить с причиной (уходит в ПТО и руководителю), скачать акт в Word. Сметные цены и маржа скрыты. Доступ бесплатный, по ссылке.</p>
+
+
   <div class="tiles" id="subTiles"></div>
-  <div class="panel" style="margin-bottom:16px"><h2>Где мой акт <span>статус в реальном времени</span></h2><div id="subWhere"></div></div>
+  <div class="panel" style="margin-bottom:16px"><h2>Где мой акт</h2><div id="subWhere"></div></div>
   <div class="grid2">
-    <div class="panel"><h2>Мои акты <span>подтверждение — одной кнопкой</span></h2><div class="wrap"><table id="subActs"></table></div></div>
+    <div class="panel"><h2>Мои акты</h2><div class="wrap"><table id="subActs"></table></div></div>
     <div class="panel"><h2>Мои объёмы <span>принято генподрядчиком</span></h2><div class="wrap"><table id="subRows"></table></div></div>
   </div>
 </section>
@@ -990,8 +1193,8 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
 <!-- ───────── КАБИНЕТ ЗАКАЗЧИКА ───────── -->
 <section class="view" id="v-client" hidden>
   <h1>Кабинет заказчика · Монолит</h1>
-  <p class="sub">Заказчик видит ход работ по договору и сданные КС-2. Субподрядчики, расценки и себестоимость генподрядчика скрыты.</p>
-  <p class="tz"><b>ТЗ · блоки 1, 2 и 5 — кабинет заказчика</b> — сделано: ход работ по 15 системам, реестр КС-2, срок, уведомления о допработах с ответом «объём подтверждён / оплата согласована / отклонить» (ответ уходит генподрядчику). Субподрядчики и себестоимость скрыты.</p>
+
+
   <div class="tiles" id="clTiles"></div>
   <div class="grid2">
     <div class="panel"><h2>Выполнение по системам <span>сдано по КС-2, % от договора</span></h2><div class="wrap"><table id="clSys"></table></div></div>
@@ -1002,40 +1205,40 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
   </div>
   <div class="panel" style="margin-top:16px"><h2>Уведомления о дополнительных работах <span id="clNoteCap"></span></h2>
     <div class="wrap"><table id="clNotes"></table></div>
-    <p class="note">Уведомление по ст. 743 ГК: генподрядчик сообщает о работах вне договора и ждёт ответа 10 дней. Два отдельных решения: «объём подтверждён» (технадзор видел работу) и «оплата согласована» (готовы оплатить, идёт в ДС). Ответ сразу виден генподрядчику на экране «Допработы».</p></div>
+    </div>
 </section>
 
 <!-- ───────── ДОПРАБОТЫ ───────── -->
 <section class="view" id="v-extra" hidden>
   <h1>Допработы: вне утверждённой сметы</h1>
-  <p class="sub">Всё, что подрядчик сделал сверх сметы, лежит здесь, а не в журнале КС. Пока не принято решение, оно не попадает в акт.</p>
-  <p class="tz"><b>ТЗ · блок 2 «Контроль допработ»</b> — сделано: реестр со статусами и сигналом (дни висения, срок ст. 743 ГК); две суммы — «стоит нам» и «заказчику»; решение по строке, без него в акт не попадает; уведомление заказчику и его ответ в кабинете заказчика; два «да» заказчика; версии сумм; порог 10 % по ст. 744; допработа с объекта от прораба. Фаза 1: фото и подпись технадзора на телефоне, ДС и смета на допработы в Word.</p>
+
+
   <div class="tiles" id="xTiles"></div>
-  <div class="panel"><h2>Допработы <span id="xCount"></span></h2><div class="seg" id="xSeg"></div><ul class="alerts" id="xMsg" hidden style="margin:8px 0"></ul><ul class="alerts" id="xMsg" hidden style="margin:8px 0"></ul><div class="wrap"><table id="xTable"></table></div><p class="note">Статус двигается кнопкой в строке: выявлено → согласовано внутри → выставлено заказчику → принято (ДС). В бюджет и в акт допработа попадает только после «принято».</p></div>
+  <div class="panel"><h2>Допработы <span id="xCount"></span></h2><div class="seg" id="xSeg"></div><ul class="alerts" id="xMsg" hidden style="margin:8px 0"></ul><ul class="alerts" id="xMsg" hidden style="margin:8px 0"></ul><div class="wrap"><table id="xTable"></table></div></div>
 </section>
 
 <!-- ───────── АКТЫ ───────── -->
 <section class="view" id="v-acts" hidden>
   <h1>Акты для субподрядчиков</h1>
-  <p class="sub">Акт собирается из принятых объёмов за период по кнопке. Номер пишется обратно в журнал, второй раз те же объёмы не заактировать.</p>
-  <p class="tz"><b>ТЗ · блок 4 «Автоформирование актов»</b> — сделано: акт субподрядчику из принятых объёмов по кнопке; реестр; защита от двойного закрытия (резерв объёмов, «повторно не заактировать»); решение по каждой строке; проверка акта; правило закрытия; корректировочный акт; Word по ГОСТ Р 7.0.97; КС-2 и КС-3 заказчику; уведомление субподрядчику. Фаза 1: КС-6а, ДС, XML для ЭДО, обмен с 1С.</p>
+
+
   <div class="toolbar">
     <select id="aWho"></select>
     <select id="aMon"></select>
     <button class="pri" id="aMake">Сформировать акт</button>
     <button class="sec" id="aCheck" type="button">Проверить акт</button>
     <button class="sec" id="aDocx" title="Word: A4, Times New Roman 12, поля 20/10/20/20 мм — ГОСТ Р 7.0.97-2016"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Скачать Word</button>
-    <span class="note" style="margin:0">→ строка в реестре, номер в журнал, уведомление субподрядчику; акт в Word — по кнопке</span>
+
   </div>
   <div class="panel" style="margin-bottom:14px"><h2>Документы заказчику <span>унифицированные формы № 100 · Word</span></h2>
     <div class="toolbar" style="margin:0"><select id="ksSys" aria-label="Система"></select><select id="ksMon" aria-label="Период"><option value="10">октябрь 2026</option><option value="09">сентябрь 2026</option></select>
     <button class="sec" id="ks2" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>КС-2</button>
     <button class="sec" id="ks3" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>КС-3</button>
-    <span class="note" style="margin:0">КС-2 — по позициям сметы из принятых заказчиком объёмов за период; КС-3 — нарастающим итогом по системам, НДС 22 %.</span></div></div>
-  <div class="panel" style="margin-bottom:14px"><h2>Правило закрытия субподрядчику <span>настройка объекта · меняет руководитель</span></h2>
-    <div class="toolbar" style="margin:0"><div class="seg" id="ruleSeg"></div><label for="ruleTol">допуск сверх сданного заказчику</label><select id="ruleTol"><option value="0">0 %</option><option value="0.05">5 %</option><option value="0.1" selected>10 %</option><option value="0.15">15 %</option></select></div>
+    </div></div>
+  <div class="panel" style="margin-bottom:14px"><h2>Запись в журнал до сдачи <span>настройка объекта · меняет руководитель</span></h2>
+    <div class="toolbar" style="margin:0"><div class="seg" id="ruleSeg"></div><label for="ruleTol">порог для записи в журнал</label><select id="ruleTol"><option value="0">0 %</option><option value="0.05">5 %</option><option value="0.1" selected>10 %</option><option value="0.15">15 %</option></select></div>
     <p class="note" id="ruleNote"></p></div>
-  <div class="panel" style="margin-bottom:14px"><h2>Комплектность перед актом <span id="chkCap"></span></h2><div class="chk" id="chk"></div><p class="note">Акт не уходит субподрядчику, пока чек-лист не закрыт. Документы с истекающим сроком подсвечиваются за 30 дней.</p></div>
+  <div class="panel" style="margin-bottom:14px"><h2>Комплектность перед актом <span id="chkCap"></span></h2><div class="chk" id="chk"></div></div>
   <div class="panel" style="margin-bottom:14px"><h2>Реестр актов</h2><div class="wrap"><table id="aReg"></table></div></div>
   <div class="panel" id="actCheck" hidden style="margin-bottom:14px"></div>
   <div class="actbar" id="actBar"><b id="actBarNo">Акт</b><button class="sec" id="aCheck2" type="button">Проверить акт</button><button class="pri" id="aDocx2" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Скачать акт в Word</button><button class="sec" id="aFold" type="button">Свернуть акт</button></div>
@@ -1089,14 +1292,15 @@ const planMargin=.18 /* плановая маржинальность СМР и�
 const RULE={mode:"warn",tol:.10};
 const RULE_L={free:"Свободно",warn:"Предупреждать",block:"Запрещать"};
 const OBJ={start:new Date(2026,4,1),today:new Date(2026,10,2),end:new Date(2027,4,31)}; // старт — май 2026 (первый табель)
-// два потолка по строке: остаток договора и сдано заказчику + допуск
+// Допуск влияет только на ввод в журнал. Лимит акта всегда равен сдаче.
 function capCheck(r,q){
-  const restC=r.qty-r.sub, lim=r.client*(1+RULE.tol)-r.sub, u=r.unit, f=v=>(Math.round(v*100)/100).toLocaleString("ru-RU");
+  const restC=r.qty-r.sub, lim=r.client*(1+RULE.tol)-r.sub, u=r.unit, f=v=>(Math.round(v*1000)/1000).toLocaleString("ru-RU");
   if(q>restC) return {lvl:"extra",msg:`Больше остатка по смете на ${f(q-Math.max(0,restC))} ${u} — уйдёт в «Допработы» на решение, в акт не попадёт.`};
-  if(RULE.mode!=="free"&&q>lim){const over=q-Math.max(0,lim);
-    return RULE.mode==="block"
-     ?{lvl:"block",msg:`Запрещено правилом объекта: сдано заказчику ${f(r.client)} ${u}, принято у подрядчика ${f(r.sub)} ${u}, допуск ${Math.round(RULE.tol*100)} %. Сверх лимита ${f(over)} ${u} — записать после КС-2 или с отметкой руководителя и причиной.`}
-     :{lvl:"warn",msg:`Сверх сданного заказчику (+${Math.round(RULE.tol*100)} %) на ${f(over)} ${u}. Запишется как «аванс под контроль»: в акт — только с отметкой руководителя.`}}
+  const over=q-Math.max(0,r.client-r.sub);
+  if(over>0.0005){
+    if(RULE.mode==="block"&&q>lim)return {lvl:"block",msg:`Правило объекта запрещает запись. Сверх сдачи ${f(over)} ${u}.`};
+    return {lvl:"warn",msg:`Сверх сдачи ${f(over)} ${u}. В журнале объём сохранится. В акт его можно включить после подтверждения сдачи заказчику.`};
+  }
   return {lvl:"ok",msg:""};
 }
 const EXTRA=[ // sum — стоит нам (цена субподрядчика), cl — выставим заказчику; notice — уведомление по ст. 743 ГК; y1 — объём подтверждён технадзором, y2 — оплата согласована заказчиком
@@ -1230,7 +1434,7 @@ function monthChart(){
   g+=`<text x="${x(5)+8}" y="${y(pts[5][1])+4}" text-anchor="start" style="fill:var(--sub);font-weight:600">${fmtM(T_SUB)}</text><text x="${x(5)+8}" y="${y(pts[5][0])+4}" text-anchor="start" style="fill:var(--client);font-weight:600">${fmtM(T_CLIENT)}</text></svg>`;
   g+=`<div class="legend"><span><b style="background:var(--client)"></b>сдано заказчику, нарастающим</span><span><b style="background:var(--sub)"></b>принято у подрядчиков</span></div>`;
   const sk=pts.map(p=>p[1]-p[0]);
-  g+=`<div class="wrap" style="margin-top:8px"><table class="mini"><tr><th>Перекос нарастающим</th>${MONTHS.map(m=>`<th class="n">${m}</th>`).join("")}</tr><tr><td>млн ₽</td>${sk.map(v=>`<td class="n">${(v/1e6).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2})}</td>`).join("")}</tr><tr><td>за месяц</td>${sk.map((v,i)=>`<td class="n" style="color:${i&&v-sk[i-1]>0?"var(--bad)":"var(--ok)"}">${i?(v-sk[i-1]>=0?"+":"−")+Math.abs((v-sk[i-1])/1e6).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2}):"—"}</td>`).join("")}</tr></table></div><p class="note">Дыра растёт каждый месяц — правило закрытия «Предупреждать» или «Запрещать» останавливает её рост с первого акта.</p>`;
+  g+=`<div class="wrap" style="margin-top:8px"><table class="mini"><tr><th>Перекос нарастающим</th>${MONTHS.map(m=>`<th class="n">${m}</th>`).join("")}</tr><tr><td>млн ₽</td>${sk.map(v=>`<td class="n">${(v/1e6).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2})}</td>`).join("")}</tr><tr><td>за месяц</td>${sk.map((v,i)=>`<td class="n" style="color:${i&&v-sk[i-1]>0?"var(--bad)":"var(--ok)"}">${i?(v-sk[i-1]>=0?"+":"−")+Math.abs((v-sk[i-1])/1e6).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2}):"—"}</td>`).join("")}</tr></table></div>`;
   document.getElementById("monthChart").innerHTML=g;
 }
 function layers(){
@@ -1283,9 +1487,9 @@ function phone(){
   sel.addEventListener("change",upd);document.getElementById("pQty").addEventListener("input",upd);
   document.getElementById("pRestBtn").addEventListener("click",()=>{const r=rows[+sel.value];document.getElementById("pQty").value=Math.max(0,Math.round((r.qty-r.sub)*100)/100);upd()});
   document.getElementById("pSave").addEventListener("click",()=>{const r=rows[+sel.value],c=capCheck(r,+document.getElementById("pQty").value||0);const o=document.getElementById("pOk");o.hidden=false;
-    o.textContent=c.lvl==="block"?"Не записано: правило объекта. Нужна отметка руководителя с причиной.":c.lvl==="warn"?"Записано как «аванс под контроль» · ждёт отметки руководителя.":c.lvl==="extra"?"Записано в «Допработы» со статусом «выявлено».":"Записано. Запись #1 842 · в акт за ноябрь.";o.className=c.lvl==="block"?"warnbox":"ok";
+    o.textContent=c.lvl==="block"?"Правило объекта запрещает запись до сдачи.":c.lvl==="warn"?"Записано в журнал. Сверх сдачи в акт не попадёт.":c.lvl==="extra"?"Записано в «Допработы» со статусом «выявлено».":"Записано в журнал выполнения.";o.className=c.lvl==="block"?"warnbox":"ok";
     if(c.lvl==="extra")addExtraFrom(r,Math.round(((+document.getElementById("pQty").value||0)-Math.max(0,r.qty-r.sub))*100)/100,r.sys);
-    else if(c.lvl!=="block"){send("pto",`Запись в журнал: ${r.code} · ${r.name.slice(0,40)} — ${+document.getElementById("pQty").value||0} ${r.unit}, ${document.getElementById("pWho").value}`,"journal");if(c.lvl==="warn")send("director",`Аванс под контроль: ${r.code} сверх сданного заказчику — нужна ваша отметка`,"journal")}});
+    else if(c.lvl!=="block"){send("pto",`Запись в журнал: ${r.code} · ${r.name.slice(0,40)} — ${+document.getElementById("pQty").value||0} ${r.unit}, ${document.getElementById("pWho").value}`,"journal");if(c.lvl==="warn")send("director",`В журнале сверх сдачи: ${r.code} сверх сданного заказчику — в акт не входит`,"journal")}});
   document.getElementById("pQty").value=40;upd();
 }
 
@@ -1384,17 +1588,22 @@ function renderAct(no, who, mon, share, note){
   const raw=r=>isPc(r)?Math.max(1,Math.round(r.sub*share)):Math.round(r.sub*share*100)/100;
   const signed=(ACTS.find(a=>a[0]===no)||[])[5]||""; const live=!signed.startsWith("подписан");
   const OV={}; // строки сверх сданного заказчику: {over, cut}
-  rs.forEach(r=>{const allow=r.client*(1+RULE.tol)-(r.sub-raw(r)); const over=raw(r)-Math.max(0,allow); if(RULE.mode!=="free"&&over>0.005) OV[r.code]={over:rnd(r,over),cut:live&&RULE.mode==="block"}});
-  const q0=r=>OV[r.code]&&OV[r.code].cut?Math.max(0,rnd(r,raw(r)-OV[r.code].over)):raw(r);
+  const allowed=r=>{
+    const scale=isPc(r)?1:100, prior=Math.max(0,r.sub-raw(r));
+    const available=Math.max(0,Math.min(r.client,r.qty,r.sub)-prior);
+    return Math.min(raw(r),Math.floor(available*scale+1e-7)/scale);
+  };
+  rs.forEach(r=>{const over=raw(r)-allowed(r);if(over>0.0005)OV[r.code]={over:rnd(r,over),cut:live}});
+  const q0=r=>live?allowed(r):raw(r);
   const DEC=(window.ACT_DEC=window.ACT_DEC||{})[no]||(window.ACT_DEC[no]={});
-  const q=r=>{const d=DEC[r.code];if(!d||d.t==="ok")return q0(r);if(d.t==="defer")return 0;return d.q};
+  const q=r=>{const d=DEC[r.code];if(!d||d.t==="ok")return q0(r);if(d.t==="defer")return 0;return Math.min(q0(r),Math.max(0,rnd(r,d.q||0)))};
   const tot=sum(rs,r=>q(r)*r.rate);const deferred=rs.filter(r=>DEC[r.code]&&DEC[r.code].t==="defer"),partial=rs.filter(r=>DEC[r.code]&&DEC[r.code].t==="part");
   const [mName,yr]=mon.split(" "); const mi={"октябрь":"10","сентябрь":"09","ноябрь":"11"}[mName]; const last={"10":"31","09":"30","11":"30"}[mi];
   const all=rows.filter(r=>r.who===who&&r.sub>0).length;
   document.getElementById("act").innerHTML=`${note?`<div class="alerts" style="margin-bottom:14px;font-family:var(--sans)"><li class="ok">${note}</li></div>`:""}<h2>АКТ № ${no} о приёмке выполненных работ</h2><div style="text-align:center;">за период с 01.${mi}.${yr} по ${last}.${mi}.${yr}</div>
   <div class="meta"><div><b>Заказчик (Генподрядчик):</b> ООО «АСТЭКС»</div><div><b>Подрядчик:</b> ${who}</div><div><b>Объект:</b> ЖК «Публицист 11»</div><div><b>Договор субподряда:</b> № СП-${String(SUBS.indexOf(who)+1).padStart(2,"0")}/2026 от 14.05.2026</div></div>
   <div class="wrap"><table><tr><th>№</th><th>Шифр сметы</th><th>Наименование работ</th><th>Ед.</th><th>Кол-во</th><th>Цена, ₽</th><th>Сумма, ₽</th><th class="dec">Решение</th></tr>
-  ${rs.map((r,i)=>{const d=DEC[r.code]||{t:"ok"};return `<tr class="${d.t==="defer"?"deferred":""}"><td style="text-align:center">${i+1}</td><td style="text-align:center">${r.code}</td><td>${r.name}${OV[r.code]?`<div class="who" style="color:${OV[r.code].cut?"var(--bad)":"var(--warn)"}">${OV[r.code].cut?"сверх сданного заказчику "+OV[r.code].over+" "+r.unit+" — перенесено в «аванс под контроль»":"сверх сданного заказчику "+OV[r.code].over+" "+r.unit+(live?" — нужна отметка руководителя":" — подписан до правила")}</div>`:""}${d.t!=="ok"?`<div class="who">${d.t==="part"?"принято частично":"отложено"}${d.why?" · "+d.why:""}${d.t==="part"?" · подано "+q0(r):""}</div>`:""}</td><td style="text-align:center">${r.unit}</td><td class="n">${q(r)}</td><td class="n">${fmt(r.rate)}</td><td class="n">${fmt(q(r)*r.rate)}</td><td class="dec"><select data-code="${r.code}" aria-label="Решение по позиции"><option value="ok"${d.t==="ok"?" selected":""}>Принять</option><option value="part"${d.t==="part"?" selected":""}>Частично</option><option value="defer"${d.t==="defer"?" selected":""}>Отложить</option></select>${d.t!=="ok"?`<input class="inl" data-code="${r.code}" placeholder="причина" value="${d.why||""}" aria-label="Причина">`:""}${d.t==="part"?`<input class="inl qty" type="number" data-code="${r.code}" value="${d.q}" aria-label="Принято">`:""}</td></tr>`}).join("")}
+  ${rs.map((r,i)=>{const d=DEC[r.code]||{t:"ok"};return `<tr class="${d.t==="defer"?"deferred":""}"><td style="text-align:center">${i+1}</td><td style="text-align:center">${r.code}</td><td>${r.name}${OV[r.code]?`<div class="who" style="color:${OV[r.code].cut?"var(--bad)":"var(--warn)"}">${OV[r.code].cut?"сверх сданного заказчику "+OV[r.code].over+" "+r.unit+" — исключено из акта":"сверх сданного заказчику "+OV[r.code].over+" "+r.unit+" — подписан до правила"}</div>`:""}${d.t!=="ok"?`<div class="who">${d.t==="part"?"принято частично":"отложено"}${d.why?" · "+d.why:""}${d.t==="part"?" · подано "+q0(r):""}</div>`:""}</td><td style="text-align:center">${r.unit}</td><td class="n">${q(r)}</td><td class="n">${fmt(r.rate)}</td><td class="n">${fmt(q(r)*r.rate)}</td><td class="dec"><select data-code="${r.code}" aria-label="Решение по позиции"><option value="ok"${d.t==="ok"?" selected":""}>Принять</option><option value="part"${d.t==="part"?" selected":""}>Частично</option><option value="defer"${d.t==="defer"?" selected":""}>Отложить</option></select>${d.t!=="ok"?`<input class="inl" data-code="${r.code}" placeholder="причина" value="${d.why||""}" aria-label="Причина">`:""}${d.t==="part"?`<input class="inl qty" type="number" data-code="${r.code}" min="0" max="${q0(r)}" value="${q(r)}" aria-label="Принято">`:""}</td></tr>`}).join("")}
   <tr><td colspan="6" style="text-align:right"><b>Итого без НДС</b></td><td class="n"><b>${fmtS(tot)}</b></td><td class="dec"></td></tr><tr><td colspan="6" style="text-align:right">Гарантийное удержание 5 %</td><td class="n">${fmtS(-tot*.05)}</td><td class="dec"></td></tr><tr><td colspan="6" style="text-align:right">Генподрядные услуги 3 % (п. 4.6 договора субподряда)</td><td class="n">${fmtS(-tot*.03)}</td><td class="dec"></td></tr><tr><td colspan="6" style="text-align:right"><b>К оплате без НДС</b></td><td class="n"><b>${fmtS(tot*.92)}</b></td><td class="dec"></td></tr></table></div>
   ${deferred.length||partial.length?`<p class="note">${deferred.length?`Отложено ${deferred.length} поз. на сумму ${fmt(sum(deferred,r=>q0(r)*r.rate))} ₽ — перейдут в акт следующего периода. `:""}${partial.length?`Частично принято ${partial.length} поз. — остаток ${fmt(sum(partial,r=>(q0(r)-q(r))*r.rate))} ₽ переносится.`:""} Субподрядчик видит причину в своём кабинете.</p>`:""}
   <p style="margin:10px 0 0">В демо загружены 90 из 585 позиций сметы, поэтому на экране первые ${rs.length} строк из ${all}, а сумма меньше суммы акта в реестре (там — по всем позициям). Объёмы приняты по журналу выполнения за ${mon}, подтверждены прорабом ${last}.${mi}.${yr}. Работы вне сметы попадают в акт только после решения в «Допработах».</p>
@@ -1455,7 +1664,7 @@ function corrForm(no){
   <input id="crQty" class="inl" type="number" min="0" step="any" aria-label="Снять объём" style="width:110px"><span id="crUnit" class="note" style="margin:0"></span>
   <input id="crWhy" class="inl" placeholder="причина: снято заказчиком по КС-2 № 6" aria-label="Причина" style="width:280px">
   <button class="pri" id="crMake" type="button">Сформировать</button></div>
-  <p class="note">Подписанный акт не меняется. Корректировочный уменьшает объём и сумму с минусом, удержание и генуслуги пересчитываются в обратную сторону. Снятый объём возвращается в остаток позиции в журнале.</p>`;
+  `;
   const pos=document.getElementById("crPos"),qty=document.getElementById("crQty");
   const upd=()=>{const r=rs.find(x=>x.code===pos.value);qty.value=r.unit==="шт"||r.unit==="компл"?Math.max(1,Math.round(r.sub*.05)):Math.round(r.sub*.05*100)/100;document.getElementById("crUnit").textContent=`${r.unit} из ${r.sub} закрытых · ${fmt(r.rate)} ₽ за ${r.unit}`};
   pos.addEventListener("change",upd);upd();
@@ -1515,19 +1724,20 @@ function ruleUI(){
   seg.innerHTML=Object.entries(RULE_L).map(([k,l])=>`<button type="button" data-k="${k}" class="${RULE.mode===k?"on":""}">${l}</button>`).join("");
   seg.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{RULE.mode=b.dataset.k;ruleUI();rerenderAct()}));
   const t=document.getElementById("ruleTol");t.value=String(RULE.tol);t.onchange=()=>{RULE.tol=+t.value;ruleUI();rerenderAct()};
-  document.getElementById("ruleNote").innerHTML={free:"Принимается любой объём в пределах сметы. Перекос виден на сводной, но не останавливает акт.",
-    warn:`Объём сверх сданного заказчику (+${Math.round(RULE.tol*100)} %) принимается как <b>«аванс под контроль»</b>: строка в акте помечена, в акт уходит только с отметкой руководителя.`,
-    block:`Объём сверх сданного заказчику (+${Math.round(RULE.tol*100)} %) <b>не попадает в акт</b>: строка урезается до лимита, остаток ждёт КС-2. Открыть может только руководитель с причиной — пишется в журнал.`}[RULE.mode]+
-    " Второй потолок всегда — остаток по договору субподряда: сверх него запись уходит в «Допработы».";
+  t.disabled=RULE.mode!=="block";
+  document.getElementById("ruleNote").innerHTML={free:"Можно записывать выполнение в пределах сметы.",
+    warn:"В журнале сохраняется предупреждение о превышении сдачи.",
+    block:`Журнал блокирует запись выше сданного объёма с учётом порога ${Math.round(RULE.tol*100)} %.`}[RULE.mode]+
+    " В любом режиме в новые акты можно включить только объём в пределах сдачи по подписанным КС-2 и КС-3.";
 }
 function rerenderAct(){const a=ACT_STATE;if(!a||a.base)return;const share=a.mon.startsWith("ноябрь")?.15:.23;renderAct(a.no,a.who,a.mon,share,"")}
 // проверка акта перед отправкой — как экспертиза в Smeta.ru
 function checkAct(){
   const a=ACT_STATE;if(!a)return; const who=a.who; const L=[];
   const ov=Object.keys(a.ov||{}); const cut=ov.filter(k=>a.ov[k].cut).length;
-  L.push(ov.length?[cut?"warn":"bad",`<b>Сверх сданного заказчику: ${ov.length} строк.</b> ${cut?"Урезаны правилом «Запрещать» — остаток ждёт КС-2.":!a.live?"Акт подписан до правила — строки учтены в перекосе, новые акты пойдут по правилу.":RULE.mode==="warn"?"Нужна отметка руководителя по каждой строке, иначе акт не уйдёт.":"Учтено в перекосе."}`]:["ok","<b>Все строки в пределах сданного заказчику</b> (+ допуск)."]);
+  L.push(ov.length?[cut?"warn":"bad",`<b>Сверх сданного заказчику: ${ov.length} строк.</b> ${cut?"Превышение исключено из акта до подтверждения сдачи.":"Архивный акт подписан до введения проверки. Сверьте объёмы."}`]:["ok","<b>Все строки в пределах сданного заказчику.</b>"]);
   const ch=(CHK[who]||CHK.default).filter(x=>x[1]!=="ok"); L.push(ch.length?["warn","<b>Комплектность:</b> "+ch.map(x=>x[0]+" — "+x[2]).join("; ")+"."]:["ok","<b>Комплектность</b> закрыта: объёмы, фото, исполнительная, доверенность, сертификаты, договор."]);
-  const dup=ACTS.filter(x=>x[1]===who&&x[2]===a.mon).length; L.push(dup>1?["bad",`<b>За ${a.mon} у «${who}» ${dup} акта</b> — проверьте двойное закрытие.`]:["ok",`<b>Двойного закрытия нет:</b> объёмы этого акта зарезервированы и в другой акт не попадут, пока он не подписан или не отменён.`]);
+  const dup=ACTS.filter(x=>x[1]===who&&x[2]===a.mon).length; L.push(dup>1?["bad",`<b>За ${a.mon} у «${who}» ${dup} акта</b> — проверьте двойное закрытие.`]:["ok",`<b>Двойного закрытия нет:</b> объёмы этого акта зарезервированы и в другой акт не попадут, пока этот акт действует.`]);
   const ex=EXTRA.filter(x=>x.who===who&&x.st<2); L.push(ex.length?["warn",`<b>Допработы без решения у «${who}»: ${ex.length}</b> на ${fmt(sum(ex,x=>x.sum))} ₽ — в акт не включены.`]:["ok","<b>Допработ без решения нет.</b>"]);
   const zero=a.rs.filter(r=>a.q(r)<=0).length; if(zero)L.push(["warn",`<b>${zero} строк с нулевым объёмом</b> — уберите или отложите.`]);
   const bad=L.filter(x=>x[0]!=="ok").length;
@@ -1631,18 +1841,18 @@ function foreman(){
     const q=+document.getElementById("fQty").value||0;document.getElementById("fMoney").textContent=`${r.who} · × ${fmt(r.rate)} ₽ = ${fmt(q*r.rate)} ₽`;
     const w=document.getElementById("fWarn"),c=capCheck(r,q);w.hidden=c.lvl==="ok";w.textContent=c.msg;w.className="warnbox"+(c.lvl==="warn"?" soft":"");document.getElementById("fOk").hidden=true};
   sel.addEventListener("change",upd);document.getElementById("fQty").addEventListener("input",upd);upd();
-  const table=()=>{document.getElementById("fToday").innerHTML=`<tr><th>Время</th><th>Позиция</th><th>Система</th><th class="n">Объём</th><th>Исполнитель</th><th>Статус</th></tr>`+TODAY.map(x=>`<tr><td class="n" style="text-align:left">${x.t}</td><td>${x.code!=="—"?x.code+" · ":""}${x.name}</td><td>${x.sys}</td><td class="n">${x.qty}</td><td>${x.who}${x.worker?" · "+bgEsc(x.worker):""}</td><td>${x.st==="sent"?'<span class="pill ok">в журнале</span>':x.st==="queue"?'<span class="pill queue">ожидает сети</span>':x.st==="adv"?'<span class="pill warn">аванс под контроль</span>':'<span class="pill warn">допработа · на решении</span>'}</td></tr>`).join("");
+  const table=()=>{document.getElementById("fToday").innerHTML=`<tr><th>Время</th><th>Позиция</th><th>Система</th><th class="n">Объём</th><th>Исполнитель</th><th>Статус</th></tr>`+TODAY.map(x=>`<tr><td class="n" style="text-align:left">${x.t}</td><td>${x.code!=="—"?x.code+" · ":""}${x.name}</td><td>${x.sys}</td><td class="n">${x.qty}</td><td>${x.who}${x.worker?" · "+bgEsc(x.worker):""}</td><td>${x.st==="sent"?'<span class="pill ok">в журнале</span>':x.st==="queue"?'<span class="pill queue">ожидает сети</span>':x.st==="adv"?'<span class="pill warn">ожидает сдачи</span>':'<span class="pill warn">допработа · на решении</span>'}</td></tr>`).join("");
     const q=TODAY.filter(x=>x.st==="queue").length;
     document.getElementById("fTiles").innerHTML=[["Записей сегодня",TODAY.length,"по журналу и допработам",""],["Ожидают сети",q,q?"отправятся сами":"всё отправлено",q?"warn":"ok"],["Допработ на решении",TODAY.filter(x=>x.st==="extra").length,"с фото","warn"],["Мои системы","15","объект «Публицист 11»",""]].map(([l,v,d,c])=>`<div class="tile ${c}"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("")};
   table();
   document.getElementById("fRestBtn").addEventListener("click",()=>{const r=rows[+sel.value];document.getElementById("fQty").value=Math.max(0,Math.round((r.qty-r.sub)*100)/100);upd()});
   document.getElementById("fSave").addEventListener("click",()=>{const r=rows[+sel.value];const q=+document.getElementById("fQty").value||0;const now=new Date();const c=capCheck(r,q);const o=document.getElementById("fOk");o.hidden=false;
     if(!(q>0)){o.className="warnbox";o.textContent="Введите положительный объём.";return}
-    if(c.lvl==="block"){o.className="warnbox";o.textContent="Не записано: правило объекта «Запрещать». Попросите руководителя открыть с причиной.";return}
+    if(c.lvl==="block"){o.className="warnbox";o.textContent="Правило объекта запрещает запись до сдачи.";return}
     TODAY.push({t:now.getHours()+":"+String(now.getMinutes()).padStart(2,"0"),code:r.code,name:r.name.slice(0,40),sys:ss.value,qty:q+" "+r.unit,who:r.who,worker:document.querySelector("#demoWorker:enabled")?.value||"",st:c.lvl==="extra"?"extra":c.lvl==="warn"?"adv":"sent"});table();
     if(c.lvl==="extra")addExtraFrom(r,Math.round((q-Math.max(0,r.qty-r.sub))*100)/100,ss.value);
-    else{send("pto",`Прораб записал: ${r.code} · ${r.name.slice(0,40)} — ${q} ${r.unit}, ${r.who}, система ${ss.value}`,"journal");if(c.lvl==="warn")send("director",`Аванс под контроль: ${r.code}, ${q} ${r.unit} сверх сданного заказчику — нужна ваша отметка`,"journal")}
-    o.className="ok";o.textContent=`Записано · ${r.code} · ${q} ${r.unit} · система ${ss.value}`+(c.lvl==="warn"?" · аванс под контроль":"");});
+    else{send("pto",`Прораб записал: ${r.code} · ${r.name.slice(0,40)} — ${q} ${r.unit}, ${r.who}, система ${ss.value}`,"journal");if(c.lvl==="warn")send("director",`В журнале сверх сдачи: ${r.code}, ${q} ${r.unit} сверх сданного заказчику — в акт не входит`,"journal")}
+    o.className="ok";o.textContent=`Записано · ${r.code} · ${q} ${r.unit} · система ${ss.value}`+(c.lvl==="warn"?" · ожидает сдачи":"");});
   document.getElementById("fExtra").addEventListener("click",()=>{const r=rows[+sel.value],q=+document.getElementById("fQty").value||0,o=document.getElementById("fOk");o.hidden=false;o.className="ok";
     if(q<=0){o.className="warnbox";o.textContent="Укажите объём допработы.";return}
     addExtraFrom(r,q,ss.value);o.textContent=`Допработа записана: ${r.code}, ${q} ${r.unit} — в «Допработах» со статусом «выявлено», руководитель и ПТО уведомлены.`;});
@@ -1840,8 +2050,7 @@ function bell(){
   const box=document.getElementById("inbox"); if(box.hidden) return;
   const L=INBOX_TAB==="in"?OUTBOX.filter(x=>x.to===ROLE):OUTBOX.filter(x=>x.from===ROLE);
   box.innerHTML=`<div class="tabs"><button type="button" data-t="in" class="${INBOX_TAB==="in"?"on":""}">Входящие ${n?`<b>${n}</b>`:""}</button><button type="button" data-t="out" class="${INBOX_TAB==="out"?"on":""}">Отправлено</button></div>`+
-   (L.length?L.map((x,i)=>`<div class="it${INBOX_TAB==="in"&&!x.read?" new":""}"><small>${x.t} · ${INBOX_TAB==="in"?"от: "+ROLE_ADDR[x.from]:"кому: "+x.label}</small>${x.what}${INBOX_TAB==="in"&&x.link?`<div><button type="button" class="sec act-btn ib-go" data-i="${OUTBOX.indexOf(x)}">Открыть</button></div>`:""}</div>`).join(""):`<div class="it"><small>${INBOX_TAB==="in"?"Входящих пока нет. Здесь появится всё, что вам отправят другие роли.":"Вы пока ничего не отправляли."}</small></div>`)+
-   `<div class="it"><small>Демо: сообщения живут, пока открыта страница. В платформе — хранятся на сервере и дублируются по каналам.</small></div>`;
+   (L.length?L.map((x,i)=>`<div class="it${INBOX_TAB==="in"&&!x.read?" new":""}"><small>${x.t} · ${INBOX_TAB==="in"?"от: "+ROLE_ADDR[x.from]:"кому: "+x.label}</small>${x.what}${INBOX_TAB==="in"&&x.link?`<div><button type="button" class="sec act-btn ib-go" data-i="${OUTBOX.indexOf(x)}">Открыть</button></div>`:""}</div>`).join(""):`<div class="it">${INBOX_TAB==="in"?"Нет входящих":"Нет отправленных"}</div>`);
   box.querySelectorAll(".tabs button").forEach(t=>t.addEventListener("click",e=>{e.stopPropagation();INBOX_TAB=t.dataset.t;bell()}));
   box.querySelectorAll(".ib-go").forEach(g=>g.addEventListener("click",e=>{e.stopPropagation();const x=OUTBOX[+g.dataset.i];x.read=true;box.hidden=true;bell();location.hash="#"+x.link}));
 }
@@ -2174,7 +2383,7 @@ let PINNED=null;
 function pinRole(r){
   PINNED=r; const m=document.getElementById("roleMenu"), R=ROLES[r];
   m.classList.add("pinned");
-  m.innerHTML=`<div class="cap">Вы вошли как</div><div class="me">${R.name}<small>${R.role}</small></div><button type="button" id="logoutBtn">Выйти<small>вернуться на экран входа</small></button>`;
+  m.innerHTML=`<div class="cap">Вы вошли как</div><div class="me">${R.name}<small>${R.role}</small></div><button type="button" id="logoutBtn">Выйти</button>`;
   m.querySelector("#logoutBtn").addEventListener("click",e=>{e.stopPropagation();const u=new URL(location.href);u.hash="";location.replace(u.href);location.reload()});
   if(!pinRole.on){pinRole.on=true;
     const _sr=setRole; setRole=function(x){if(PINNED&&x!==PINNED)return;_sr(x)};
@@ -2203,7 +2412,7 @@ function payQueue(){
     c.push(o>0?["warn","Сверх объёма по договору — это допработа, в оплату не идёт",o]:["ok","Все объёмы в пределах договора",0]);
     // 3. сдано заказчику
     const h3=Math.min(S-hold,ahead[who]); ahead[who]-=h3; hold+=h3;
-    c.push(h3>0?["warn",`Закрыто больше, чем сдано заказчику, сверх допуска ${Math.round(RULE.tol*100)} %`,h3]:["ok",RULE.mode==="free"?"Правило закрытия выключено — не проверяется":"В пределах допуска к сданному заказчику",0]);
+    c.push(h3>0?["warn",`Для оплаты превышен порог опережения сдачи ${Math.round(RULE.tol*100)} %`,h3]:["ok",RULE.mode==="free"?"Предупреждение об опережении оплаты выключено":"Опережение в пределах порога оплаты",0]);
     // 4. деньги от заказчика
     const u=CLIENT_UNPAID[who], h4=PAY.afterClient&&u?Math.round((S-hold)*u[0]):0; hold+=h4;
     c.push(h4>0?["warn",u[1],h4]:["ok",PAY.afterClient?"Заказчик оплатил сданное по этим системам":"Правило «после оплаты заказчика» выключено",0]);
@@ -2239,7 +2448,7 @@ function payView(){
   el.querySelectorAll("[data-pay]").forEach(b=>b.addEventListener("click",()=>{const x=Q.find(q=>q.no===b.dataset.pay);payDecide(x,"согласовано к оплате")}));
   el.querySelectorAll("[data-why]").forEach(b=>b.addEventListener("click",()=>{const x=Q.find(q=>q.no===b.dataset.why);payDecide(x,"причина отправлена")}));
   payDetail(Q.find(x=>x.no===PAY_SEL)); payJournal();
-  document.getElementById("payRule").innerHTML=`Допуск по закрытию: <b>${RULE_L[RULE.mode].toLowerCase()}${RULE.mode==="free"?"":", "+Math.round(RULE.tol*100)+" % от договора системы"}</b> — меняется на экране «Акты».`;
+  document.getElementById("payRule").innerHTML=`Режим записи в журнал <b>«${RULE_L[RULE.mode]}»</b>. Проверка оплаты ведётся отдельно. В новых актах превышение сдачи запрещено.`;
 }
 function payDetail(x){
   document.getElementById("payDetailT").innerHTML=`Разбор по акту ${x.no} <span>${x.who} · ${x.mon} · ${fmt(x.S)} ₽</span>`;
@@ -2678,7 +2887,6 @@ function mountSmrReview(journalView, payrollView, reference) {
   const label=append(box,"label","Выбрать три файла Excel","ks-upload");
   const files=append(label,"input"); files.type="file"; files.multiple=true; files.accept=".xlsx"; files.id="ksReviewFiles";
   const selection=append(box,"p",null,"note ks-selection");
-  append(box,"p","Выберите вместе журнал КС-6а и пару КС-2/КС-3 одного номера в формате АСТЭКС. Сверка выполняется на устройстве. Статус подписания и оплаты проверяется отдельно.","note");
   const check=append(box,"div"); check.setAttribute("aria-live","polite");
   let latest=0;
   files.onchange=async()=>{
@@ -2700,7 +2908,7 @@ function mountSmrReview(journalView, payrollView, reference) {
   const body=table(staff,["Сотрудник","К11","К12","На проект"]);
   for(const [name,k11,k12] of reference.staff) row(body,[name,k11+"%",k12+"%",(k11+k12)+"%"]);
   const calc=append(staff,"details");
-  append(calc,"summary","Рассчитать доли по полной сумме начисления");
+  append(calc,"summary","Рассчитать доли · без сохранения");
   const employee=append(append(calc,"label","Сотрудник"),"select");
   for(const [name] of reference.staff) employee.add(new Option(name));
   const salary=append(append(calc,"label","Начислено сотруднику за все проекты, ₽"),"input");
@@ -2725,7 +2933,7 @@ function mountSmrReview(journalView, payrollView, reference) {
     if (a+b<100) append(result,"p","Вне расчёта по «Публицисту» — "+(100-a-b)+"%.","note");
   }
   employee.onchange=salary.oninput=calculate;
-  append(calc,"p","Расчёт справочный. Введённая сумма не сохраняется и не добавляется в табель.","note");
+
 }
 
 function smrReviewExample() {
@@ -2761,6 +2969,212 @@ function tbZupBook(T){
   sheet["!cols"]=[26,12,32,18,18,24,25,30,30,44].map(wch=>({wch}));
   const book=XLSX.utils.book_new();XLSX.utils.book_append_sheet(book,sheet,"Сверка");
   return book;
+}
+
+// Упражнение для публичного демо. Записи живут только в открытой странице.
+function mountSmrDistribution(journalView) {
+  if (!journalView || journalView.querySelector("#smrDistribution")) return;
+
+  const panel = document.createElement("section");
+  panel.id = "smrDistribution";
+  panel.className = "panel smr-distribution";
+  panel.dataset.pilotBoss = "";
+  panel.hidden = !["director", "pto"].includes(ROLE);
+  const people = ["Подрядчик А", "Подрядчик Б", "Штатный монтажник"];
+  const quantities = [200, 100, 179];
+  // По ссылке для первого знакомства берём значения из учебного комплекта 0.7.0.
+  const pilot = new URLSearchParams(location.search).get("pilot") === "1";
+  const rates = pilot ? [80, 70, 60] : [75, 72, 60];
+  const ledger = [];
+  const byId = id => panel.querySelector("#dist" + id);
+  const quantity = mm => (mm / 1000).toLocaleString("ru-RU", { maximumFractionDigits: 3 }) + " м";
+  const money = cents => (cents / 100).toLocaleString("ru-RU", { maximumFractionDigits: 2 }) + " ₽";
+  const dateRu = iso => iso.split("-").reverse().join(".");
+  const waiting = "Технадзор принял работы, КС-2 пока не подписана";
+
+  function field(id, label, value, person = "") {
+    const accessibleName = person ? person + ", " + label : label;
+    return `<label>${label}<input id="dist${id}" inputmode="decimal" type="text"
+      aria-label="${accessibleName}" autocomplete="off" value="${value}" required></label>`;
+  }
+
+  panel.innerHTML = `
+    <h2>Распределение объёмов</h2>
+    <div class="dist-intro">Кабель · демо без сохранения</div>
+    <div class="dist-layout">
+      <div>
+        <div class="dist-inputs">
+          <label>Начало периода<input id="distFrom" type="date" value="2026-12-01" required></label>
+          <label>Конец периода<input id="distTo" type="date" value="2026-12-14" required></label>
+          ${field("Plan", "План за период, м", 500)}
+          ${field("Check", "По чек-листу за период, м", pilot ? 490 : 479)}
+        </div>
+        <div class="dist-signed">
+          <label>Основание для закрытия
+            <select id="distSource">
+              <option value="signed">Подписанные КС-2 и КС-3</option>
+              <option value="check"${pilot ? " selected" : ""}>Чек-лист технадзора</option>
+            </select>
+          </label>
+          <div id="distDocuments">
+            ${field("Signed", "По подписанным КС-2 и КС-3 с начала работ, м", 479)}
+          </div>
+          <p id="distPending" role="status" hidden></p>
+        </div>
+      </div>
+      <div>
+        <div class="dist-balance" aria-live="polite">
+          <div>Закрыто ранее<strong id="distPrior"></strong></div>
+          <div>За период<strong id="distTotal"></strong></div>
+          <div><span id="distBalanceLabel">Остаток</span><strong id="distBalance"></strong></div>
+        </div>
+        ${people.map((person, i) => `
+          <div class="dist-line">
+            <div><strong>${person}</strong><span id="distAmount${i}"></span></div>
+            ${field("Qty" + i, "Объём, м", quantities[i], person)}
+            ${field("Rate" + i, "Ставка, ₽/м", rates[i], person)}
+          </div>`).join("")}
+      </div>
+      <div class="dist-summary">
+        ${field("Budget", "СМР по бюджету, ₽/м", 70)}
+        <dl>
+          <div><dt>Бюджет на <span id="distBasis"></span></dt><dd id="distPlanned"></dd></div>
+          <div><dt id="distCostLabel">По расценкам исполнителей</dt><dd id="distCost"></dd></div>
+          <div><dt>Отклонение от бюджета</dt><dd id="distDelta"></dd></div>
+        </dl>
+        <p id="distStatus" role="status"></p>
+        <button id="distClose" type="button" aria-describedby="distStatus">Закрыть выполнение</button>
+        <button id="distNext" type="button" hidden>Новый период</button>
+      </div>
+    </div>
+    <details id="distHistory" hidden>
+      <summary>Закрытые периоды</summary>
+      <ol></ol>
+    </details>`;
+  journalView.insertBefore(panel, journalView.querySelector(":scope > .panel, :scope > .jgrid"));
+
+  // Введённые объёмы считаем в тысячных долях метра, деньги — в копейках.
+  function read(id, digits) {
+    const input = byId(id);
+    const text = input.value.trim().replace(",", ".");
+    const valid = digits === 3 ? /^\d{1,7}(?:\.\d{1,3})?$/ : /^\d{1,7}(?:\.\d{1,2})?$/;
+    const number = valid.test(text) ? Math.round(Number(text) * 10 ** digits) : NaN;
+    input.setAttribute("aria-invalid", String(!Number.isFinite(number)));
+    return number;
+  }
+
+  function amount(mm, rate) {
+    return Number.isSafeInteger(mm * rate) ? Math.round(mm * rate / 1000) : NaN;
+  }
+
+  function calculate() {
+    const from = byId("From").value;
+    const to = byId("To").value;
+    const prior = ledger.reduce((sum, record) => sum + record.total, 0);
+    const signed = byId("Source").value === "signed" ? read("Signed", 3) : null;
+    const plan = read("Plan", 3);
+    const check = read("Check", 3);
+    const budget = read("Budget", 2);
+    const lines = people.map((name, i) => {
+      const qty = read("Qty" + i, 3);
+      const rate = read("Rate" + i, 2);
+      return { name, qty, rate, sum: amount(qty, rate) };
+    });
+    const total = lines.reduce((sum, line) => sum + line.qty, 0);
+    const cost = lines.reduce((sum, line) => sum + line.sum, 0);
+    const planned = amount(total, budget);
+    // Чек-лист относится только к этому периоду. Накопительная КС включает
+    // все предыдущие закрытия, в том числе оформленные по чек-листам.
+    const available = signed === null ? check : signed - prior;
+    const left = available - total;
+    let error = "";
+    if (!from || !to || from > to) {
+      error = "Проверьте начало и конец периода.";
+    } else if (ledger.length && from <= ledger[ledger.length - 1].to) {
+      error = "Начните новый период после последнего закрытого дня.";
+    } else if (![plan, check, available, total, cost, planned].every(Number.isFinite)) {
+      error = "Проверьте числа. Для метров допустимы три знака после запятой, для ставок — два.";
+    } else if (available < 0) {
+      error = "Уже закрыто больше, чем подписано, на " + quantity(-available) + ". Сверьте предыдущие периоды.";
+    } else if (left < 0) {
+      error = "Превышение на " + quantity(-left) + ". Уменьшите объём в черновике.";
+    } else if (!total) {
+      error = "Укажите объём хотя бы у одного исполнителя.";
+    }
+    return { from, to, prior, plan, check, signed, lines, total, left, cost, planned, error };
+  }
+
+  function render(record, closed = false) {
+    const { prior, lines, total, left, planned, cost, error } = record;
+    const delta = cost - planned;
+    const pending = record.signed === null;
+    byId("Signed").disabled = pending;
+    byId("Documents").hidden = pending;
+    byId("Pending").hidden = !pending;
+    byId("Pending").textContent = !pending ? "" : record.check > 0 ? waiting : "Укажите принятый технадзором объём за этот период.";
+    byId("Prior").textContent = quantity(prior);
+    byId("Total").textContent = byId("Basis").textContent = Number.isFinite(total) ? quantity(total) : "—";
+    byId("BalanceLabel").textContent = left < 0 ? "Сверх лимита" : "Остаток";
+    byId("Balance").textContent = Number.isFinite(left) ? quantity(Math.abs(left)) : "—";
+    byId("Balance").parentElement.classList.toggle("dist-over", left < 0);
+    lines.forEach((line, i) => {
+      byId("Amount" + i).textContent = Number.isFinite(line.sum) ? money(line.sum) : "—";
+    });
+    byId("Planned").textContent = Number.isFinite(planned) ? money(planned) : "—";
+    byId("CostLabel").textContent = closed ? "Закрыто исполнителям" : "По расценкам исполнителей";
+    byId("Cost").textContent = Number.isFinite(cost) ? money(cost) : "—";
+    byId("Delta").textContent = Number.isFinite(delta) ? (delta > 0 ? "+" : "") + money(delta) : "—";
+    byId("Delta").classList.toggle("dist-over", delta > 0);
+    byId("Status").textContent = closed ? "Выполнение закрыто на " + quantity(total) + "." : error ||
+      (pending ? "В пределах чек-листа технадзора." : "В пределах подписанных КС.");
+    byId("Status").classList.toggle("dist-over", Boolean(error));
+    byId("Close").disabled = closed || Boolean(error);
+    byId("Close").hidden = closed;
+    byId("Next").hidden = !closed;
+  }
+
+  function lockFields(locked) {
+    for (const input of panel.querySelectorAll("input")) input.readOnly = locked;
+    byId("Source").disabled = locked;
+  }
+
+  panel.addEventListener("input", () => render(calculate()));
+  byId("Close").addEventListener("click", () => {
+    if (byId("Close").disabled) return;
+    const record = calculate();
+    if (record.error) return render(record);
+    ledger.push(record);
+    lockFields(true);
+    render(record, true);
+    const entry = document.createElement("li");
+    const dates = dateRu(record.from) + " – " + dateRu(record.to);
+    entry.textContent = dates + " · закрыто " + quantity(record.total) + " на " + money(record.cost);
+    const basis = document.createElement("p");
+    basis.textContent = "План — " + quantity(record.plan) + " · чек-лист — " + quantity(record.check)
+      + (record.signed === null ? " · " + waiting : " · подписано с начала работ — " + quantity(record.signed))
+      + " · бюджет на закрытый объём — " + money(record.planned);
+    const detail = document.createElement("p");
+    detail.textContent = record.lines.filter(line => line.qty).map(line =>
+      line.name + " — " + quantity(line.qty) + " × " + money(line.rate) + "/м"
+    ).join(" · ");
+    entry.append(basis, detail);
+    byId("History").querySelector("ol").prepend(entry);
+    byId("History").hidden = false;
+    byId("Next").focus({ preventScroll: true });
+  });
+  byId("Next").addEventListener("click", () => {
+    const next = new Date(byId("To").value + "T00:00:00Z");
+    next.setUTCDate(next.getUTCDate() + 1);
+    byId("From").value = next.toISOString().slice(0, 10);
+    byId("To").value = "";
+    byId("Plan").value = byId("Check").value = "0";
+    if (byId("Source").value === "check") byId("Signed").value = "";
+    for (const i of people.keys()) byId("Qty" + i).value = "0";
+    lockFields(false);
+    render(calculate());
+    byId("To").focus();
+  });
+  render(calculate());
 }
 
 // Публичный пример. Используются только данные, уже включённые в демо.
@@ -2809,7 +3223,6 @@ function demoForemanFilters() {
 }
 function demoPayroll() {
   const people = STAFF.map(([fio,,,,dcount,zp,prem,,cash]) => ({fio,dcount,zp,prem,cash}));
-  const bookData = {sheet:"Публицист 11 · демо",month:"2026-10",people};
   const scope=document.createElement("p");
   scope.className="hint";
   scope.id="demoTabelScope";
@@ -2819,7 +3232,7 @@ function demoPayroll() {
   for (const [fio,,code,qty] of WORK) sums.set(fio,(sums.get(fio)||0)+qty*PIECE_RATE[code]);
   const panel = document.createElement("div");
   panel.className = "panel";
-  panel.innerHTML = '<h2>Сверка по сотрудникам <span>октябрь 2026 · учебный пример</span></h2><div class="wrap"><table><thead><tr><th>Сотрудник</th><th>Дни</th><th>Итого по табелю, ₽</th><th>Объём по расценке наряда, ₽</th></tr></thead><tbody></tbody></table></div><p class="note">Стоимость объёма рассчитана по работам и единичным расценкам примера. Для сверки с ЗУП внесите в ведомость дни и сопоставимые премии. Оклад и начисления по среднему бухгалтер проверяет в ЗУП.</p><button type="button" id="demoZup">Скачать пример сверки с ЗУП (.xlsx)</button>';
+  panel.innerHTML = '<h2>Сверка по сотрудникам <span>октябрь 2026 · учебный пример</span></h2><div class="wrap"><table><thead><tr><th>Сотрудник</th><th>Дни</th><th>Итого по табелю, ₽</th><th>Объём по расценке наряда, ₽</th></tr></thead><tbody></tbody></table></div><p class="note">Стоимость объёма рассчитана по работам и единичным расценкам примера. Начисления по табелю и стоимость выполненных работ показаны отдельно.</p>';
   const tbody = panel.querySelector("tbody");
   function add(values) {
     const row = tbody.insertRow();
@@ -2827,15 +3240,12 @@ function demoPayroll() {
   }
   for (const p of people) add([p.fio,p.dcount,fmt(p.zp+p.prem+p.cash),fmt(sums.get(p.fio)||0)]);
   add(["Итого",people.reduce((n,p)=>n+p.dcount,0),fmt(people.reduce((n,p)=>n+p.zp+p.prem+p.cash,0)),fmt([...sums.values()].reduce((a,b)=>a+b,0))]);
-  panel.querySelector("button").onclick = () => {
-    if (!window.XLSX) {toast("Excel пока недоступен","Проверьте соединение и обновите страницу.");return}
-    XLSX.writeFile(tbZupBook(bookData),"Демо — сверка ЗУП 2026-10.xlsx");
-  };
   document.getElementById("sTable").closest(".panel").before(panel);
 }
 demoForemanFilters();
 demoPayroll();
 mountSmrReview(document.getElementById("v-journal"),document.getElementById("v-staff"),smrReviewExample());
+mountSmrDistribution(document.getElementById("v-journal"));
 
 </script>
 </body></html>
