@@ -832,6 +832,945 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
     padding: 0 3px;
   }
 }
+</style><style data-smr-ui>/* Единая палитра кабинетов. Существенные статусы отличаются от действий. */
+@media screen {
+  :root,body {
+    --ui-ink:#192f2b; --ui-muted:#516760; --ui-brand:#15604f; --ui-line:#d7e2dd;
+    --ui-soft:#edf4f1; --ui-paper:#fff; --ui-page:#f3f6f5; --ui-dark:#173c34;
+    --bg:var(--ui-page);--panel:var(--ui-paper);--fg:var(--ui-ink);--fg2:#3d564f;
+    --muted:var(--ui-muted);--muted2:#9caea7;--line:var(--ui-line);--line2:#e1e9e5;
+    --soft:var(--ui-soft);--soft2:#f6f9f8;--accent:var(--ui-brand);--accent-hover:#104b3d;
+    --blue:var(--ui-brand);--blue-bg:var(--ui-soft);--focus:#197662;
+    --ok:#146049;--ok-bg:#e7f4ee;--ok-line:#b9dacc;
+    --warn:#7e4c12;--warn-bg:#fff6e6;--warn-line:#ebd3ac;--warn-mark:#b87821;
+    --bad:#aa362e;--bad-bg:#fdf0ed;--bad-line:#edc7c0;
+    --client:var(--ui-brand);--sub:#975713;--mobileAccent:var(--ui-brand);--mobileDark:var(--ui-dark);
+    --mobileLine:var(--ui-line);--mobileTint:var(--ui-soft);--mobileWash:var(--ui-page);
+    --r:8px;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--mono:var(--sans);
+    color-scheme:light;
+  }
+  body{color:var(--ui-ink);background:var(--ui-page);font-family:var(--sans)}
+  body,.view :is(input,button,select,td,dd,strong,.v,.n){font-variant-numeric:lining-nums tabular-nums}
+  .top,#gate .gside{background:var(--ui-dark)!important}
+  .top .home,.top .home:hover{background:#225448}
+  .top nav a.on:before{background:#a5d9c4}
+  .top nav a.on svg{color:#c5f0df}
+  .top .who .av,.top #av{background:#2a594e!important;color:white}
+  .view>h1::before{display:none}
+  .view .bgfile, #v-flow .fl-area button.pri,.view .pri,.gcode button.pri{background:var(--ui-brand);color:#fff}
+  .view button.pri:hover, #v-flow .fl-area button.pri:hover{background:var(--accent-hover)}
+  #gate .groles button.on,#gate .groles button:hover{background:var(--ui-soft)}
+  #gate .gav{background:var(--ui-soft)!important;color:var(--ui-brand);font-weight:700}
+  #gate .on .gav{background:var(--ui-brand)!important;color:white}
+  input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--ui-brand)}
+  .view .itr-share-bar span:nth-child(2){background:var(--sub)}
+  .view .itr-share-values>div:nth-child(2){border-inline-start-color:var(--sub)}
+  .ui-row-toggle,.ui-date-text,.ui-grid-label{display:none}
+  .view :is(.toolbar, .fl-actions, .actbar) button:disabled{opacity:.62;cursor:not-allowed}
+  .view :is(input,select,button,summary,textarea,a):focus-visible,#gate :focus-visible {
+    outline:2px solid var(--focus);outline-offset:2px
+  }
+  .view :is(button,a,select,summary,.bgfile){touch-action:manipulation}
+  .view .bg-import{margin-bottom:12px}
+  .view #bgBox .toolbar{margin-top:0}
+  .view #bgSrc:empty,.view #bgRead:empty {display:none}
+  .view #bgBox .toolbar:has(+ #bgRead:empty){margin-bottom:0}
+}
+@media screen and (max-width:740px), screen and (pointer:coarse) and (max-width:1024px){
+  html {scroll-padding-block:64px calc(78px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+  #gate .gbox::before{content:"СМР-Контроль   /   Демо";font-size:15px;color:var(--ui-brand);letter-spacing:0}
+  #gate .gnote{display:none}
+  #gate .gbox h2{font-weight:650;font-size:27px;line-height:1.2;color:var(--ui-ink)}
+  #gate .groles{border-radius:14px;border-color:var(--ui-line)}
+  #gate .groles button{padding:14px 12px;gap:12px;height:auto}
+  #gate .groles .gt1{line-height:1.35;font-size:15px}
+  #gate .groles .gt1>span{display:none}
+  #gate .groles .gt2{margin-top:3px;color:var(--ui-muted);font-size:13px}
+  #gate .groles .gend{color:var(--ui-muted)}
+  #gate .gcode input,#gate .gcode button{min-height:46px}
+  .top:has(.context-mobile){height:56px!important;gap:4px!important;padding:0 16px!important}
+  .top .brand:has(.context-mobile){letter-spacing:.015em;font-size:15px!important}
+  .top .context-mobile{font-family:var(--sans);font-size:12px;line-height:16px;margin-top:2px}
+  .top #whoBtn .av{padding:0!important;background:none!important;font-size:14px!important;font-weight:600}
+  #mobnav{padding:5px 8px calc(5px + env(safe-area-inset-bottom));box-shadow:0 -2px 10px #14362908}
+  #mobnav a,#mobnav button{font-family:var(--sans);font-size:12px;min-height:52px;gap:4px;color:var(--ui-muted);font-weight:600}
+  #mobnav a[aria-current=page],#mobnav button[aria-current=page]{color:var(--ui-brand);background:#e4f1eb;border-radius:9px}
+  #mobnav svg{color:inherit!important}
+  #mobDialog header button{background:var(--ui-soft);color:var(--ui-dark)}
+  body:has(#mobnav) main{padding:16px 16px calc(106px + env(safe-area-inset-bottom))!important}
+  .view{font-size:15px;line-height:1.42;color:var(--ui-ink)}
+  .view .m-head{gap:10px;min-height:44px;margin:0 0 16px;align-items:center}
+  .view .m-head h1,.view>h1{padding:0;border:0;color:var(--ui-ink);font-size:25px!important;line-height:1.18!important;font-weight:650;letter-spacing:-.025em}
+  .view .m-head button,.view .mlist-mode,.view .m-more{min-height:44px;padding:0 12px;color:var(--ui-brand);font-weight:600;border:1px solid #c3d4cc;background:white;border-radius:9px;justify-content:center}
+  .view :is(.tile,.panel,.phone,.act,.card){border-color:var(--ui-line);border-radius:12px!important;background:var(--ui-paper);box-shadow:none}
+  .view .panel{padding:16px!important}
+  .view .panel.foldable>h2{padding-right:30px}
+  .view .panel .fold{top:5px;right:4px;color:var(--ui-muted)}
+  .view .panel>h2{display:block;font-size:17px!important;line-height:1.32;font-weight:650;color:var(--ui-ink);text-transform:none;letter-spacing:-.01em!important;margin:0 0 14px}
+  .view .panel.folded>h2{margin-bottom:0}
+  .view .panel>h2>span{display:block;margin-top:4px;color:var(--ui-muted);font-size:13px;line-height:18px;letter-spacing:0}
+  .view .panel>h2>span:empty{display:none}
+  .view .panel>h2>span.pill{display:inline-flex;align-items:center}
+  .view .tiles:not([hidden]){gap:10px;margin-bottom:16px;align-items:stretch}
+  .view .tiles>.tile{padding:13px 12px;display:grid;grid-template-rows:auto 1fr;align-content:start;gap:6px;overflow:visible}
+  .view .tiles>.tile[hidden]{display:none}
+  .view .tiles .tile :is(.v,.l,.d){padding:0;margin:0;white-space:normal;overflow-wrap:anywhere}
+  .view .tiles .tile .l,.view .tiles .tile .d{font-size:13px;line-height:1.32;color:var(--ui-muted)}
+  .view .tiles .tile .l{font-weight:550}
+  .view .tiles .tile .v{font-size:clamp(17px,5.1vw,22px)!important;line-height:1.2;letter-spacing:-.02em;color:var(--ui-ink)}
+  .view .tiles .tile:has(.q) .l{padding-right:16px}
+  .view .tile .q{border-color:var(--ui-line);color:var(--ui-muted)}
+  .view .alerts li{padding:11px 12px;line-height:1.45;margin-bottom:10px;font-size:14px}
+  .view .alerts li:last-child{margin-bottom:0}
+  .view :where(input,select,button,textarea,label,summary){font-family:var(--sans)}
+  .view :is(input:not([type=checkbox],[type=radio],[type=range],[type=file]),select,textarea) {
+    font-size:16px!important;font-weight:400;line-height:1.25;min-width:0;min-height:46px;
+    border:1px solid #adbfba;border-radius:8px;color:var(--ui-ink);background-color:white;max-width:100%;padding:0 10px
+  }
+  .view textarea{padding-block:10px}
+  .view :is(input,select):disabled{color:var(--ui-muted);background:var(--soft2)}
+  .view :is(input:not([type=checkbox],[type=radio],[type=range],[type=file]),select){height:46px}
+  .view select {text-overflow:ellipsis}
+  .view input[type=date]{appearance:none;-webkit-appearance:none;line-height:normal;min-width:0;padding-block:0;text-align:left;display:flex;align-items:center}
+  .view input[type=date]::-webkit-date-and-time-value{margin:0;height:1.25em;line-height:1.25;min-height:0;text-align:left}
+  .view input[type=date]::-webkit-datetime-edit{padding:0;line-height:1.25}
+  .view .toolbar{gap:10px;margin-bottom:14px}
+  .view :is(.toolbar button,button.pri,button.sec,.bgfile,.seg button,.bgact button,.actbar button,.chip) {
+    min-width:0;max-width:100%;min-height:44px;height:auto;justify-content:center;align-items:center;text-align:center;
+    white-space:normal;line-height:1.28;font-size:14px;font-weight:600;padding:10px 12px;border-radius:8px
+  }
+  .view :is(.toolbar button:not(.pri,.on),button.sec,.bgact button:not(.pri), .chip,.actbar button:not(.pri)) {
+    color:#214d43;background:var(--ui-paper);border:1px solid #c2d4cc
+  }
+  .view button.pri:not(:disabled),.view .bgfile{background:var(--ui-brand);border:1px solid transparent;color:#fff;min-height:48px;font-size:15px}
+  .view button.pri:disabled{background:#e4ece8;color:#536b63;opacity:1}
+  .view .seg button.on{background:var(--ui-brand);color:white}
+  .view .seg button.on b{color:white}
+  .view :is(.toolbar,.seg,.actbar,.bgact)>*{min-width:0;max-width:100%}
+  .view .toolbar>select{flex:1 1 130px}
+  .view .toolbar>input[type=search]{flex:1 1 100%}
+  .view .toolbar>label{font-size:14px;color:var(--ui-muted)}
+  .view .toolbar>.who:empty{display:none}
+  /* Ведомость и действия образуют одну группу. Поле выбора файла остаётся нативным. */
+  #bgBox .bg-import{display:grid;grid-template-columns:minmax(0,1fr);margin-bottom:12px;gap:12px;max-width:none}
+  #bgBox .bgmode{gap:10px;font-size:15px;font-weight:500;line-height:1.3;min-height:44px}
+  #bgBox .bgmode input{width:20px;height:20px}
+  #bgBox .bgfile{font-size:16px;min-height:48px;width:100%;padding:10px}
+  #bgBox .bg-import+.toolbar {display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:10px;align-items:stretch}
+  #bgBox .toolbar button{width:100%;padding:10px 4px;line-height:1.3}
+  #bgBox #bgSrc:not(:empty){grid-column:1/-1;margin-top:4px;overflow-wrap:anywhere;font-size:14px;line-height:1.4}
+  #bgBox h2{margin-bottom:8px}
+  #v-estimate .bgh{font-size:20px;line-height:1.25;color:var(--ui-ink);letter-spacing:-.02em;margin:26px 0 14px}
+  #v-estimate .eform{gap:14px;grid-template-columns:1fr}
+  #v-estimate .eform label{gap:6px;font-size:14px;line-height:1.35;font-weight:550}
+  #v-estimate .eform input{width:100%}
+  #v-estimate .esys{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:8px;margin:16px 0 0}
+  #v-estimate .esys .ck{margin:0;min-height:44px;padding:6px 8px;gap:7px;min-width:0;box-sizing:border-box}
+  #v-estimate .esys input{height:17px;width:17px}
+  #bgWork .toolbar>button{flex:1 1 100%}
+  #bgTable.m-actrows td.bgn{min-width:0}
+  #v-estimate .m-budget-line{min-height:44px;padding-inline:12px;font-size:14px}
+  #bgTable.m-actrows td.bgs{display:block!important;text-align:left!important;padding:10px 4px!important}
+  #bgTable.m-actrows td.bgs:before{display:block;margin-bottom:6px}
+  #bgTable.m-actrows tr:not(.m-expanded) td.bgs{display:none!important}
+  #v-estimate #bgTable.m-actrows .bgact button{flex:1 1 105px;padding:9px}
+  .view #demoTabelScope{font-size:14px;color:var(--ui-muted);line-height:1.45}
+  .view #aiChips{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+  .view #aiChips .chip{border-radius:10px;text-align:left;justify-content:flex-start;min-height:46px;padding:11px 14px}
+  .view #aiChips .chip:after{content:"›";margin-left:auto;font-size:19px;line-height:1;color:var(--ui-brand)}
+}
+@media screen and (max-width:370px) {
+  body:has(#mobnav) main{padding-inline:12px!important}
+  body .view .panel{padding:13px!important}
+  .view .tiles:not([hidden]){gap:8px}
+  .view .tiles>.tile{padding:11px 9px}
+  .top:has(.context-mobile){padding-inline:12px!important}
+  #bgBox .bg-import+.toolbar{grid-template-columns:minmax(0,1fr)}
+  .view .panel .fold{top:2px;right:2px}
+}
+
+@media screen and (max-width:740px),screen and (pointer:coarse) and (max-width:1024px) {
+  body:has(#mobnav) .toast {bottom:calc(84px + env(safe-area-inset-bottom))!important;background:var(--ui-dark)}
+  .view select{padding-block:0!important;line-height:normal}
+  #smrDistribution {overflow:visible}
+  #smrDistribution h2{margin-bottom:5px;font-size:18px!important}
+  #smrDistribution .dist-intro {color:var(--ui-muted);font-size:14px;line-height:20px;margin:0}
+  #smrDistribution .dist-layout {margin-top:18px;gap:18px}
+  #smrDistribution .dist-inputs{gap:14px 12px}
+  #smrDistribution label{font-size:14px;line-height:18px;color:var(--ui-muted);gap:6px;font-weight:500}
+  #smrDistribution :is(input,select){font-size:16px!important;font-weight:500;min-height:46px;height:46px;line-height:normal;padding:0 11px;border-radius:8px}
+  #smrDistribution .dist-signed{margin-top:14px;gap:12px}
+  #smrDistribution :is(#distPending,#distStatus.dist-over){font-size:14px;line-height:1.4;border-radius:4px 8px 8px 4px;padding:11px 12px;font-weight:500}
+  #smrDistribution .dist-balance{background:var(--ui-soft);padding:14px 0;gap:0;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:10px}
+  #smrDistribution .dist-balance>div{gap:5px;text-align:center;padding:0 4px;line-height:17px;color:var(--ui-muted);font-size:13px}
+  #smrDistribution .dist-balance>div+div{border-left:1px solid #c8dbd3}
+  #smrDistribution .dist-balance strong{font-size:20px;line-height:25px;color:var(--ui-ink);font-weight:650;margin:0}
+  #smrDistribution .dist-balance>div:last-child strong{color:var(--ui-brand)}
+  #smrDistribution .dist-balance>.dist-over :is(span,strong){color:var(--bad)}
+  #smrDistribution .dist-line {
+    grid-template-columns:repeat(2,minmax(0,1fr));padding:16px 0;gap:9px 12px;border-bottom:1px solid var(--ui-line)
+  }
+  #smrDistribution .dist-line>div{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap;color:var(--ui-ink)}
+  #smrDistribution .dist-line strong{font-size:16px;font-weight:600;line-height:22px}
+  #smrDistribution .dist-line span{font-size:16px;color:var(--ui-ink);font-weight:600;line-height:22px}
+  #smrDistribution input[inputmode=decimal]{text-align:right}
+  #smrDistribution .dist-summary dl>div{padding:11px 0}
+  #smrDistribution .dist-summary dd{font-size:16px}
+  #smrDistribution .dist-summary button{border-radius:9px;min-height:48px;font-size:16px}
+  #smrDistribution .dist-summary dl{margin:12px 0}
+  .ui-date-shell{position:relative;width:100%;min-width:0;display:block}
+  #smrDistribution .ui-date-shell input[type=date]{position:absolute;inset:0;opacity:0;width:100%;padding:0;margin:0;cursor:pointer}
+  .ui-date-shell .ui-date-text{box-sizing:border-box;display:flex;align-items:center;gap:4px;justify-content:space-between;font-size:16px;font-variant-numeric:tabular-nums;min-height:46px;line-height:1.25;padding:0 10px;color:var(--ui-ink);font-weight:500;background:white;border:1px solid #adbfba;border-radius:8px}
+  .ui-date-text::after{content:"";flex:0 0 16px;width:16px;height:16px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23516760' stroke-width='1.8' stroke-linecap='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='3'/%3E%3Cpath d='M7 3v4M17 3v4M3 11h18'/%3E%3C/svg%3E")}
+  .ui-date-shell:focus-within{border-radius:8px;outline:2px solid var(--focus);outline-offset:1px}
+  .ui-date-shell:has(input:read-only) .ui-date-text{background:var(--soft)}
+  @media (pointer:fine){#smrDistribution .ui-date-shell input:focus{opacity:1}.ui-date-shell:focus-within .ui-date-text{visibility:hidden}}
+  .view .ui-flow-wrap {overflow:visible!important;max-height:none!important}
+  .view .m-pan:has(+ .ui-flow-wrap){display:none!important}
+  .view table.ui-lines,.view .ui-lines>tbody,.view .ui-lines>thead,.view .ui-lines>tfoot{
+    display:block!important;min-width:0!important;max-width:100%;width:100%!important;border:none!important;table-layout:auto
+  }
+  .view .ui-lines tr.ui-labels{display:none!important}
+  .view .ui-lines tr.ui-row:not([hidden]){display:block;position:relative;border-bottom:1px solid var(--ui-line);padding:12px 0;background:white}
+  .view .ui-lines tr.ui-row:last-child{border-bottom:0}
+  .view .ui-lines .ui-row td{
+    display:block!important;white-space:normal!important;min-width:0!important;max-width:none!important;width:auto!important;height:auto!important;
+    margin:0!important;position:static!important;border:0!important;letter-spacing:0!important;padding:6px 1px!important;font-size:14px;line-height:1.4;
+    overflow-wrap:anywhere;color:var(--ui-ink);box-shadow:none!important;text-align:right!important
+  }
+  .view .ui-lines .ui-row td::before{content:attr(data-field);float:left;max-width:49%;padding-right:10px;color:var(--ui-muted);text-align:left;font-weight:400}
+  .view .ui-lines .ui-row td::after{display:block;content:"";clear:both}
+  .view .ui-lines .ui-row td.ui-heading{font-size:15px;font-weight:600;line-height:1.4;text-align:left!important;padding:7px 44px 7px 0!important;min-height:40px!important}
+  .view .ui-lines .ui-row .ui-heading::before{display:none}
+  .view .ui-lines .ui-row td.ui-summary{font-size:15px;font-weight:600}
+  .view .ui-lines .ui-row:not(.ui-open) td:not(.ui-heading,.ui-summary),.view .ui-lines .ui-row td.ui-blank{display:none!important}
+  .view .ui-lines .ui-row .ui-row-toggle{position:absolute;top:10px;right:0;height:44px;min-height:44px;width:44px;display:grid;place-items:center;margin:0;padding:0;border:0;background:transparent;color:var(--ui-brand)}
+  .view .ui-row-toggle::before{content:"";height:8px;width:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
+  .view .ui-row-toggle[aria-expanded=true]::before{transform:rotate(225deg)}
+  .view .ui-lines td button:not(.ui-row-toggle){max-width:100%;white-space:normal;justify-content:center}
+  .view .ui-lines .ui-totals td{background:var(--ui-soft)!important;padding:8px!important}
+  .view .ui-lines .ui-row .pdot{margin:3px 0 0 4px}
+  .view #payTable tr.sel td{background:var(--ui-soft)}
+  .view table.ui-lines .ui-row td.ui-heading .who{display:block;color:var(--ui-muted);font-size:13px}
+}
+@media screen and (max-width:360px){
+  #smrDistribution label{font-size:13px}
+  .ui-date-shell .ui-date-text{padding-inline:8px;justify-content:center}
+  .ui-date-text::after{display:none}
+  #smrDistribution .dist-balance>div{font-size:12px}
+  #smrDistribution .dist-balance strong{font-size:18px}
+  #smrDistribution .dist-inputs {gap:13px 9px}
+}
+
+
+@media screen and (max-width:740px),screen and (pointer:coarse) and (max-width:1024px){
+  .view .tiles .tile .l{min-height:2.64em}
+  @supports (grid-template-rows:subgrid){
+    .view .tiles>.tile{grid-row:span 3;grid-template-rows:subgrid;row-gap:7px}
+    .view .tiles .tile .l{min-height:0}
+    /* В сводке кроме заголовка, значения и пояснения есть динамика и раскрываемая формула. */
+    .view #tiles>.tile{grid-row:span 4}
+    .view #tiles:has(.formula)>.tile{grid-row:span 5}
+    .view #tiles>.tile .delta{padding:0;margin:0;font-size:13px;line-height:1.35}
+    .view #tiles>.tile .formula{grid-row:5;margin:0;overflow-wrap:anywhere}
+  }
+  #smrDistribution .dist-inputs label{font-size:14px}
+  #smrDistribution .dist-inputs label,.view .tiles .tile .l{overflow-wrap:normal}
+  .view .tiles>.tile.bad{border-inline-start-color:var(--bad)}
+  .view .tiles>.tile.warn{border-inline-start-color:var(--warn-mark)}
+  .view .tiles>.tile.ok{border-inline-start-color:var(--ok)}
+  #bgBox .toolbar #bgDemo{font-size:14px}
+  .view .toolbar:has(#bgPdf) #bgPdf{font-size:14px}
+  .view .fl-area .fl-line input[inputmode=decimal],.view .eform input[type=number]{text-align:right}
+  #v-flow .fl-area button.pri:not(:disabled){background:var(--ui-brand);color:white}
+  .view .fl-area button:not(.pri){color:var(--ui-brand);background:var(--ui-soft)}
+  #smrDistribution .dist-line .ui-currency{display:block}
+  #smrDistribution input.ui-calendar{min-height:46px}
+  @media(max-width:360px) {
+    #smrDistribution .dist-inputs label{font-size:13px}
+    .top .context-mobile{font-size:12px}
+  }
+}
+@media print { .ui-row-toggle,.ui-date-text {display:none!important} }
+
+@media screen and (max-width:740px) {
+  body select { text-overflow:ellipsis }
+  #v-racts #raF :is(#raWho,#raPeriod), #rwPeriod, #flPeriod { padding-inline-start:8px!important }
+  #v-racts #raF #raWho { letter-spacing:-.02em;padding-inline-end:24px!important;background-position:right 5px center!important }
+}
+
+.mx-filter, .mx-table button.mx-summary { display:none !important; }
+@media screen and (max-width:740px), screen and (pointer:coarse) and (max-width:1024px) {
+  #v-extra, #rxBox {
+    --mx-line:var(--ui-line,#d7e2dd);
+    --mx-text:var(--ui-ink,#192f2b);
+    --mx-muted:var(--ui-muted,#516760);
+    --mx-tint:var(--ui-soft,#edf4f1);
+    --mx-brand:var(--ui-brand,#15604f);
+    font-variant-numeric:tabular-nums;
+  }
+  #v-extra :is(#xSeg,.m-pan), #rxBox .m-pan, table.mx-table .mx-original { display:none !important; }
+  #v-extra .panel:not(.folded) .mx-filter {
+    display:grid !important;
+    gap:6px;
+    color:var(--mx-muted);
+    font-size:14px;
+    font-weight:500;
+    margin:0 0 12px;
+  }
+  #v-extra #mxFilter, #xTable.mx-table select, #rxBox .mx-table select {
+    width:100%;
+    max-width:100% !important;
+    min-width:0;
+    min-height:46px;
+    height:auto;
+    margin:0;
+    border-radius:8px;
+    font-size:16px;
+    font-weight:500;
+    color:var(--mx-text);
+    background-color:white;
+  }
+  #v-extra #xCount {
+    display:inline-block;
+    margin:0 0 0 6px;
+    color:var(--mx-muted);
+    font-size:14px;
+    font-weight:500;
+    font-variant-numeric:tabular-nums;
+  }
+  #v-extra #xMsg {scroll-margin:78px 0 88px}
+  #v-extra .mx-wrap, #rxBox .mx-wrap {overflow:visible; margin:0; padding:0;}
+  #xTable.mx-table, #rxBox .mx-table,
+  :is(#xTable,#rxBox) .mx-row, :is(#xTable,#rxBox) tbody, #xTable.mx-table .tot {
+    display:block;
+    box-sizing:border-box;
+    width:100%;
+    min-width:0 !important;
+    border:none;
+    margin:0;
+    padding:0;
+    background:transparent;
+  }
+  :is(#xTable,#rxBox) .mx-row {border-top:1px solid var(--mx-line)}
+  :is(#xTable,#rxBox) .mx-row > td {
+    min-width:0 !important;
+    max-width:100%;
+    width:100%;
+    height:auto;
+    padding:0;
+    margin:0;
+    display:block;
+    text-align:left;
+    white-space:normal !important;
+    overflow-wrap:anywhere;
+    background:transparent !important;
+    border:0;
+    font-size:15px;
+    line-height:1.4;
+    font-variant-numeric:tabular-nums;
+    color:var(--mx-text);
+  }
+  :is(#xTable,#rxBox) .mx-row:not(.mx-open) > td:not(:first-child),
+  :is(#xTable,#rxBox) .mx-row > td.mx-repeat,
+  #xTable.mx-table tr:first-child, #rxBox .mx-table tr:first-child,
+  #rxBox .mx-parent-closed { display:none !important; }
+  :is(#xTable,#rxBox) .mx-row button.mx-summary {
+    width:100%;
+    height:auto !important;
+    min-height:44px;
+    padding:16px 0 !important;
+    margin:0 !important;
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) 20px;
+    grid-template-areas:"meta arrow" "subject subject" "info info" "state state";
+    align-items:center;
+    row-gap:8px;
+    text-align:left;
+    white-space:normal;
+    overflow-wrap:anywhere;
+    background:none !important;
+    border:0 !important;
+    box-shadow:none !important;
+    color:var(--mx-text);
+    font-size:15px;
+    font-weight:400;
+    font-variant-numeric:tabular-nums;
+    line-height:1.35;
+  }
+  :is(#xTable,#rxBox) .mx-summary::after {
+    content:"";
+    grid-area:arrow;
+    justify-self:center;
+    border:solid var(--mx-brand);
+    border-width:0 2px 2px 0;
+    width:8px; height:8px;
+    transform:translateY(-2px) rotate(45deg);
+  }
+  :is(#xTable,#rxBox) .mx-open .mx-summary::after {transform:translateY(2px) rotate(225deg)}
+  :is(#xTable,#rxBox) .mx-meta {grid-area:meta; font-size:14px; color:var(--mx-muted); font-weight:500}
+  :is(#xTable,#rxBox) .mx-subject {grid-area:subject; font-size:16px; font-weight:600}
+  :is(#xTable,#rxBox) .mx-info {
+    grid-area:info;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:4px 12px;
+    color:var(--mx-muted);
+    font-size:14px;
+  }
+  :is(#xTable,#rxBox) .mx-info strong {font-size:16px; color:var(--mx-text); font-weight:600}
+  :is(#xTable,#rxBox) .mx-state {
+    grid-area:state;
+    justify-self:start;
+    font-size:13px;
+    font-weight:600;
+    line-height:1.35;
+    color:#34574d;
+    background:var(--mx-tint);
+    border-radius:6px;
+    padding:4px 8px;
+  }
+  :is(#xTable,#rxBox) .mx-state.mx-pending {color:var(--warn,#815217); background:var(--warn-bg,#fff3da)}
+  :is(#xTable,#rxBox) .mx-state.mx-accepted {color:var(--ok,#155743);background:var(--ok-bg,#dcf1e8)}
+  :is(#xTable,#rxBox) .mx-open {padding-bottom:16px}
+  :is(#xTable,#rxBox) .mx-open > td:not(:first-child),
+  #xTable.mx-table .tot > td:not(:first-child,:last-child) {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:6px 12px;
+    padding:9px 0;
+    border-top:1px solid var(--mx-line);
+    font-weight:500;
+  }
+  :is(#xTable,#rxBox) .mx-row > td[data-mx-label]:not(:first-child)::before,
+  #xTable.mx-table .tot > td[data-mx-label]::before {
+    content:attr(data-mx-label);
+    color:var(--mx-muted);
+    font-size:14px;
+    font-weight:400;
+    text-align:left;
+  }
+  :is(#xTable,#rxBox) .mx-row .who {font-size:14px;line-height:1.4;color:var(--mx-muted)}
+  :is(#xTable,#rxBox) .mx-row .pill {white-space:normal; font-size:14px; line-height:1.35; padding:4px 8px}
+  #xTable.mx-table .mx-row td:nth-child(9) br {display:none}
+  #xTable.mx-table .mx-row td:nth-child(9)::before,
+  #xTable.mx-table .mx-row td:nth-child(8) > div,
+  #xTable.mx-table .mx-row td.mx-price .who {flex-basis:100%}
+  #xTable.mx-table .mx-row td.mx-price .who {text-align:right}
+  #xTable.mx-table .mx-row td.mx-price .pill {font-size:13px; padding:1px 5px}
+  #xTable.mx-table .mx-row td.mx-price span[id^=xs]:has(input) {
+    flex-basis:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  }
+  #xTable.mx-table .mx-row td.mx-price span[id^=xs] input {
+    width:100%; height:44px; margin:0;
+  }
+  :is(#xTable,#rxBox) .mx-open > td.mx-actions {gap:10px}
+  :is(#xTable,#rxBox) .mx-open > td.mx-actions > div {width:100%}
+  #xTable.mx-table td button:not(.mx-summary), #rxBox .mx-table td button:not(.mx-summary), #v-extra #xMsg button {
+    display:flex; align-items:center; justify-content:center;
+    width:100%; margin:0;
+    min-height:44px; height:auto !important;
+    padding:10px;
+    font-size:15px;
+    font-weight:600;
+    line-height:1.25;
+    white-space:normal;
+    border-radius:8px;
+  }
+  #xTable.mx-table td button.nx-btn, #rxBox .mx-table td button[data-edit] {
+    background:var(--mx-brand);
+    border-color:var(--mx-brand);
+    color:white;
+  }
+  #xTable.mx-table .tot {background:var(--mx-tint);border-radius:8px;padding:12px}
+  #xTable.mx-table .tot > td {
+    display:block;
+    min-width:0;
+    text-align:left;
+    font-size:15px;
+    line-height:1.35;
+    border:0;
+    background:none;
+    padding:0 0 10px;
+    color:var(--mx-text);
+  }
+  #xTable.mx-table .tot > td:last-child {display:none}
+  #xTable.mx-table .tot.mx-empty::before {content:"По этому статусу работ нет";font-size:15px}
+  #xTable.mx-table .tot.mx-empty > td {display:none !important}
+  #rxBox .mx-table tr[id^="rxD"]:not([hidden]),#rxBox .mx-table tr[id^="rxD"] > td {
+    width:100%; display:block; min-width:0; text-align:left;
+    border:0; background:transparent; padding:0;
+  }
+  #rxBox .mx-table tr[id^="rxD"] > td {padding-bottom:12px}
+  #rxF label, #rxBox .mx-table form label {font-size:14px !important;min-width:0}
+  #rxF > div, #rxBox .mx-table form {align-items:end}
+  #rxF > div label {height:100%;justify-content:space-between}
+  #rxF button[type=submit] {min-width:0!important}
+  #rxF > div, #rxBox .mx-table form {grid-template-columns:repeat(auto-fit,minmax(min(100%,148px),1fr)) !important}
+  #rxBox .mx-table form {grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)) !important}
+  #rxBox .mx-table td button:not(.mx-summary,.pri,[data-edit]) {
+    border:1px solid var(--mx-line);color:var(--mx-brand);background:#fff;
+  }
+}
+
+/* В распечатке и на широком экране сохраняется исходная форма. */
+#v-acts .ma-only {display:none}
+@media screen and (max-width:740px),screen and (pointer:coarse) and (max-width:1024px) {
+  :is(#v-acts,#raBox,#v-racts) {
+    --ma-ink:var(--ui-ink,#192f2b);
+    --ma-muted:var(--ui-muted,#516760);
+    --ma-line:var(--ui-line,#d7e2dd);
+    --ma-soft:var(--ui-soft,#edf4f1);
+    --ma-brand:var(--ui-brand,#15604f);
+    font-variant-numeric:tabular-nums;
+    min-width:0;
+  }
+  #v-acts .ma-only {display:block}
+  #v-acts .ma-paper-only,#v-acts .m-pan,#raBox .m-pan,
+  #v-acts :is(.ma-rules,.ma-client-panel)>h2>span,
+  #v-acts .ma-rules :is(#ruleNote,#ruleSeg),
+  #v-acts .ma-rules .toolbar:not(.ma-limit)>:is(label,#ruleTol) {display:none!important}
+  #v-acts .ma-prepare {
+    padding:16px;
+    background:white;
+    border:1px solid var(--ma-line);
+    border-radius:12px;
+    margin:0 0 16px;
+  }
+  #v-acts :is(.ma-pair,.actbar,.ma-rules .toolbar):not([hidden]) {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+    align-items:stretch;
+    min-width:0;
+    width:100%;
+    box-sizing:border-box;
+  }
+  #v-acts :is(.ma-pair,.actbar,.ma-rules .toolbar)>* {min-width:0;max-width:100%;margin:0}
+  #v-acts :is(.ma-pair,.ma-rules .toolbar)>label {
+    font-size:14px;
+    font-weight:600;
+    color:var(--ma-muted);
+    line-height:1.35;
+    text-align:left;
+    letter-spacing:0;
+    margin-bottom:-5px;
+    align-self:end;
+  }
+  #v-acts :is(.ma-pair,.actbar,.ma-rules .toolbar,#act .toolbar,#act .dec) :is(select,input,button),
+  #raBox button,#v-racts #raGo {
+    box-sizing:border-box;
+    min-height:46px;
+    line-height:1.25;
+    min-width:0!important;
+    width:100%!important;
+    max-width:100%;
+    margin:0;
+    padding:10px 8px;
+    border-radius:8px;
+  }
+  #v-acts :is(.ma-pair,.actbar,.ma-rules .toolbar,#act .toolbar) button,
+  #raBox button,#v-racts #raGo,#v-acts #aReg button {
+    font-size:15px;
+    font-weight:600;
+    justify-content:center;
+    align-items:center;
+    white-space:normal!important;
+    height:auto;
+    text-align:center;
+    gap:6px;
+  }
+  #v-acts :is(.ma-pair,.actbar,.ma-rules .toolbar,#act .toolbar) button:not([hidden]) {display:flex}
+  #v-acts :is(.ma-pair,.actbar) button svg {width:17px;height:17px;flex:none}
+  #v-acts :is(.ma-pair,.actbar,.ma-rules .toolbar,#act .toolbar,.ma-table) button.sec,
+  #raBox button:not(.pri) {
+    color:var(--ma-brand);
+    border:1px solid var(--ma-line);
+    background:#fff;
+  }
+  #v-acts :is(.ma-pair,.actbar,#act .toolbar) button.pri,
+  #v-racts #raGo,#raBox button.pri {
+    color:white;
+    border:1px solid var(--ma-brand);
+    background:var(--ma-brand);
+  }
+  #v-acts :is(.ma-pair,.actbar,#act .toolbar) button:active,#raBox button:active {filter:brightness(.94)}
+  /* В WebKit вертикальный padding обрезает подписи нативных select даже при min-height. */
+  #v-acts :is(.ma-pair,.ma-rules .toolbar,#act .toolbar,#act .dec) select,
+  #v-racts #raF select {
+    height:46px!important;
+    padding:0 26px 0 10px!important;
+    font-size:16px!important;
+    line-height:normal!important;
+    color:var(--ma-ink);
+    background:white url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m3 6 5 5 5-5' stroke='%23516760' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 8px center/16px!important;
+    border:1px solid #a9bdb5;
+    border-radius:8px;
+    appearance:none;
+    -webkit-appearance:none;
+    text-overflow:ellipsis;
+  }
+  #v-acts .ma-first {grid-area:1 / 1}
+  #v-acts .ma-second {grid-area:1 / 2}
+  #v-acts :is(#aWho,#ksSys) {grid-area:2 / 1}
+  #v-acts :is(#aMon,#ksMon) {grid-area:2 / 2}
+  #v-acts :is(#aMake,#aDocx2,#aDocx3,#actBarNo,.ma-policy) {grid-column:1 / -1}
+  #v-acts #aDocx2 {grid-row:3}
+  #v-acts .actbar {margin:16px 0 12px}
+  #v-acts #actBarNo {font-size:16px;line-height:1.4;color:var(--ma-ink)}
+  #v-acts .ma-rules .toolbar {align-items:center;grid-template-columns:minmax(0,1fr) minmax(82px,30%)}
+  #v-acts .ma-rules .toolbar>label {align-self:center;margin-bottom:0;white-space:normal}
+  #v-acts .ma-rules label::first-letter {text-transform:uppercase}
+  #v-acts #chkCap,#v-acts #actCheck h2 span {
+    display:block;
+    color:var(--ma-muted);
+    line-height:1.4;
+    font-size:14px;
+    font-weight:400;
+    margin:6px 0 0;
+  }
+  #v-acts #chk {gap:0;grid-template-columns:minmax(0,1fr)}
+  #v-acts .chki {display:grid;grid-template-columns:9px 1fr;gap:3px 10px;padding:10px 0;line-height:1.4}
+  #v-acts .chki .who {grid-column:2;text-align:left;white-space:normal;font-size:14px;color:var(--ma-muted);margin:0}
+  #v-acts .chki .who:empty {display:none}
+  #v-acts .chki:last-child {border-bottom:0;padding-bottom:0}
+
+  /* Форма предпросмотра. Управление строкой остаётся в её же ячейке. */
+  #v-acts #act {
+    color:var(--ma-ink);
+    background:white;
+    border:1px solid var(--ma-line);
+    border-radius:12px;
+    padding:16px;
+    font-size:15px;
+    line-height:1.45;
+    overflow-wrap:anywhere;
+  }
+  #v-acts #act>h2 {font-size:18px;line-height:1.35;text-align:left;letter-spacing:0}
+  #v-acts #act>h2+div {font-size:14px;color:var(--ma-muted);text-align:left!important}
+  #v-acts #act>.meta {
+    grid-template-columns:1fr;
+    gap:10px;
+    padding:12px 0;
+    margin:12px 0;
+    border-block:1px solid var(--ma-line);
+    line-height:1.35;
+  }
+  #v-acts #act>.meta b {display:block;font-size:14px;color:var(--ma-muted);margin-bottom:3px}
+  #v-acts .ma-sample {
+    background:var(--ma-soft);
+    border-radius:8px;
+    padding:12px;
+    margin:0 0 8px;
+    font-size:14px;
+    line-height:1.4;
+    color:var(--ma-ink);
+  }
+  #v-acts #act .sig {display:grid;gap:12px;grid-template-columns:minmax(0,1fr);margin-top:20px}
+  #v-acts #act .sig [data-ma-sign] {font-size:0;line-height:0;padding-top:10px;border-color:var(--ma-line)}
+  #v-acts #act .sig [data-ma-sign]::before {content:attr(data-ma-sign);font-size:14px;line-height:1.45;color:var(--ma-muted)}
+  #v-acts #act .toolbar {display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  #v-acts #act .toolbar .note {font-size:14px;margin:0!important}
+
+  /* Вся информация каждой строки на одном экране, без горизонтальной прокрутки. */
+  :is(#v-acts,#raBox) .ma-wrap {overflow:visible!important;margin:0!important;padding:0!important;width:100%;min-width:0}
+  :is(#v-acts,#raBox) .ma-table,
+  :is(#v-acts,#raBox) .ma-table>tbody {
+    display:block;
+    min-width:0!important;
+    width:100%!important;
+    max-width:none;
+    border:0;
+    font-size:15px;
+    line-height:1.4;
+    font-variant-numeric:tabular-nums;
+  }
+  :is(#v-acts,#raBox) .ma-table .ma-columns {
+    position:absolute!important;
+    clip-path:inset(50%);
+    inline-size:1px;
+    block-size:1px;
+    overflow:hidden;
+    white-space:nowrap;
+  }
+  :is(#v-acts,#raBox) .ma-table tr:not(.ma-columns,[hidden]) {
+    display:grid;
+    gap:8px 12px;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    padding:16px 0;
+    background:transparent!important;
+    border-bottom:1px solid var(--ma-line);
+    min-height:0;
+    height:auto;
+  }
+  :is(#v-acts,#raBox) .ma-table tr[hidden] {display:none!important}
+  :is(#v-acts,#raBox) .ma-table tr:not(.ma-columns):last-child {border-bottom:0}
+  :is(#v-acts,#raBox) .ma-table tr td {
+    display:block;
+    padding:0!important;
+    margin:0;
+    height:auto;
+    min-width:0!important;
+    max-width:none;
+    width:auto;
+    text-align:left!important;
+    color:var(--ma-ink);
+    line-height:1.4;
+    font-size:15px;
+    border:0!important;
+    white-space:normal;
+    background:none!important;
+    overflow-wrap:anywhere;
+    vertical-align:baseline;
+  }
+  :is(#v-acts,#raBox) .ma-table .who {font-size:14px;line-height:1.4;display:block;margin:5px 0 0;color:var(--ma-muted)}
+  #v-acts #act .ma-position td:nth-child(1) {color:var(--ma-muted);font-size:14px}
+  #v-acts #act .ma-position td:first-child::before {content:"Позиция "}
+  #v-acts #act .ma-position td:nth-child(2) {color:var(--ma-muted);font-size:14px;text-align:right!important}
+  #v-acts #act .ma-position td:nth-child(2)::before {content:"Шифр "}
+  #v-acts #act .ma-position td:nth-child(3) {grid-column:1 / -1;font-size:16px;font-weight:600;line-height:1.35}
+  #v-acts #act .ma-position td:nth-child(3) .who {font-weight:500}
+  #v-acts #act .ma-position td:nth-child(4) {display:none}
+  #v-acts #act .ma-position td:nth-child(5)::before {content:"Объём"}
+  #v-acts #act .ma-position td:nth-child(5)::after {content:" " attr(data-ma-unit)}
+  #v-acts #act .ma-position td:nth-child(6)::before {content:"Цена за ед."}
+  #v-acts #act .ma-position td:nth-child(6) {text-align:right!important}
+  #v-acts #act .ma-position td:nth-child(7) {
+    grid-column:1 / -1;
+    font-weight:700;
+    text-align:right!important;
+    font-size:16px;
+  }
+  #v-acts #act .ma-position td:nth-child(7)::before {content:"Сумма";float:left;color:var(--ma-muted);font-weight:500}
+  #v-acts #act .ma-position :is(td:nth-child(6),td:nth-child(7))::after,
+  #v-acts .ma-register td:nth-child(5)::after,
+  :is(#v-acts,#raBox) .ma-table .ma-total td:nth-child(2)::after,
+  #raBox .ma-table [data-ma-money]::after {content:" ₽"}
+  #v-acts #act .ma-position td.dec {
+    display:grid;
+    grid-column:1 / -1;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+    margin-top:4px;
+    min-width:0!important;
+  }
+  #v-acts #act .ma-position .dec>select,
+  #v-acts #act .ma-position .dec>input:not(.qty) {grid-column:1 / -1}
+  #v-acts #act .ma-position .dec:has(.qty)>select {grid-column:1;grid-row:1}
+  #v-acts #act .ma-position .dec .qty {grid-column:2;grid-row:1}
+  #v-acts #act .ma-position .dec input {height:auto;margin:0}
+  :is(#v-acts,#raBox) .ma-table tr.ma-total:not([hidden]) {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    gap:4px 10px;
+    padding:12px 0;
+  }
+  :is(#v-acts,#raBox) .ma-table tr.ma-total td:first-child {flex:1 1 146px;color:var(--ma-muted)}
+  :is(#v-acts,#raBox) .ma-table tr.ma-total td:nth-child(2) {margin-left:auto;text-align:right!important;font-weight:600}
+  :is(#v-acts,#raBox) .ma-table tr.ma-total .dec {display:none}
+  :is(#v-acts,#raBox) .ma-table tr.ma-total:last-child td {font-size:17px;color:var(--ma-brand);font-weight:700}
+  #v-acts .ma-register td:nth-child(1) {font-weight:600}
+  #v-acts .ma-register td:nth-child(2) {grid-row:2;grid-column:1;font-weight:600}
+  #v-acts .ma-register td:nth-child(3) {grid-row:2;grid-column:2;text-align:right!important}
+  #v-acts .ma-register td:nth-child(4) {grid-column:1 / -1;color:var(--ma-muted);font-size:14px}
+  #v-acts .ma-register td:nth-child(5) {grid-row:1;grid-column:2;text-align:right!important;font-weight:700}
+  #v-acts .ma-register td:nth-child(6) {grid-column:1 / -1}
+  #v-acts .ma-register .pill,#raBox .pill {white-space:normal;height:auto;line-height:1.3;font-size:14px;padding:4px 9px}
+  #v-acts .ma-register td:nth-child(7) {grid-column:1 / -1;text-align:left!important}
+  #v-acts .ma-register td:nth-child(7):empty {display:none}
+  #v-acts #aReg button {width:100%;min-height:44px;margin-top:4px}
+  #v-acts #act .ma-position :is(td:nth-child(5),td:nth-child(6))::before,
+  #raBox .ma-table td[data-ma-label]::before {
+    display:block;
+    margin-bottom:3px;
+    font-size:14px;
+    line-height:1.35;
+    font-weight:500;
+    color:var(--ma-muted);
+  }
+
+  #raBox .ma-table .ma-details:not([hidden]) {display:block;padding:0 0 16px}
+  #raBox .ma-table tr.ma-live:not([hidden]),
+  #raBox .ma-table tr.ma-detail-line:not([hidden]) {grid-template-columns:minmax(0,1fr)}
+  #raBox .ma-table td[data-ma-label]::before {content:attr(data-ma-label)}
+  #raBox .ma-table td .raEvidence {width:auto;max-width:none;line-height:1.4;font-size:14px;padding:10px 12px;margin-top:8px}
+  #raBox .ma-table tr td button {min-height:46px;height:auto}
+  #raBox .ma-table td.n[data-ma-label] {text-align:right!important;font-weight:600}
+  #raBox .ma-table td.n[data-ma-label]::before {float:left;text-align:left}
+  #raBox .ma-table td:last-child>div:has([data-open]) {display:grid!important;grid-template-columns:repeat(auto-fit,minmax(114px,1fr));gap:10px!important}
+  #raBox .ma-table .ma-details>td>.ma-wrap {padding:0 12px!important;box-sizing:border-box;background:var(--ma-soft);border-radius:8px}
+  #raBox .ma-table .ma-details button {overflow-wrap:anywhere}
+  #raBox :is(button,input),#v-racts #raF :is(select,input) {min-width:0;max-width:100%;width:100%;box-sizing:border-box}
+  #v-racts #raF {grid-template-columns:minmax(0,1fr);gap:12px!important}
+  #v-racts #raF>div:has(#raFrom) {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #v-racts #raF #raInfo {overflow-wrap:anywhere}
+}
+@media screen and (max-width:370px) {
+  #v-acts .ma-pair {grid-template-columns:minmax(0,1fr)!important}
+  #v-acts .ma-pair>:is(.ma-first,.ma-second,#aWho,#aMon,#ksSys,#ksMon) {grid-area:auto}
+  #v-acts .ma-pair :is(#aCheck,#aDocx) {grid-column:1 / -1}
+  #v-acts #actBar:not([hidden]) {grid-template-columns:minmax(0,1fr)}
+  #v-acts #aDocx2 {grid-row:auto}
+  #v-acts .ma-client {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #v-acts .ma-client>:is(.ma-first,.ma-second,#ksSys,#ksMon) {grid-column:1 / -1}
+  #v-acts #act .ma-position .dec:has(.qty)>select,
+  #v-acts #act .ma-position .dec .qty {grid-column:1 / -1;grid-row:auto}
+  #v-acts .ma-register td:nth-child(3) {font-size:14px}
+  #v-acts .ma-register td:nth-child(5) {font-size:14px}
+  #v-acts .ma-register td:first-child {font-size:14px}
+}
+
+/* На компьютере и при печати оставляем исходные графики и таблицы. */
+.mc-size {display:none}
+@media screen and (max-width:740px),screen and (pointer:coarse) and (max-width:1024px) {
+  #v-dashboard, #v-forecast, #sChart {
+    --mc-ink:var(--ui-ink,#192f2b);
+    --mc-muted:var(--ui-muted,#516760);
+    --mc-line:var(--ui-line,#d7e2dd);
+    --mc-soft:var(--ui-soft,#edf4f1);
+    --mc-red:#a13627;
+    --mc-gold:#975713;
+    --mc-green:var(--ui-brand,#15604f);
+  }
+  :is(#v-dashboard,#v-forecast) .grid2 {grid-template-columns:minmax(0,1fr)}
+  :is(#monthChart,#balChart,#sChart,#pChart).mc-fit {
+    width:100%;min-width:0;overflow:visible;
+    --client:var(--mc-green);--sub:var(--mc-gold);--line:var(--mc-line);
+    color:var(--mc-ink);font-variant-numeric:tabular-nums;
+  }
+  .mc-fit > .mc-size {display:block}
+  .mc-fit > svg, :is(#monthChart,#balChart,#pChart).mc-fit > .legend {display:none!important}
+  :is(#monthChart,#sChart,#pChart) .mc-plot svg {
+    width:100%!important;max-width:100%!important;display:block;
+    margin:10px 0 0;overflow:visible;
+  }
+  :is(#monthChart,#sChart,#pChart) .mc-plot svg text {font-size:13px;fill:var(--mc-muted)}
+  #pChart .mc-plot {--bad:var(--mc-gold)}
+  #monthChart .mc-plot path:not([stroke]) {opacity:.07}
+  .mc-a {--mc-swatch:var(--mc-green)}
+  .mc-b {--mc-swatch:var(--mc-gold)}
+  .mc-legend {display:grid;margin:14px 0 0;gap:9px}
+  .mc-legend > div,.mc-cap,.mc-scale {display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .mc-legend dt,.mc-key span {
+    display:flex;align-items:baseline;gap:8px;
+    font-size:14px;line-height:1.25;color:var(--mc-muted);
+  }
+  .mc-legend dt:before,.mc-key span:before {
+    content:"";width:11px;height:4px;border-radius:2px;
+    background:var(--mc-swatch);flex:none;align-self:center;
+  }
+  .mc-legend dd {
+    font-size:15px;line-height:1.3;white-space:nowrap;font-weight:650;
+    margin:0;text-align:right;color:var(--mc-ink);
+  }
+  #monthChart .wrap {margin-top:14px!important}
+  #monthChart table.mini,#monthChart table.mini tbody {display:block;width:100%;min-width:0}
+  #monthChart table.mini tbody {display:grid;grid-template-columns:1.15fr .85fr 1fr}
+  #monthChart table.mini tr {display:grid;grid-template-columns:1fr;grid-auto-rows:34px;min-width:0}
+  #monthChart table.mini :is(th,td) {
+    display:flex;align-items:center;justify-content:flex-end;
+    height:auto;min-width:0;padding:0 8px!important;
+    font-weight:500;font-size:15px;line-height:1.2;background:transparent;
+    white-space:nowrap;border:none;border-bottom:1px solid var(--mc-line);
+  }
+  #monthChart table.mini th {justify-content:flex-start;font-weight:400;text-transform:capitalize;color:var(--mc-muted)}
+  #monthChart table.mini tr > :first-child {
+    background:var(--mc-soft);font-size:14px;font-weight:600;
+    color:var(--mc-muted);text-transform:none;
+  }
+  #monthChart table.mini tr > :last-child {border-bottom:0;font-weight:650}
+  #monthChart table.mini tr:first-child th:first-child,
+  #monthChart table.mini tr:nth-child(2) td:first-child,
+  #monthChart table.mini tr:nth-child(3) td:first-child {font-size:0}
+  #monthChart table.mini tr > :first-child::before {font-size:13px}
+  #monthChart table.mini tr:first-child th:first-child::before {content:"Месяц"}
+  #monthChart table.mini tr:nth-child(2) td:first-child::before {content:"С начала"}
+  #monthChart table.mini tr:nth-child(3) td:first-child::before {content:"За месяц"}
+  #monthChart .wrap::before {
+    display:block;margin:0 0 10px;
+    content:"Перекос, млн ₽";font-size:15px;font-weight:650;
+  }
+  #sChart > .legend {gap:8px 14px;flex-wrap:wrap;color:var(--mc-muted)}
+  .mc-key {display:grid;gap:7px;margin:12px 0 4px}
+  .mc-pair {display:grid;gap:4px;margin-top:14px}
+  .mc-cap {margin-bottom:1px;font-size:14px}
+  .mc-cap strong {color:var(--mc-red);white-space:nowrap;font-weight:600}
+  .mc-track {height:6px;border-radius:2px;background:var(--mc-soft)}
+  .mc-track div {height:100%;border-radius:inherit;background:var(--mc-swatch)}
+  .mc-scale {color:var(--mc-muted);font-size:13px;margin-top:6px}
+  #v-dashboard .legend {display:grid;gap:6px;line-height:1.35;margin:10px 0;color:var(--mc-muted)}
+  #v-dashboard .legend span:first-child b,#sysTable .bar .c {background:var(--mc-green)!important}
+  #v-dashboard .legend span:nth-child(2) b,#sysTable .bar .s {background:var(--mc-red)!important}
+  #v-dashboard .legend span:nth-child(3) b,#sysTable .bar {background:var(--mc-line)!important}
+  #v-dashboard .legend b {margin-right:8px}
+  #v-dashboard .mc-table,#v-forecast .mc-table,.mc-table tbody {
+    width:100%;min-width:0;display:block;
+    font-size:15px;color:var(--mc-ink);font-variant-numeric:tabular-nums;
+  }
+  .mc-table tr:first-child {display:none}
+  .mc-table tr:not(:first-child) {
+    display:grid;gap:6px 12px;grid-template-columns:minmax(0,1fr);
+    padding:14px 0;border-bottom:1px solid var(--mc-line);
+  }
+  .mc-table tr:last-child {border:0;padding-bottom:0}
+  #v-dashboard .mc-table td,#v-forecast .mc-table td {
+    display:flex;justify-content:space-between;align-items:baseline;
+    padding:0!important;border:none;line-height:1.35;
+    white-space:normal;font-size:15px;gap:12px;
+    background:transparent;height:auto;min-width:0;overflow-wrap:anywhere;
+  }
+  .mc-table td:first-child {font-weight:650;margin-bottom:3px}
+  .mc-table td[data-mc-field]:not(:empty):before {
+    content:attr(data-mc-field);text-align:left;font-size:14px;
+    color:var(--mc-muted);font-weight:400;overflow-wrap:normal;
+  }
+  #v-dashboard .mc-table td:empty,#v-forecast .mc-table td:empty {display:none}
+  #v-dashboard #sysTable.mc-table tr:not(:first-child) {grid-template-columns:1fr 1fr;gap:7px 12px}
+  #v-dashboard #sysTable.mc-table tr:not(:first-child) td:nth-child(1) {
+    display:block;margin:0;grid-column:1;line-height:1.35;white-space:normal;overflow-wrap:anywhere;
+  }
+  #v-dashboard #sysTable.mc-table td:first-child span {color:var(--mc-muted);font-size:14px;font-weight:400;white-space:normal}
+  #v-dashboard #sysTable.mc-table td:nth-child(2) {
+    display:flex;flex-direction:column;align-items:flex-end;gap:0;grid-column:2;font-weight:600;white-space:normal;
+  }
+  #v-dashboard #sysTable.mc-table td:nth-child(2)::before {content:"Договор, ₽"}
+  #v-dashboard #sysTable.mc-table td:nth-child(3),
+  #v-dashboard #sysTable.mc-table td:nth-child(6) {grid-column:1/-1}
+  #v-dashboard #sysTable.mc-table td:nth-child(3)::before,
+  #v-dashboard #sysTable.mc-table td:nth-child(6)::before {display:none}
+  #sysTable.mc-table .bar {height:7px;border-radius:3px;width:100%;margin:3px 0}
+  #v-dashboard #sysTable.mc-table td:is(:nth-child(4),:nth-child(5)){gap:4px;font-size:14px;font-weight:650}
+  #v-dashboard #sysTable.mc-table td:nth-child(6) {justify-content:flex-end}
+  #sysTable.mc-table td .pill {text-align:right}
+  #forecast {table-layout:fixed;min-width:0}
+  #forecast tr {display:grid;grid-template-columns:1.25fr 1fr;gap:5px 12px;padding:12px 0;border-bottom:1px solid var(--mc-line)}
+  #forecast tr:last-child {grid-template-columns:1fr;border:0;padding-bottom:0}
+  #forecast tr td {padding:0;font-size:15px;line-height:1.4;color:var(--mc-muted);border:0}
+  #forecast tr td.n {font-weight:600;color:var(--mc-ink)}
+  #forecast tr:last-child td.n {text-align:left}
+  #forecast td .pill {white-space:normal;display:inline-block;margin-top:4px}
+  #v-forecast .wi {grid-template-columns:minmax(0,1fr);margin:12px 0}
+  #v-forecast .wi label {display:grid;grid-template-columns:1fr auto;gap:0 8px;color:var(--mc-muted)}
+  #v-forecast .wi label b {text-align:right;color:var(--mc-ink)}
+  #v-forecast .wi input[type=range] {grid-column:1/-1;margin:0;accent-color:var(--mc-green)}
+  #v-forecast .toolbar button,#v-dashboard #xlsAll {width:100%;height:auto;line-height:1.3;white-space:normal}
+  #layersNote,#wiNote.mc-idle {display:none}
+  #v-dashboard .panel:has(#monthChart.mc-fit) h2 > span:not(.fold),
+  #v-forecast .panel:has(#pChart.mc-fit) h2 > span:not(.fold) {display:none}
+  #v-forecast #wiNote:not(.mc-idle) {font-size:14px;line-height:1.4}
+  #v-dashboard #sysTable td:nth-child(6) .pill {font-size:13px}
+  #v-dashboard #sysTable td:nth-child(6) .pill.bad {color:var(--mc-red)}
+  #v-dashboard #sysTable td:nth-child(6) .pill.warn {color:var(--mc-gold)}
+  #v-dashboard #sysTable td:nth-child(6) .pill.ok {color:var(--mc-green)}
+  #v-dashboard #sysTable.mc-table tr:not(:first-child) td:nth-child(4) {grid-column:1}
+  #v-dashboard #sysTable.mc-table tr:not(:first-child) td:nth-child(5) {grid-column:2}
+}
+
 </style></head><body>
 
 <header class="top">
@@ -1065,7 +2004,7 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
       <label class="bgfile">Загрузить ведомость<input type="file" id="bgFile" accept=".xlsx,.xls,.csv" title="XLSX, XLS, CSV"></label>
     </div>
 
-    <div class="toolbar"><button type="button" id="bgDemo">Показать на примере</button><button type="button" id="bgPdf">Чертежи и PDF</button><span class="who" id="bgSrc"></span></div>
+    <div class="toolbar"><button type="button" id="bgDemo">Показать пример</button><button type="button" id="bgPdf">Чертежи и PDF</button><span class="who" id="bgSrc"></span></div>
     <ul class="alerts" id="bgRead"></ul>
   </div>
   <div id="bgWork" hidden>
@@ -1278,7 +2217,7 @@ const rows = POS.map(p=>{
 const fmt=n=>new Intl.NumberFormat("ru-RU",{maximumFractionDigits:0}).format(Math.round(n));
 const fmtM=n=>(n/1e6).toLocaleString("ru-RU",{minimumFractionDigits:1,maximumFractionDigits:1})+" млн";
 const pct=n=>Math.round(n*100)+" %";
-const fmtS=n=>n<0?"−"+fmt(-n):fmt(n);
+const fmtS=n=>n<0?"−"+fmt(-n):fmt(n===0?0:n);
 // НДС контрагента с датой: ставка меняется не только законом (22 % с 01.01.2026, 425-ФЗ), но и самим субподрядчиком (УСН → НДС 5 %)
 const SUB_VAT={"Подрядчик А":["22 %","общая система","с 01.01.2026"],"Подрядчик Б":["22 %","общая система","с 01.01.2026"],"Подрядчик В":["5 %","УСН с НДС 5 %","с 01.01.2026, уведомление от 20.01.2026"],"Подрядчик Г":["22 %","общая система","с 01.01.2026"],"Подрядчик Д":["22 %","общая система","с 01.01.2026"],"Подрядчик Е":["без НДС","УСН, доход за 2025 меньше 20 млн ₽","проверить в январе 2027"],"Подрядчик Ж":["5 %","УСН с НДС 5 %","с 01.01.2026"],"Штатные сотрудники":["—","свой персонал","не применяется"]};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
@@ -3007,7 +3946,7 @@ function mountSmrDistribution(journalView) {
           <label>Начало периода<input id="distFrom" type="date" value="2026-12-01" required></label>
           <label>Конец периода<input id="distTo" type="date" value="2026-12-14" required></label>
           ${field("Plan", "План за период, м", 500)}
-          ${field("Check", "По чек-листу за период, м", pilot ? 490 : 479)}
+          ${field("Check", "По чек-листу, м", pilot ? 490 : 479)}
         </div>
         <div class="dist-signed">
           <label>Основание для закрытия
@@ -3248,4 +4187,536 @@ mountSmrReview(document.getElementById("v-journal"),document.getElementById("v-s
 mountSmrDistribution(document.getElementById("v-journal"));
 
 </script>
-</body></html>
+<script data-smr-ui>// Форма сохраняет настоящие поля даты. Рядом показываем одно и то же представление в iOS и Android.
+(() => {
+  const mobile=matchMedia('(max-width:740px), (pointer:coarse) and (max-width:1024px)');
+  const panel=document.querySelector('#smrDistribution');
+  if(panel){
+    const dates=[];
+    for(const field of panel.querySelectorAll('input[type=date]')){
+      const shell=document.createElement('span'), label=document.createElement('span');
+      shell.className='ui-date-shell';
+      label.className='ui-date-text';
+      label.setAttribute('aria-hidden','true');
+      field.before(shell);
+      shell.append(label,field);
+      dates.push([field,label]);
+    }
+    const update=()=>dates.forEach(([field,label])=>{
+      const v=field.value.split('-');
+      label.textContent=v.length===3?v.reverse().join('.'):'дд.мм.гггг';
+    });
+    update();
+    for(const event of ['input','change','click','focusin'])panel.addEventListener(event,update);
+    window.addEventListener('pageshow',update);
+  }
+  // Строки остаются в тех же таблицах для фильтрации, выгрузки и печати.
+  const tables=[
+    ['#cRet',0,[3]],['#cDog',0,[1]],['#cTable',1,[3,5]],
+    ['#sSys',0,[2,3]],['#sPiece',2,[3,5]],['#sWork',0,[2,5]],
+    ['#v-staff .wrap table:not([id]):has(thead)',0,[2]],
+    ['#eTable',0,[2,4]],['#eFind',2,[0,5]],['#bgSys',0,[4]],
+    ['#payTable',0,[1,9,11]],['#payLog',1,[2,3]],['#rwLogBox table',2,[0,3]],['#rwT',1,[0,2]]
+  ];
+  function apply(table,key,summary){
+    if(!mobile.matches||table.closest('.m-matrix,.smr-review,.m-table-hide'))return;
+    const rows=[...table.rows];
+    if(rows.length<2 || !rows[0].querySelector('th'))return;
+    const names=[...rows[0].cells].map(c=>c.textContent.trim());
+    if(table.id==='cTable') {names[2]='Объём по смете';names[6]='По смете, ₽'}
+    table.classList.add('ui-lines');
+    table.closest('.wrap')?.classList.add('ui-flow-wrap');
+    rows[0].classList.add('ui-labels');
+    for(const row of rows.slice(1)){
+      const cells=[...row.cells];
+      if(!cells.length||row.querySelector('th'))continue;
+      const total=row.classList.contains('tot')||cells[0].colSpan>1||cells[0].textContent.trim().startsWith('Итого');
+      const first=total?0:Math.min(key,cells.length-1);
+      row.classList.add('ui-row');
+      if(total)row.classList.add('ui-open','ui-totals');
+      let i=0;
+      for(const [idx,cell] of cells.entries()){
+        cell.classList.toggle('ui-heading',idx===first);
+        cell.classList.toggle('ui-summary',summary.includes(idx));
+        cell.classList.toggle('ui-blank',!cell.textContent.trim()&&!cell.firstElementChild);
+        cell.dataset.field=names[i]||'';
+        i+=cell.colSpan;
+      }
+      const head=cells[first];
+      if(total||head.querySelector('.ui-row-toggle'))continue;
+      const button=document.createElement('button');
+      button.type='button';
+      button.className='ui-row-toggle';
+      button.setAttribute('aria-expanded',String(row.classList.contains('ui-open')));
+      button.setAttribute('aria-label','Подробности · '+head.textContent.trim().slice(0,72));
+      button.addEventListener('click',e=>{
+        e.stopPropagation();
+        button.setAttribute('aria-expanded',String(row.classList.toggle('ui-open')));
+      });
+      head.append(button);
+    }
+  }
+  let ready=false;
+  function setup(){
+    if(!mobile.matches||ready)return;
+    ready=true;
+    const bound=new WeakSet();
+    function attach(){
+      for(const [selector,index,summary] of tables)for(const table of document.querySelectorAll(selector)){
+        if(bound.has(table))continue;
+        bound.add(table);
+        apply(table,index,summary);
+        const update=new MutationObserver(records=>{
+          if(records.some(r=>r.target.matches('table,thead,tbody,tfoot,tr,td')&&!Array.from(r.addedNodes).every(n=>n.classList?.contains('ui-row-toggle'))))apply(table,index,summary);
+        });
+        update.observe(table,{childList:true,subtree:true});
+      }
+    }
+    attach();
+    const log=document.getElementById('rwLogBox');
+    if(log)new MutationObserver(attach).observe(log,{childList:true});
+    window.addEventListener('hashchange',attach);
+    mobile.addEventListener('change',()=>{if(mobile.matches)for(const [sel,i,s]of tables)document.querySelectorAll(sel).forEach(t=>apply(t,i,s))});
+  }
+  mobile.addEventListener('change',setup);
+  setup();
+})();
+
+// В реестре остаются исходные поля, кнопки и обработчики. Меняется только представление строки.
+(() => {
+  const phone = matchMedia("(max-width:740px), (pointer:coarse) and (max-width:1024px)");
+  const node = (tag, cls, value) => {
+    const el = document.createElement(tag);
+    el.className = cls;
+    if (value != null) el.textContent = value;
+    return el;
+  };
+  const text = cell => cell?.textContent.trim() || "";
+  const direct = cell => [...cell.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join("").trim();
+  const money = value => value && value !== "—" ? value + "\u00a0₽" : value;
+
+  // Список сохраняет исходные значения фильтра и счётчики, в том числе после смены статуса.
+  const seg = document.getElementById("xSeg");
+  if (seg && !document.getElementById("mxFilter")) {
+    const label = node("label", "mx-filter", "Статус");
+    const select = node("select", "");
+    select.id = "mxFilter";
+    label.append(select);
+    seg.before(label);
+    const sync = () => {
+      const options = [...seg.querySelectorAll("button[data-k]")].map(b => {
+        const name = b.dataset.k === "-1" ? "Все допработы" : direct(b);
+        return new Option(name + " (" + text(b.querySelector("b")) + ")", b.dataset.k, false, b.classList.contains("on"));
+      });
+      select.replaceChildren(...options);
+    };
+    select.addEventListener("change", () => {
+      const target = [...seg.querySelectorAll("button[data-k]")].find(b => b.dataset.k === select.value);
+      target?.click();
+    });
+    new MutationObserver(sync).observe(seg, { childList:true });
+    sync();
+    const msg = document.getElementById("xMsg");
+    if (msg) {
+      msg.setAttribute("role", "status");
+      new MutationObserver(() => {
+        if (phone.matches && msg.getClientRects().length) msg.scrollIntoView({block:"nearest"});
+      }).observe(msg, {childList:true});
+    }
+  }
+
+  function setup(table, demo) {
+    if (!table || table.classList.contains("mx-table")) return;
+    const expanded = new Set();
+    const wrap = table.closest(".wrap");
+    if (!wrap) return;
+    table.classList.add("mx-table");
+    wrap.classList.add("mx-wrap");
+    const refresh = () => {
+      const [headers, ...body] = [...table.rows];
+      if (!headers) return;
+      const labels = [...headers.cells].map(text);
+      const boss = !demo && labels.length === 9;
+      const status = demo ? 10 : labels.indexOf("Состояние");
+      if (status < 0) return;
+      const cost = demo || boss ? 4 : labels.findIndex(x => x.includes("₽"));
+      for (const row of body) {
+        if (row.classList.contains("tot")) {
+          const names = ["","Стоит нам, ₽","Заказчику, ₽","Маржа, ₽"];
+          [...row.cells].forEach((cell,i) => {
+            if (names[i]) cell.dataset.mxLabel = names[i];
+          });
+          row.classList.toggle("mx-empty", body.length === 1);
+          continue;
+        }
+        if (row.id.startsWith("rxD") || row.classList.contains("mx-row")) continue;
+        const cells = [...row.cells];
+        if (cells.length !== labels.length) continue;
+        const key = demo ? text(cells[0]) : row.nextElementSibling?.id;
+        const detail = demo ? null : row.nextElementSibling;
+        const badge = cells[status].querySelector(".pill");
+        const job = cells[demo ? 2 : 1];
+        const sys = cells[demo ? 3 : 2];
+        const who = demo ? text(sys.querySelector(".who")) : boss ? text(cells[3]) : "";
+        const sum = cost < 0 ? "" : text(demo ? cells[cost].querySelector("span") : cells[cost]);
+        const opener = node("button", "mx-summary");
+        opener.type = "button";
+        const meta = node("span", "mx-meta", (demo ? key + " · " : "") + text(cells[demo ? 1 : 0]));
+        const line = node("span", "mx-subject", direct(job));
+        const info = node("span", "mx-info");
+        info.append(node("span", "", [direct(sys), who].filter(Boolean).join(" · ")));
+        if (sum) info.append(node("strong", "", money(sum)));
+        const state = node("span", "mx-state", text(badge));
+        if (badge?.classList.contains("ok")) state.classList.add("mx-accepted");
+        if (badge?.classList.contains("bad")) state.classList.add("mx-pending");
+        opener.append(meta, line, info, state);
+        const apply = opened => {
+          row.classList.toggle("mx-open",opened);
+          opener.setAttribute("aria-expanded",String(opened));
+          detail?.classList.toggle("mx-parent-closed",!opened);
+        };
+        opener.addEventListener("click", () => {
+          if (expanded.has(key)) expanded.delete(key); else expanded.add(key);
+          apply(expanded.has(key));
+        });
+        cells.forEach((cell,i) => {
+          let title = labels[i];
+          if (i === 0) {
+            const original = node("span", "mx-original");
+            original.append(...cell.childNodes);
+            cell.append(original, opener);
+          } else if ((demo && i === 1) || cell === sys || (boss && i===3)) {
+            cell.classList.add("mx-repeat");
+          } else if (cell === job || cell===cells[status]) {
+            // Заголовок и состояние уже выведены в сводке.
+            const extras = [...cell.querySelectorAll(".who")];
+            if (!extras.some(el=>text(el) && text(el)!=="—")) cell.classList.add("mx-repeat");
+            else {
+              const original = node("span","mx-original");
+              original.append(...cell.childNodes);
+              cell.append(original,...extras);
+              title = cell===job ? "" : "На рассмотрении";
+            }
+          } else if (cell.classList.contains("n")) {
+            cell.classList.add("mx-price");
+            if (!title.includes("₽")) title += ", ₽";
+          } else if (!text(cell) && !cell.children.length) cell.classList.add("mx-repeat");
+          if (title) cell.dataset.mxLabel=title;
+          if (i && cell.querySelector("button,select")) cell.classList.add("mx-actions");
+        });
+        row.classList.add("mx-row");
+        apply(expanded.has(key));
+      }
+    };
+    // extra() целиком заменяет тело таблицы после каждого действия.
+    new MutationObserver(refresh).observe(table,{childList:true});
+    table.addEventListener("click",e=>{
+      const trigger=e.target.closest(".rev-btn,[data-edit]");
+      if (!trigger || !phone.matches) return;
+      const row=trigger.closest("tr");
+      const input=row.querySelector(".inl") || row.nextElementSibling?.querySelector("input");
+      if (input?.getClientRects().length) {
+        input.focus({preventScroll:true});
+        input.scrollIntoView({block:"center"});
+      }
+    });
+    refresh();
+  }
+  setup(document.getElementById("xTable"),true);
+  setup(document.querySelector("#rxBox table"),false);
+  const task = document.getElementById("rxT");
+  if (task && task.placeholder.length > 26) task.placeholder = "Перенос 6 датчиков";
+})();
+
+// Представление форм, реестра и документа. Сами ячейки, решения, суммы и обработчики остаются на месте.
+(() => {
+  const byId = id => document.getElementById(id);
+  const root = byId('v-acts');
+  const registry = byId('raBox');
+  if ((!root && !registry) || document.querySelector('[data-ma-bound]')) return;
+  (root || registry).dataset.maBound = '1';
+
+  function make(tag, text, cls = '') {
+    const node = document.createElement(tag);
+    node.className = 'ma-only ' + cls;
+    node.textContent = text;
+    return node;
+  }
+
+  function label(control, text, cls) {
+    const tag = make('label', text, cls);
+    tag.htmlFor = control.id;
+    control.before(tag);
+  }
+
+  function pair(first, second, captions, group) {
+    if (!first || !second) return;
+    first.parentElement.classList.add('ma-pair', group);
+    label(first, captions[0], 'ma-first');
+    label(second, captions[1], 'ma-second');
+  }
+
+  // Подписываем исходные ячейки вместо копирования в карточку. Печать остаётся табличной.
+  function markTable(table, type) {
+    if (!table || !table.rows.length) return;
+    table.classList.add('ma-table');
+    table.parentElement.classList.add('ma-wrap');
+    const names = Array.from(table.rows[0].cells, c => c.textContent.trim());
+    table.rows[0].classList.add('ma-columns');
+    for (const row of Array.from(table.rows).slice(1)) {
+      const cells = row.cells;
+      if (cells.length === 1) {
+        row.classList.add('ma-details');
+        continue;
+      }
+      if (cells[0].colSpan > 1) {
+        row.classList.add('ma-total');
+        const amount = cells[1]?.querySelector('b') || cells[1];
+        if (amount && /^[-−]0$/.test(amount.textContent.trim())) amount.textContent = '0';
+        continue;
+      }
+      row.classList.add(type);
+      if (type === 'ma-position') {
+        if (cells.length < 7) continue;
+        cells[4].dataset.maUnit = cells[3].textContent.trim();
+        const select = cells[7]?.querySelector('select');
+        if (select) select.setAttribute('aria-label', 'Решение по позиции ' + cells[1].textContent.trim());
+        continue;
+      }
+      if (type === 'ma-register') continue;
+      for (const [i, cell] of Array.from(cells).entries()) {
+        if (i && names[i]) {
+          cell.dataset.maLabel = names[i].replace(/, ₽$/, '');
+          if (names[i].endsWith('₽') && !cell.querySelector('.pill')) cell.dataset.maMoney = '';
+        }
+      }
+    }
+  }
+
+  function formatAct() {
+    const doc = byId('act');
+    if (!doc) return;
+    const table = doc.querySelector('table');
+    markTable(table, 'ma-position');
+    const note = doc.querySelector(':scope > p[style]');
+    const match = note?.textContent.match(/В демо .*?первые\s+(\d+)\s+строк из\s+(\d+)/);
+    if (match && !doc.querySelector('.ma-sample')) {
+      note.classList.add('ma-paper-only');
+      const count = match[1] + ' из ' + match[2];
+      const scope = make('p', +match[1] < +match[2]
+        ? 'В демо показано ' + count + ' позиций. Итог рассчитан по показанным строкам.'
+        : 'Учебный акт · позиций ' + count, 'ma-sample');
+      doc.querySelector('.wrap')?.before(scope);
+    }
+    for (const sign of doc.querySelectorAll('.sig > div')) {
+      sign.dataset.maSign = sign.textContent.replace(/_+\s*$/, '').trim();
+    }
+  }
+
+  if (root) {
+    pair(byId('aWho'), byId('aMon'), ['Исполнитель', 'Период'], 'ma-prepare');
+    pair(byId('ksSys'), byId('ksMon'), ['Система', 'Период'], 'ma-client');
+    byId('ksSys')?.closest('.panel')?.classList.add('ma-client-panel');
+    const seg = byId('ruleSeg');
+    if (seg) {
+      seg.closest('.panel')?.classList.add('ma-rules');
+      const picker = make('select', '', 'ma-policy');
+      picker.setAttribute('aria-label', 'Запись в журнал до сдачи');
+      seg.after(picker);
+      function syncRule() {
+        const rules = Array.from(seg.querySelectorAll('button[data-k]'));
+        picker.replaceChildren(...rules.map(b =>
+          new Option(b.textContent.trim(), b.dataset.k, false, b.classList.contains('on'))));
+        picker.disabled = !rules.length || rules.every(b => b.disabled);
+        seg.parentElement.classList.toggle('ma-limit', byId('ruleTol')?.disabled === false);
+      }
+      picker.addEventListener('change', () => {
+        const original = Array.from(seg.querySelectorAll('button')).find(b => b.dataset.k === picker.value);
+        original?.click();
+      });
+      new MutationObserver(syncRule).observe(seg, {childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'disabled']});
+      syncRule();
+    }
+    const reg = byId('aReg');
+    if (reg) {
+      const sync = () => markTable(reg, 'ma-register');
+      new MutationObserver(sync).observe(reg, {childList: true});
+      sync();
+    }
+    const act = byId('act');
+    if (act) {
+      // renderAct заменяет весь документ при смене исполнителя, месяца или решения.
+      new MutationObserver(records => {
+        if (records.some(r => Array.from(r.addedNodes).some(n => n.nodeType === 1 && !n.classList.contains('ma-only')))) formatAct();
+      }).observe(act, {childList: true});
+      formatAct();
+    }
+  }
+
+  if (registry) {
+    function formatReal() {
+      for (const t of registry.querySelectorAll('table')) {
+        markTable(t, t.closest('td') ? 'ma-detail-line' : 'ma-live');
+      }
+    }
+    new MutationObserver(formatReal).observe(registry, {childList: true});
+    formatReal();
+  }
+})();
+
+// Диаграммы для узкого экрана. Берём готовые точки и подписи, не пересчитываем показатели.
+;(() => {
+  const mode = matchMedia("(max-width:740px), (pointer:coarse) and (max-width:1024px)");
+  const element = (tag, cls, text) => {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text != null) el.textContent = text;
+    return el;
+  };
+  const number = (el, key) => Number(el.getAttribute(key));
+  const decimal = value => value.replace(/(\d)\.(\d)/, "$1,$2");
+  function legend(items) {
+    const list = element("dl", "mc-legend");
+    for (const [label, value, mark] of items) {
+      const line = element("div", mark);
+      line.append(element("dt", "", label), element("dd", "", value));
+      list.append(line);
+    }
+    return list;
+  }
+  function balances(svg) {
+    const group = element("div", "mc-balances");
+    const rects = [...svg.querySelectorAll("rect")];
+    const names = svg.querySelectorAll('text[text-anchor="end"]');
+    const axes = [...svg.querySelectorAll('text[text-anchor="middle"]')];
+    const marks = [...svg.querySelectorAll("text:not([text-anchor])")];
+    const max = Math.max(...rects.map(r => number(r, "width")));
+    if (!(max > 0) || rects.length !== names.length * 2 || !axes.length) return;
+    const key = element("div", "mc-key");
+    key.append(element("span","mc-b","Принято у подрядчика"), element("span","mc-a","Сдано заказчику"));
+    group.append(key);
+    names.forEach((name, i) => {
+      const item = element("div", "mc-pair");
+      const cap = element("div", "mc-cap");
+      cap.append(element("b","",name.textContent));
+      const mark = marks.find(t => Math.abs(number(t,"y") - number(name,"y")) < 10);
+      if (mark) cap.append(element("strong","",mark.textContent+" ₽"));
+      item.append(cap);
+      for (const j of [0,1]) {
+        const bar = element("div", "mc-track");
+        const fill = element("div", j ? "mc-a" : "mc-b");
+        fill.style.width = (number(rects[i*2+j], "width") / max * 100)+"%";
+        bar.append(fill);
+        item.append(bar);
+      }
+      group.append(item);
+    });
+    const scale = element("div", "mc-scale");
+    axes.forEach((label,i) => scale.append(element("span","",decimal(label.textContent)+(i === axes.length-1 ? " млн ₽" : ""))));
+    group.append(scale);
+    return group;
+  }
+  function graph(source, id, width) {
+    const month = id === "monthChart", staff = id === "sChart";
+    const svg = source.cloneNode(true);
+    const lines = svg.querySelectorAll(":scope > line");
+    const old = svg.viewBox.baseVal;
+    if (!lines.length || !old.width) return;
+    const left = number(lines[0],"x1"), right = number(lines[0],"x2");
+    const margin = staff ? 19 : 26;
+    const limit = width - (staff ? 0 : month ? 17 : 22);
+    const ratio = (limit-margin)/(right-left);
+    const x = v => margin+(v-left)*ratio;
+    const xLabels = svg.querySelectorAll('text[text-anchor="middle"]');
+    const count = xLabels.length;
+    const every = month || staff || limit-margin >= (count-1)*46 ? 1 : 2;
+    if (!count || !Number.isFinite(ratio) || ratio<=0) return;
+    svg.setAttribute("viewBox", "0 0 "+width+" "+old.height);
+    svg.setAttribute("width",width);
+    lines.forEach(l => {
+      l.setAttribute("x1",margin); l.setAttribute("x2",limit);
+    });
+    svg.querySelectorAll('text[text-anchor="end"]').forEach(t => t.setAttribute("x",margin-6));
+    xLabels.forEach((t,i)=>{
+      t.setAttribute("x",x(number(t,"x")));
+      if (staff) t.textContent=decimal(t.textContent);
+      if (!staff && i % every && i < count-1) t.remove();
+    });
+    svg.querySelectorAll("circle").forEach(c => c.setAttribute("cx",x(number(c,"cx"))));
+    svg.querySelectorAll("path,polyline").forEach(p => {
+      p.setAttribute("transform","translate("+(margin-left*ratio)+" 0) scale("+ratio+" 1)");
+      p.setAttribute("vector-effect","non-scaling-stroke");
+    });
+    const group = element("div","mc-plot");
+    if (staff) {
+      const pattern = svg.querySelector("pattern");
+      if (pattern) pattern.id = "mc-hatch";
+      svg.querySelectorAll("rect").forEach(r=>{
+        r.setAttribute("x",x(number(r,"x")));
+        r.setAttribute("width",number(r,"width")*ratio);
+        if (r.getAttribute("fill")==="url(#hatch)") r.setAttribute("fill","url(#mc-hatch)");
+      });
+    } else {
+      const ends = [...svg.querySelectorAll('text:not([text-anchor="end"]):not([text-anchor="middle"])')];
+      if (ends.length !== (month ? 2 : 1)) return;
+      const amounts = ends.map(label=>decimal(label.textContent));
+      ends.forEach(label=>label.remove());
+      group.append(legend(month ? [
+        ["Сдано заказчику",amounts[1]+" ₽","mc-a"],
+        ["Принято у подрядчиков",amounts[0]+" ₽","mc-b"]
+      ] : [["Покрытие поставкой и ПНР",amounts[0]+" млн ₽","mc-b"]]));
+    }
+    group.append(svg);
+    return group;
+  }
+  function layoutChart(root) {
+    let width = 0;
+    const render = () => {
+      const w = root.clientWidth;
+      if (!mode.matches || w < 180) return;
+      const source = root.querySelector(":scope > svg");
+      if (!source || (width === w && root.querySelector(":scope > .mc-size"))) return;
+      const fit = root.id === "balChart" ? balances(source) : graph(source,root.id,w);
+      if (!fit) return;
+      fit.classList.add("mc-size");
+      width = w;
+      root.querySelector(":scope > .mc-size")?.remove();
+      root.prepend(fit);
+      root.classList.add("mc-fit");
+    };
+    if ("ResizeObserver" in window) new ResizeObserver(render).observe(root);
+    new MutationObserver(render).observe(root,{childList:true});
+    mode.addEventListener("change",render);
+    window.addEventListener("hashchange",()=>requestAnimationFrame(render));
+    render();
+  }
+  for (const id of ["monthChart","balChart","sChart","pChart"]) {
+    const host = document.getElementById(id);
+    if (host) layoutChart(host);
+  }
+  const scenario = document.getElementById("wiNote");
+  if (scenario) {
+    const help = () => scenario.classList.toggle("mc-idle",scenario.textContent.startsWith("Сдвиньте любой"));
+    new MutationObserver(help).observe(scenario,{childList:true});
+    help();
+  }
+  // Заголовки таблиц сохраняются при изменении расчёта «Что если».
+  for (const id of ["layers","cash","pWeeks","wiTable","sysTable"]) {
+    const table = document.getElementById(id);
+    if (!table) continue;
+    const rows = () => {
+      if (!table.rows.length) return;
+      const fields = [...table.rows[0].cells].map(c=>c.textContent.trim());
+      for (const row of [...table.rows].slice(1)) {
+        [...row.cells].forEach((cell,i) => {
+          if (i>0 && fields[i]) cell.dataset.mcField=fields[i];
+        });
+      }
+      table.classList.add("mc-table");
+    };
+    rows();
+    new MutationObserver(rows).observe(table, {childList:true,subtree:true});
+  }
+})();
+
+</script></body></html>
