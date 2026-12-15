@@ -871,7 +871,7 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
     outline:2px solid var(--focus);outline-offset:2px
   }
   .view :is(button,a,select,summary,.bgfile){touch-action:manipulation}
-  .view .bg-import{margin-bottom:12px}
+  .view .bg-import{margin-bottom:12px;justify-content:flex-start}
   .view #bgBox .toolbar{margin-top:0}
   .view #bgSrc:empty,.view #bgRead:empty {display:none}
   .view #bgBox .toolbar:has(+ #bgRead:empty){margin-bottom:0}
@@ -1051,7 +1051,7 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
   .view .ui-lines .ui-totals td{background:var(--ui-soft)!important;padding:8px!important}
   .view .ui-lines .ui-row .pdot{margin:3px 0 0 4px}
   .view #payTable tr.sel td{background:var(--ui-soft)}
-  .view table.ui-lines .ui-row td.ui-heading .who{display:block;color:var(--ui-muted);font-size:13px}
+  .view table.ui-lines .ui-row td.ui-heading .who,#rwLogBox .ui-row td.ui-summary .who{display:block;color:var(--ui-muted);font-size:13px}
 }
 @media screen and (max-width:360px){
   #smrDistribution label{font-size:13px}
@@ -1097,6 +1097,14 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
   body select { text-overflow:ellipsis }
   #v-racts #raF :is(#raWho,#raPeriod), #rwPeriod, #flPeriod { padding-inline-start:8px!important }
   #v-racts #raF #raWho { letter-spacing:-.02em;padding-inline-end:24px!important;background-position:right 5px center!important }
+}
+
+@media screen and (min-width:1025px){
+  .view #bgBox .bg-import,.view #bgBox .bg-import+.toolbar{
+    display:inline-flex;vertical-align:middle;align-items:center;gap:12px;margin:0;max-width:100%
+  }
+  .view #bgBox .bg-import{margin-right:8px;gap:22px}
+  .view #bgBox .bg-import+.toolbar button{min-height:44px;padding-inline:14px}
 }
 
 .mx-filter, .mx-table button.mx-summary { display:none !important; }
@@ -4216,7 +4224,7 @@ mountSmrDistribution(document.getElementById("v-journal"));
     ['#sSys',0,[2,3]],['#sPiece',2,[3,5]],['#sWork',0,[2,5]],
     ['#v-staff .wrap table:not([id]):has(thead)',0,[2]],
     ['#eTable',0,[2,4]],['#eFind',2,[0,5]],['#bgSys',0,[4]],
-    ['#payTable',0,[1,9,11]],['#payLog',1,[2,3]],['#rwLogBox table',2,[0,3]],['#rwT',1,[0,2]]
+    ['#payTable',0,[1,9,11]],['#payLog',1,[2,3]],['#rwLogBox table',2,[0,3,4]],['#rwT',1,[0,2]]
   ];
   function apply(table,key,summary){
     if(!mobile.matches||table.closest('.m-matrix,.smr-review,.m-table-hide'))return;
