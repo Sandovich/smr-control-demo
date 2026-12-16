@@ -719,6 +719,39 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
 }
 
 @media (min-width:769px){#bgRead:not(:empty){margin-top:12px}}
+#bgDwgSample{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;color:#156153;line-height:1.28;padding:5px;font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px;justify-self:start}
+#bgDwgFile[hidden],#bgDwgPanel[hidden],#bgDwgPanel [hidden]{display:none!important}
+#bgDwgPanel{container:dw / inline-size;color:#1b342f;font-size:15px;line-height:1.45;border-top:1px solid #d5dfdc;margin-top:16px;padding-top:16px;overflow-wrap:anywhere}
+#bgDwgPanel *{min-width:0;box-sizing:border-box}
+#bgDwgPanel :is(p,label,h3,summary){margin:0;line-height:1.4;letter-spacing:normal;text-transform:none;text-align:left}
+#bgDwgPanel h3{font-size:18px;font-weight:650}
+#bgDwgPanel :is(input,button,select){min-height:44px;height:auto;max-width:100%;margin:0;line-height:1.3}
+#bgDwgPanel :is(input:not([type=checkbox]),select){width:100%;padding:10px;font-size:16px;color:inherit;background:white;border:1px solid #aebfb9;border-radius:8px;display:block;margin:4px 0 0;text-align:left}
+#bgDwgPanel button{display:inline-flex;background:white;border:1px solid #bbcec8;color:#175444;font-weight:600;font-size:14px;padding:9px 13px;border-radius:8px;white-space:normal;overflow-wrap:anywhere;justify-content:center;align-items:center}
+#bgDwgPanel button.dw-primary{color:#fff;background:#126350;min-height:48px;font-size:16px;border:0}
+#bgDwgPanel :is(button,input):disabled{opacity:.52}
+#bgDwgPanel :focus-visible{outline:2px solid #1c7865;outline-offset:2px}
+#bgDwgPanel .dw-stack,#bgDwgPanel .dw-group,#bgDwgPanel .dw-items{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+#bgDwgPanel .dw-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
+#bgDwgPanel :is(.dw-inline,.dw-item){display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
+#bgDwgPanel .dw-group{border:1px solid #cedbd7;border-radius:12px;padding:12px 14px;gap:9px}
+#bgDwgPanel .dw-picked{border-color:#4b8676;background:#f6faf8}
+#bgDwgPanel .dw-note{color:#4d635e;font-size:14px}
+#bgDwgPanel .dw-field{display:block;color:#2d4d45;font-size:14px;font-weight:600}
+#bgDwgPanel .dw-check{display:flex;flex-direction:row;align-items:center;gap:10px;min-height:44px;color:inherit;font-weight:600;cursor:pointer;font-size:15px;flex:1 1 124px}
+#bgDwgPanel input[type=checkbox]{width:20px;height:20px;min-height:20px;flex:none;accent-color:#126350}
+#bgDwgPanel .dw-value{color:#0d614e;font-size:17px;font-variant-numeric:tabular-nums}
+#bgDwgPanel .dw-preview{overflow:hidden;border:1px solid #d6e0dd;border-radius:10px}
+#bgDwgPanel .dw-preview .dw-inline{padding:9px 12px;font-size:14px}
+#bgDwgPanel canvas{display:block;width:100%;height:auto;max-height:355px;object-fit:contain;background:#f1f6f4}
+#bgDwgPanel .dw-extra{border-top:1px solid #d6e0dd;padding:0}
+#bgDwgPanel summary{display:list-item;cursor:pointer;min-height:42px;padding:11px 0 6px;font-size:14px;font-weight:600;color:#235247}
+#bgDwgPanel .dw-extra p{font-size:14px;padding:3px 0}
+#bgDwgPanel .dw-item{padding-top:7px;border-top:1px solid #e2eae7;font-variant-numeric:tabular-nums}
+#bgDwgPanel .dw-warning,#bgDwgPanel .dw-result{border-radius:8px;background:#e6f1ec;color:#114c3f;font-weight:600;padding:13px;font-size:15px}
+#bgDwgPanel .dw-warning{background:#fff5da;color:#704707;font-weight:500;font-size:14px}
+@container dw (max-width:450px){#bgDwgPanel .dw-pair{grid-template-columns:minmax(0,1fr)}#bgDwgPanel .dw-group{padding:10px 12px}}
+@container dw (min-width:760px){#bgDwgPanel .dw-group .dw-stack{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));align-items:end}}
 /*/PLUS-CSS*/
 </style><style>.smr-distribution {
   container-type: inline-size;
@@ -2182,10 +2215,12 @@ button .smr-copy,a .smr-copy,summary .smr-copy {pointer-events:none}
       <label class="bgfile">Загрузить ведомость<input type="file" id="bgFile" accept=".xlsx,.xls,.csv" title="XLSX, XLS, CSV"></label>
     </div>
 
-    <div class="toolbar"><button type="button" id="bgDemo">Показать пример</button><button type="button" id="bgPdf" title="Спецификация в PDF, JPG, PNG или DXF">Чертежи и PDF</button><span class="who" id="bgSrc"></span></div>
-    <input type="file" id="bgSpecFile" accept=".pdf,.png,.jpg,.jpeg,.dxf,application/pdf,image/png,image/jpeg" hidden>
+    <div class="toolbar"><button type="button" id="bgDemo">Показать пример</button><button type="button" id="bgPdf" title="Спецификация в PDF, JPG, PNG, DXF или геометрия DWG">Чертежи и PDF</button><button type="button" id="bgDwg">Объёмы из DWG</button><button type="button" id="bgDwgTry">Пример DWG</button><span class="who" id="bgSrc"></span></div>
+    <input type="file" id="bgSpecFile" accept=".pdf,.png,.jpg,.jpeg,.dxf,.dwg,application/pdf,image/png,image/jpeg" hidden>
     <ul class="alerts" id="bgRead" aria-live="polite"></ul>
     <div id="bgSpec" hidden></div>
+    <input id="bgDwgFile" type="file" accept=".dwg" hidden>
+    <div id="bgDwgPanel" hidden></div>
   </div>
   <div id="bgWork" hidden>
     <div class="tiles" id="bgTiles"></div>
@@ -3836,6 +3871,7 @@ function bgRender(){
   const c=bgCalc(), bigAtt=c.att.filter(r=>r.big), openD=BG.dups.map((d,i)=>[d,i]).filter(x=>x[0].st==="open"), R=id=>BG.rows.find(r=>r.id===id);
   $("bgWork").hidden=false;$("bgSrc").textContent=BG.name;
   $("bgRead").innerHTML=`<li class="ok"><b>Файл прочитан:</b> лист «${bgEsc(BG.sheet)}», шапка в строке ${BG.hr}. ${Object.entries(BG.map).map(([k,v])=>`${k} — ${v}`).join(" · ")}.</li>`;
+  if(BG.dwg)$("bgRead").innerHTML='<li class="ok">Из DWG перенесено позиций — '+BG.dwg.total+'. Основания расчёта сохранены на листе «Объёмы DWG» в выгрузке Excel.</li>';
   if(BG.hasFormulas)$("bgRead").insertAdjacentHTML("beforeend",'<li class="warn">Использованы сохранённые значения формул. Если данные менялись, пересчитайте и сохраните книгу перед загрузкой.</li>');
   const bgSummaryPrice=v=>Math.abs(v)<1e6?v.toLocaleString("ru-RU",{maximumFractionDigits:2})+"\u00a0₽":fmtM(v);
   const T=[["Позиций",fmt(c.R.length),new Set(c.R.map(r=>r.sys)).size+" систем · из файла "+BG.rows.length,""],["Материалы",bgSummaryPrice(c.mat),"оборудование и материалы",""],["Работы (СМР)",bgSummaryPrice(c.smr),c.noj?`без цены работ ${c.noj} поз.`:"цена работ есть у всех",c.noj?"warn":""],["Итого",bgSummaryPrice(c.tot),"без НДС",""],
@@ -3877,7 +3913,7 @@ function bgTable(){
   const show=R.slice(0,BG_SHOW);
   $("bgTable").innerHTML=`<tr><th class="n">Стр.</th><th>Система</th><th>Группа</th><th>Наименование</th><th class="n">Кол-во</th><th>Ед.</th><th class="n">Цена материала</th><th class="n">Цена работ</th><th class="n">Итого</th><th>Откуда цена</th></tr>`+show.map(r=>`<tr${r.big?' class="bgbig"':""}><td class="n">${r.n}</td><td>${bgEsc(r.sys)}</td><td><select class="bgg" data-id="${r.id}" title="${bgEsc(r.gWhy)}">${[...new Set([r.grp,...BG_GNAMES])].map(g=>`<option${g===r.grp?" selected":""}>${bgEsc(g)}</option>`).join("")}</select></td>
    <td class="bgn"><b>${bgEsc(r.name)}</b>${r.mark||r.maker?`<div class="who">${bgEsc([r.mark,r.maker].filter(Boolean).join(" · "))}</div>`:""}${r.big||r.fl.length?`<div class="bgf">${r.big?'<span class="pill queue">крупная</span>':""}${r.fl.map(([k,t])=>`<span class="pill ${k}">${t}</span>`).join("")}</div>`:""}</td>
-   <td class="n">${r.qty.toLocaleString("ru-RU")}</td><td>${bgEsc(r.unit)}</td><td class="n"><input class="bgp" data-id="${r.id}" data-k="pm" inputmode="decimal" value="${r.pm||""}" aria-label="Цена материала"></td><td class="n"><input class="bgp" data-id="${r.id}" data-k="pj" inputmode="decimal" value="${r.pj||""}" aria-label="Цена работ"></td><td class="n"><b>${fmt(bgTot(r))}</b></td><td class="bgs">${src(r.sm)}${r.sj&&r.sj.t!=="cust"&&(!r.sm||r.sj.txt!==r.sm.txt)?`<div>работы: ${src(r.sj)}</div>`:""}</td></tr>`).join("");
+   <td class="n">${r.qty.toLocaleString("ru-RU",{maximumFractionDigits:BG.dwg?6:3})}</td><td>${bgEsc(r.unit)}</td><td class="n"><input class="bgp" data-id="${r.id}" data-k="pm" inputmode="decimal" value="${r.pm||""}" aria-label="Цена материала"></td><td class="n"><input class="bgp" data-id="${r.id}" data-k="pj" inputmode="decimal" value="${r.pj||""}" aria-label="Цена работ"></td><td class="n"><b>${fmt(bgTot(r))}</b></td><td class="bgs">${src(r.sm)}${r.sj&&r.sj.t!=="cust"&&(!r.sm||r.sj.txt!==r.sm.txt)?`<div>работы: ${src(r.sj)}</div>`:""}</td></tr>`).join("");
   $("bgNote").innerHTML=R.length>show.length?`Показано ${show.length} из ${R.length}. <button type="button" id="bgAll">Показать все</button>`:`Показано ${R.length} из ${BG.rows.filter(r=>!r.off).length}.`;
   const all=$("bgAll");if(all)all.addEventListener("click",()=>{BG_SHOW=1e6;bgTable()});
   $("bgTable").querySelectorAll("input.bgp").forEach(i=>i.addEventListener("change",()=>{const r=BG.rows.find(x=>x.id===+i.dataset.id),k=i.dataset.k,v=bgNum(i.value);BG.edited=true;r[k]=v;r[k==="pm"?"sm":"sj"]=v>0?{t:"hand"}:null;
@@ -3902,7 +3938,7 @@ function bgBook(){ // выгрузка в виде рабочего шаблон
   const ws2=XLSX.utils.aoa_to_sheet(S);ws2["!cols"]=[5,34,26,16,18].map(w=>({wch:w}));
   XLSX.utils.book_append_sheet(wb,ws2,"Сводный расчет");XLSX.utils.book_append_sheet(wb,ws,"материалы");
   const P=[["Что проверить лично"],["Строка файла","Система","Позиция","Сумма","Крупная","Замечание"],...c.att.sort((a,b)=>bgTot(b)-bgTot(a)).map(r=>[r.n,r.sys,r.name,Math.round(bgTot(r)),r.big?"да":"",r.fl.map(x=>x[1]).join("; ")]),[],["Журнал: что программа сделала и почему"],...BG.log.map(t=>[t])];
-  const ws3=XLSX.utils.aoa_to_sheet(P);ws3["!cols"]=[12,10,60,14,9,40].map(w=>({wch:w}));XLSX.utils.book_append_sheet(wb,ws3,"Проверка");return wb}
+  const ws3=XLSX.utils.aoa_to_sheet(P);ws3["!cols"]=[12,10,60,14,9,40].map(w=>({wch:w}));XLSX.utils.book_append_sheet(wb,ws3,"Проверка");if(BG.dwg)bgDwgExport(wb,BG.dwg);return wb}
 let bgGeneration=0;
 function bgCurrent(token){return token===bgGeneration}
 function bgClear(){
@@ -3918,6 +3954,7 @@ function bgBeginImport(name){
   if(BG?.edited&&!window.confirm("В ведомости есть изменения. Перед заменой их можно выгрузить в Excel. Заменить текущую ведомость?"))return null;
   const token=++bgGeneration;
   bgClear();
+  if(typeof bgDwgReset==="function")bgDwgReset();
   if(typeof bgSpecReset==="function")bgSpecReset();
   document.getElementById("bgSrc").textContent=name;
   document.getElementById("bgRead").innerHTML='<li>Читаем файл…</li>';
@@ -3982,6 +4019,7 @@ function bgInit(){const $=id=>document.getElementById(id);if(!$("bgFile"))return
   });
   $("bgDemo").addEventListener("click",()=>{const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(BG_SAMPLE),"Ведомость");bgLoad(wb,"Пример: ведомость заказчика, ЖК «Пример», корпус 2")});
   bgSpecInit();
+  bgDwgInit();
   $("bgPrice").addEventListener("click",bgPick);
   $("bgXls").addEventListener("click",()=>{const out=XLSX.write(bgBook(),{bookType:"xlsx",type:"array"});saveFile("Предбюджет_"+BG.name.replace(/\.[a-z]+$/i,"").replace(/[^\wа-яё]+/gi,"_").slice(0,40)+".xlsx",new Blob([out],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));BG.log.push("Выгружен файл Excel: листы «Сводный расчет», «материалы» (итоги формулами), «Проверка».");bgRender()});
   $("bgKeep").addEventListener("click",()=>{const R=BG.rows.filter(r=>!r.off&&r.pm>0);R.forEach(r=>BG_STORE.push([[r.name,r.mark].filter(Boolean).join(" "),r.pm,r.pj||0,"предбюджет «"+BG.name.slice(0,40)+"»",bgToday()]));BG_STORE=BG_STORE.slice(-3000);bgSave();BG.log.push(`Цены ${R.length} позиций сохранены в свою базу — будут предлагаться в следующих предбюджетах.`);bgRender();toast("Сохранено в базу цен",R.length+" позиций")});
@@ -4115,7 +4153,8 @@ function bgSpecInit(){
     const token=bgBeginImport(f.name);if(token===null)return;
     const fail=txt=>{if(bgCurrent(token)){bgSpecReset();bgFail(txt,token)}};
     const ext=f.name.split(".").pop().toLowerCase();
-    if(!["pdf","png","jpg","jpeg","dxf"].includes(ext))return fail("Нужна спецификация в PDF, JPG, PNG или текстовом DXF. Из DWG сохраните в PDF лист со спецификацией.");
+    if(ext==="dwg")return bgMeasureDwg(f,token);
+    if(!["pdf","png","jpg","jpeg","dxf"].includes(ext))return fail("Выберите PDF, JPG, PNG, текстовый DXF или файл DWG для расчёта объёмов.");
     if(!f.size||f.size>50*1024*1024)return fail("Нужен непустой документ до 50 МБ. Для большого проекта сохраните отдельно листы со спецификацией.");
     const s={token,f,at:1,book:new Map(),selected:[],total:1};
     bgSpecSession=s;
@@ -4351,6 +4390,261 @@ function bgSpecInit(){
         "Не удалось открыть документ. Проверьте его формат и целостность.");
     }
   });
+}
+// DWG не отправляется на сервер. У каждого импорта отдельный Worker и поколение.
+let bgDwgSession;
+const bgDwgUrl=name=>new URL((/\/mobile-preview(?:\/|$)/.test(location.pathname)?"../spec/":"./spec/")+name,location.href).href;
+function bgDwgInit(){
+  const el=id=>document.getElementById(id);
+  const input=el("bgDwgFile"),btn=el("bgDwg");
+  if(!input||!btn||btn.dataset.ready)return;
+  btn.dataset.ready="1";
+  el("bgDwgTry").addEventListener("click",async()=>{
+    const token=bgBeginImport("Учебный чертёж DWG");
+    if(token===null)return;
+    try{
+      const response=await fetch(bgDwgUrl("practice.dwg"));
+      if(!response.ok)throw Error();
+      const f=new File([await response.blob()],"practice.dwg");
+      if(bgCurrent(token))bgMeasureDwg(f,token,true);
+    }catch{bgFail("Не удалось загрузить учебный чертёж. Проверьте соединение и откройте пример ещё раз.",token)}
+  });
+  btn.addEventListener("click",()=>input.click());
+  input.addEventListener("change",()=>{
+    const f=input.files[0];input.value="";if(!f)return;
+    const token=bgBeginImport(f.name);
+    if(token!==null)bgMeasureDwg(f,token);
+  });
+}
+function bgDwgReset(){
+  const s=bgDwgSession;if(!s)return;
+  bgDwgSession=null;s.worker?.terminate();clearTimeout(s.timer);
+  s.box.replaceChildren();s.box.hidden=true;
+}
+function bgDwgExport(wb,dwg){
+  const sheet=XLSX.utils.aoa_to_sheet(dwg.audit);
+  sheet["!cols"]=[24,38,28,21,16,19,15,19,17,20,20].map(wch=>({wch}));
+  XLSX.utils.book_append_sheet(wb,sheet,"Объёмы DWG");
+}
+async function bgMeasureDwg(f,token,example=false){
+  const el=id=>document.getElementById(id),box=el("bgDwgPanel");
+  if(!/\.dwg$/i.test(f.name)||f.size<128||f.size>25*1024*1024)
+    return bgFail("Выберите неповреждённый DWG до 25 МБ. Для большого чертежа сохраните нужные слои в отдельный DWG.",token);
+  const s=bgDwgSession={box,f,token,example};
+  const active=()=>bgDwgSession===s&&bgCurrent(token);
+  const failed=msg=>{if(active()){bgDwgReset();bgFail(msg,token)}};
+  const bad="Не удалось прочитать DWG. Откройте оригинал в CAD и сохраните модель в формате DWG 2018 без пароля.";
+  const cancel=document.createElement("button");cancel.type="button";cancel.textContent="Отменить";
+  cancel.onclick=()=>{if(active()){bgDwgReset();el("bgRead").replaceChildren();el("bgSrc").textContent="";el("bgDwg").focus()}};
+  el("bgRead").replaceChildren();
+  box.replaceChildren("Считываем геометрию модели…",cancel);box.hidden=false;
+  try{
+    const buffer=await f.arrayBuffer();if(!active())return;
+    if(!/^AC10(15|18|21|24|27|32)$/.test(String.fromCharCode(...new Uint8Array(buffer,0,6))))return failed("Нужен DWG формата 2000–2018. Если чертёж старше, сохраните его в CAD как DWG 2018.");
+    const worker=s.worker=new Worker(bgDwgUrl("dwg-worker.js"));
+    s.timer=setTimeout(()=>failed("Время чтения истекло. Сохраните нужную часть модели в отдельный DWG."),35000);
+    worker.onerror=()=>failed("Не запустилось чтение DWG. Обновите страницу и откройте файл снова.");
+    worker.onmessage=({data})=>{
+      if(!active())return;
+      clearTimeout(s.timer);worker.terminate();s.worker=null;
+      if(data.error)return failed(data.error==="size"?"Слишком много объектов. Выгрузите часть модели в отдельный DWG.":bad);
+      if(!data.result.groups.length)return failed("В модели не найдены измеримые объекты. Проверьте видимость слоёв, линии, контуры и вставки блоков. Листы и внешние ссылки не учитываются.");
+      try{bgDwgReview(s,data.result,cancel,active)}catch(err){failed(bad)}
+    };
+    worker.postMessage(buffer,[buffer]);
+  }catch(err){failed(bad)}
+}
+function bgDwgReview(s,m,cancel,active){
+  const {box,f,token}=s;
+  function tag(t,c="",text=""){
+    const e=document.createElement(t);if(c)e.className=c;e.textContent=text;return e;
+  }
+  function btn(text,fn,c=""){
+    const b=tag("button",c,text);b.type="button";b.onclick=fn;return b;
+  }
+  function field(text,input){const label=tag("label","dw-field",text);label.append(input);return label}
+  function input(value,decimal=false){
+    const e=tag("input");e.type="text";e.value=value;e.maxLength=decimal?15:160;
+    if(decimal)e.inputMode="decimal";return e;
+  }
+  function check(text,value=false){
+    const e=tag("input");e.type="checkbox";e.checked=value;
+    const label=tag("label","dw-check");label.append(e,tag("span","",text));return {label,e};
+  }
+  const opts=(entries,val)=>{const a=tag("select");
+    entries.forEach(([v,t])=>a.add(new Option(t,v)));a.value=val;return a};
+  const number=e=>/^(?:\d+[.,]?\d*|[.,]\d+)$/.test(e.value.trim())?Number(e.value.trim().replace(",",".")):NaN;
+  const fmt=n=>n.toLocaleString("ru-RU",{maximumFractionDigits:6});
+  const round=n=>Math.round(n*1e6)/1e6;
+  const units={4:["Миллиметры",.001],5:["Сантиметры",.01],6:["Метры",1],14:["Дециметры",.1],1:["Дюймы",.0254],2:["Футы",.3048],7:["Километры",1000]};
+  const codes=["4","5","14","6","7","1","2"];
+  const unit=opts([["","Выберите единицы"],...codes.map(c=>[c,units[c][0]])],codes.includes(String(m.units))?String(m.units):"");
+  unit.id="dwUnit";
+  const scale=input("1",true);scale.id="dwScale";
+  const head=tag("div","dw-inline");head.append(tag("h3","","Объёмы из DWG"),cancel);
+  const fields=tag("div","dw-pair");fields.append(field("Единицы модели",unit),field("Множитель длины",scale));
+  const unitFromFile=unit.value;
+  const note=tag("p","dw-note",unit.value?"Единицы взяты из DWG. Для модели 1:1 оставьте множитель 1.":"Единицы не определены. Укажите их по контрольному размеру.");
+  const warnings=[];
+  if(m.warnings)warnings.push("Замечаний при чтении — "+m.warnings+". Часть данных может отсутствовать.");
+  if(m.duplicates)warnings.push("Совпадений в одном слое — "+m.duplicates+". Повторы сняты с выбора, их можно включить вручную.");
+  if(m.lengthOnly)warnings.push("Сложных или неплоских контуров — "+m.lengthOnly+". Для них доступна только длина.");
+  if(m.arrays)warnings.push("Массивов вставок — "+m.arrays+". Количество учитывает строки и столбцы массива.");
+  const omitted=tag("details","dw-extra");
+  const skip=m.omitted.reduce((a,[,n])=>a+n,0)+m.hidden;
+  omitted.append(tag("summary","","Что пропущено · "+skip),tag("p","","Скрытые и служебные объекты — "+m.hidden+". Модель без листов, вложенной геометрии блоков и внешних ссылок."));
+  const types={spline:"Сплайны",ellipse:"Эллипсы",solid3d:"Тела",text:"Текст",mtext:"Многострочный текст",dimension:"Размеры",hatch:"Штриховка"};
+  for(const [t,n] of m.omitted)omitted.append(tag("p","",(Object.hasOwn(types,t)?types[t]:t)+" — "+n));
+  const card=tag("div","dw-preview"),cv=tag("canvas"),caption=tag("div","dw-inline");
+  const focusLabel=tag("strong","","Модель · вид сверху");
+  caption.append(focusLabel,btn("Вся модель",()=>{focus=null;draw()}));card.append(cv,caption);
+  cv.width=1280;cv.height=600;cv.setAttribute("role","img");cv.setAttribute("aria-label","Схема измеряемых объектов сверху");
+  const search=input("");search.type="search";search.placeholder="Слой или блок";search.setAttribute("aria-label","Поиск по слоям и блокам");
+  const list=tag("div","dw-stack"),pager=tag("div","dw-inline");
+  const summary=tag("div","dw-result");summary.setAttribute("role","status");summary.id="dwResult";
+  const confirm=check("Единицы, состав и объёмы проверены");confirm.e.id="dwConfirm";
+  const transfer=btn("В предбюджет",commit,"dw-primary");transfer.id="dwTransfer";
+  const body=tag("div","dw-stack");
+  body.append(head,tag("p","dw-note",m.version+" · Объектов — "+m.count+" · Групп — "+m.groups.length),fields,note);
+  if(s.example){
+    const sample=tag("a","","Скачать пример DWG");sample.id="bgDwgSample";
+    sample.href=bgDwgUrl("practice.dwg");sample.download="practice.dwg";
+    body.append(sample);
+  }
+  if(m.groups.some(g=>g.kind==="contour"))body.append(tag("p","dw-note","Площади контуров складываются. Проёмы и перекрытия проверьте отдельно."));
+  if(warnings.length)body.append(tag("p","dw-warning",warnings.join(" ")));
+  body.append(omitted,card,tag("h3","","Выберите позиции"),search,list,pager,summary,confirm.label,transfer);
+  box.replaceChildren(body);
+  const gs=m.groups.map((g,id)=>({...g,id,chosen:false,title:g.name||g.layer,mode:g.kind==="contour"?"м²":g.kind==="path"?"м":"шт",height:"",items:g.items.map(i=>({...i,on:i.duplicateOf==null}))}));
+  let focus=null,page=0,visible=[],chosen=[],valid=false;
+  function draw(){
+    const ctx=cv.getContext("2d");if(!ctx)return;
+    const all=focus?[focus.g]:gs;
+    const each=fn=>{for(const g of all)for(const i of (focus?.i?[focus.i]:g.items))fn(g,i)};
+    focusLabel.textContent=focus?focus.g.layer+(focus.i?" · № "+focus.i.handle:""):"Модель · вид сверху";
+    let x=Infinity,y=Infinity,X=-Infinity,Y=-Infinity;
+    each((g,i)=>{for(const [a,b] of i.points){x=Math.min(x,a);y=Math.min(y,b);X=Math.max(X,a);Y=Math.max(Y,b)}});
+    const k=Math.min(1180/(X-x||1e-10),500/(Y-y||1e-10));
+    const tx=a=>640+((a-x)-(X-x)/2)*k,ty=b=>300-((b-y)-(Y-y)/2)*k;
+    ctx.clearRect(0,0,1280,600);ctx.lineJoin="round";ctx.lineCap="round";
+    each((g,i)=>{
+      const selected=i.on&&(g.chosen||!!focus);
+      ctx.strokeStyle=!i.on?"#b38564":selected?"#086b57":"#829b96";
+      ctx.fillStyle=ctx.strokeStyle;ctx.lineWidth=selected?7:4;
+      if(g.kind==="block"){for(const [a,b] of i.points)ctx.fillRect(tx(a)-9,ty(b)-9,18,18);return}
+      const [a,b]=i.points[0];
+      ctx.beginPath();ctx.moveTo(tx(a),ty(b));
+      for(const [p,q] of i.points)ctx.lineTo(tx(p),ty(q));
+      ctx.stroke();ctx.fillRect(tx(a)-4,ty(b)-4,8,8);
+    });
+  }
+  function locate(g,i){focus={g,i};draw();card.scrollIntoView({block:"center"})}
+  const ratio=()=>units[unit.value]?.[1]*number(scale);
+  function amount(g,i){
+    if(g.mode==="шт")return i.count;
+    const k=ratio();if(!(k>0))return NaN;
+    if(g.mode==="м")return i.length*k;
+    return i.area*k*k*(g.mode==="м³"?number({value:g.height}):1);
+  }
+  function total(g){return round(g.items.reduce((v,i)=>v+(i.on?amount(g,i):0),0))}
+  function format(g,n){return Number.isFinite(n)&&n>0?fmt(n)+" "+g.mode:"—"}
+  function refresh(redraw=true){
+    confirm.e.checked=false;transfer.disabled=true;
+    chosen=gs.filter(g=>g.chosen);
+    for(const v of visible)v.refresh();
+    valid=ratio()>0&&Number.isFinite(ratio())&&chosen.length>0;
+    const totals=new Map();
+    for(const g of chosen){
+      g.qty=total(g);
+      if(!g.title.trim()||/^(итого|всего)/i.test(g.title.trim())||!Number.isFinite(g.qty)||g.qty<=0||g.qty>1e9)valid=false;
+      totals.set(g.mode,(totals.get(g.mode)||0)+g.qty);
+    }
+    summary.textContent=!unit.value?"Укажите единицы модели.":!(ratio()>0)?"Введите положительный множитель.":!chosen.length?"Отметьте нужные позиции.":!valid?"Проверьте названия, объёмы, высоту и выбранные объекты.":"Позиций — "+chosen.length+" · "+Array.from(totals,([u,n])=>fmt(round(n))+" "+u).join(" · ");
+    confirm.e.disabled=!valid;
+    if(redraw)draw();
+  }
+  function group(g){
+    const row=tag("div","dw-group");row.dataset.layer=g.layer;row.dataset.kind=g.kind;
+    const top=tag("div","dw-inline"),sel=check(g.layer+(g.name?" · "+g.name:""),g.chosen),value=tag("strong","dw-value");
+    top.append(sel.label,value);row.append(top);
+    const form=tag("div","dw-stack");
+    const title=input(g.title);form.append(field("Название в предбюджете",title));
+    const height=input(g.height,true),depth=field("Толщина или высота, м",height);
+    if(g.kind==="contour"){
+      const modes=opts([["м²","Площадь, м²"],["м","Периметр, м"],["м³","Объём, м³"]],g.mode);
+      form.append(field("Измерение",modes),depth);
+      modes.onchange=()=>{g.mode=modes.value;refresh(false)};
+      height.oninput=()=>{g.height=height.value;refresh(false)};
+    }
+    const detail=tag("details","dw-extra"),info=tag("span","dw-note"),items=tag("div","dw-items");
+    const tools=tag("div","dw-inline");
+    tools.append(info,btn("На схеме",()=>locate(g)));
+    detail.append(tag("summary","","Состав позиции"),items);
+    row.append(tools,form,detail);
+    let slice=0,labels=[];
+    const renderItems=()=>{
+      labels=[];items.replaceChildren();
+      for(const i of g.items.slice(slice,slice+20)){
+        const line=tag("div","dw-item"),ch=check("№ "+i.handle+(i.duplicateOf!=null?" · повтор № "+i.duplicateOf:""),i.on);
+        const q=btn("",()=>locate(g,i));q.title="Показать объект на схеме";
+        labels.push([q,i]);ch.e.onchange=()=>{i.on=ch.e.checked;refresh()};
+        line.append(ch.label,q);items.append(line);
+      }
+      if(g.items.length>20){
+        const nav=tag("div","dw-inline");
+        if(slice)nav.append(btn("Назад",()=>{slice-=20;renderItems()}));
+        nav.append(tag("span","",1+slice+"–"+Math.min(g.items.length,slice+20)+" из "+g.items.length));
+        if(slice+20<g.items.length)nav.append(btn("Далее",()=>{slice+=20;renderItems()}));
+        items.append(nav);
+      }
+      update();
+    };
+    const update=()=>{
+      form.hidden=!g.chosen;depth.hidden=g.mode!=="м³";row.classList.toggle("dw-picked",g.chosen);
+      value.textContent=format(g,total(g));
+      info.textContent=(g.kind==="path"?"Длина":g.kind==="block"?"Вставки":g.mode==="м²"?"Площадь":g.mode==="м"?"Периметр":"Объём")+" · "+g.items.filter(i=>i.on).length+" из "+g.items.length+(g.duplicates?" · повторов "+g.duplicates:"");
+      for(const [q,i] of labels)q.textContent=format(g,round(amount(g,i)));
+    };
+    sel.e.onchange=()=>{g.chosen=sel.e.checked;focus=null;refresh()};
+    title.oninput=()=>{g.title=title.value;refresh(false)};
+    detail.ontoggle=()=>{if(detail.open)renderItems()};
+    visible.push({refresh:update});list.append(row);
+  }
+  function show(){
+    list.replaceChildren();pager.replaceChildren();visible=[];
+    const needle=search.value.toLowerCase().trim();
+    const filtered=gs.filter(g=>(g.layer+" "+(g.name||"")).toLowerCase().includes(needle));
+    for(const g of filtered.slice(page,page+24))group(g);
+    if(!filtered.length)list.append(tag("p","","Нет совпадений"));
+    if(page)pager.append(btn("Назад",()=>{page-=24;show();search.scrollIntoView({block:"center"})}));
+    if(page+24<filtered.length)pager.append(btn("Ещё позиции",()=>{page+=24;show();search.scrollIntoView({block:"center"})}));
+    pager.hidden=!pager.children.length;
+    refresh();
+  }
+  function commit(){
+    if(!active()||!valid||!confirm.e.checked||transfer.disabled)return;
+    const table=[["Наименование","Ед. изм.","Количество"]];
+    const audit=[["Исходный DWG",f.name,m.version],["Единицы модели",units[unit.value][0],"Множитель длины",number(scale),"Метров в единице",ratio()],
+      ["Совпадений",m.duplicates,"Пропущено",skip,"Замечаний чтения",m.warnings],
+      ["Расчёт в момент переноса. Позиции для предбюджета проверены пользователем."],[],
+      ["Слой","Позиция","Блок","Результат","Единица","Высота, м","Код DWG","Длина, м","Площадь, м²","Вставки, шт","Повтор кода"]];
+    for(const g of chosen){
+      table.push([g.title.trim(),g.mode,g.qty]);
+      audit.push([g.layer,g.title.trim(),g.name||"",g.qty,g.mode,g.mode==="м³"?number({value:g.height}):""]);
+      for(const i of g.items)audit.push([g.layer,i.on?"Учтён":"Исключён",i.type,i.on?amount(g,i):0,g.mode,"",String(i.handle),i.length?i.length*ratio():"",i.area?i.area*ratio()**2:"",i.count||"",i.duplicateOf||""]);
+    }
+    const wb=XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(table),"Измерения");
+    if(bgLoad(wb,f.name,false,token)){
+      if(BG.rows.length!==chosen.length||BG.rows.some((r,i)=>r.qty!==chosen[i].qty||r.unit!==chosen[i].mode))return bgFail("Проверьте названия и единицы позиций. Перенос остановлен.",token);
+      BG.dwg={total:chosen.length,audit};
+      bgDwgReset();bgRender();document.getElementById("bgRead").scrollIntoView({block:"center"});
+    }
+  }
+  search.oninput=()=>{page=0;show()};
+  unit.onchange=()=>{note.textContent=(unitFromFile?"В файле выбраны "+units[unitFromFile][0].toLowerCase()+". ":"В файле единицы не заданы. ")+"Сверьте с контрольным размером.";refresh(false)};scale.oninput=()=>refresh(false);
+  confirm.e.onchange=()=>{transfer.disabled=!(valid&&confirm.e.checked)};
+  show();
 }
 // Чтение только в браузере. СМР, материалы и полную цену единицы не смешиваем.
 // Один выбор колонки для загрузки плана и для сверки трёх форм.
