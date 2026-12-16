@@ -717,6 +717,8 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
  #bgSpec .spec-tools button,#bgSpec [data-transfer]{width:100%}
  #bgSpec .spec-rows{max-height:none;overflow:visible}
 }
+
+@media (min-width:769px){#bgRead:not(:empty){margin-top:12px}}
 /*/PLUS-CSS*/
 </style><style>.smr-distribution {
   container-type: inline-size;
@@ -3835,7 +3837,8 @@ function bgRender(){
   $("bgWork").hidden=false;$("bgSrc").textContent=BG.name;
   $("bgRead").innerHTML=`<li class="ok"><b>Файл прочитан:</b> лист «${bgEsc(BG.sheet)}», шапка в строке ${BG.hr}. ${Object.entries(BG.map).map(([k,v])=>`${k} — ${v}`).join(" · ")}.</li>`;
   if(BG.hasFormulas)$("bgRead").insertAdjacentHTML("beforeend",'<li class="warn">Использованы сохранённые значения формул. Если данные менялись, пересчитайте и сохраните книгу перед загрузкой.</li>');
-  const T=[["Позиций",fmt(c.R.length),new Set(c.R.map(r=>r.sys)).size+" систем · из файла "+BG.rows.length,""],["Материалы",fmtM(c.mat),"оборудование и материалы",""],["Работы (СМР)",fmtM(c.smr),c.noj?`без цены работ ${c.noj} поз.`:"цена работ есть у всех",c.noj?"warn":""],["Итого",fmtM(c.tot),"без НДС",""],
+  const bgSummaryPrice=v=>Math.abs(v)<1e6?v.toLocaleString("ru-RU",{maximumFractionDigits:2})+"\u00a0₽":fmtM(v);
+  const T=[["Позиций",fmt(c.R.length),new Set(c.R.map(r=>r.sys)).size+" систем · из файла "+BG.rows.length,""],["Материалы",bgSummaryPrice(c.mat),"оборудование и материалы",""],["Работы (СМР)",bgSummaryPrice(c.smr),c.noj?`без цены работ ${c.noj} поз.`:"цена работ есть у всех",c.noj?"warn":""],["Итого",bgSummaryPrice(c.tot),"без НДС",""],
     ["Требуют проверки",fmt(c.att.length),bigAtt.length?`из них крупных ${bigAtt.length}`:"крупных среди них нет",c.att.length?(bigAtt.length?"bad":"warn"):"ok"],["Крупные позиции",fmt(c.big.length),"дают 80 % суммы — их и смотреть",""]];
   $("bgTiles").innerHTML=T.map(([l,v,d,k])=>`<div class="tile ${k}"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
   // что проверить лично
@@ -3853,7 +3856,7 @@ function bgRender(){
   const gq=c.R.filter(r=>r.gQ);if(gq.length)L.push(["warn",`<b>Группа не определена у ${gq.length} позиций</b>. Проверьте строки в таблице.`]);
   if(c.noj&&BG.picked)L.push(["warn",`<b>Без цены работ ${c.noj} позиций.</b> Если монтаж у них не оплачивается отдельно (крепёж, программы) — так и оставьте.`]);
   const auto=c.R.length-c.att.length;
-  L.push([c.att.length?"ok":"ok",`<b>Сводка перед сдачей.</b> Без замечаний — ${auto} позиций из ${c.R.length} (${fmtM(sum(c.R.filter(r=>!r.fl.length),bgTot))}). Требуют вашего внимания — ${c.att.length}, из них крупных ${bigAtt.length}. Смотреть в первую очередь крупные: ${c.big.length} позиций дают 80 % суммы.`]);
+  L.push([c.att.length?"ok":"ok",`<b>Сводка перед сдачей.</b> Без замечаний — ${auto} позиций из ${c.R.length} (${bgSummaryPrice(sum(c.R.filter(r=>!r.fl.length),bgTot))}). Требуют вашего внимания — ${c.att.length}, из них крупных ${bigAtt.length}. Смотреть в первую очередь крупные: ${c.big.length} позиций дают 80 % суммы.`]);
   $("bgTodo").innerHTML=L.map(([k,t])=>`<li class="${k}">${t}</li>`).join("");
   $("bgTodo").querySelectorAll("button[data-d]").forEach(b=>b.addEventListener("click",()=>bgResolve(+b.dataset.d,b.dataset.h)));
   // по системам + сравнение с прошлым объектом
