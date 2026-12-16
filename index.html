@@ -4423,7 +4423,7 @@ function bgDwgReset(){
 }
 function bgDwgExport(wb,dwg){
   const sheet=XLSX.utils.aoa_to_sheet(dwg.audit);
-  sheet["!cols"]=[24,38,28,21,16,19,15,19,17,20,20].map(wch=>({wch}));
+  sheet["!cols"]=[24,38,28,21,16,19,15,19,17,20,20,30].map(wch=>({wch}));
   XLSX.utils.book_append_sheet(wb,sheet,"Объёмы DWG");
 }
 async function bgMeasureDwg(f,token,example=false){
@@ -4486,15 +4486,29 @@ function bgDwgReview(s,m,cancel,active){
   const unitFromFile=unit.value;
   const note=tag("p","dw-note",unit.value?"Единицы взяты из DWG. Для модели 1:1 оставьте множитель 1.":"Единицы не определены. Укажите их по контрольному размеру.");
   const warnings=[];
+  const inner=m.inside,hasInner=!!inner?.groups.length;
+  const source=opts([["model","Модель"],["inside","Внутри блоков"],["chosen","К переносу"]],"model");source.id="dwSource";
+  const switcher=field("Где измерять",source);switcher.hidden=!hasInner;
+  const innerNote=tag("p","dw-warning","Внутри блоков есть условные знаки и оформление. Выбирайте только проверенные контуры и линии. Отметки из обоих списков сохраняются.");
+  innerNote.hidden=true;
+  const countDuplicates=m.duplicates+(inner?.duplicates||0);
+  if(inner?.unavailable)warnings.push("Слишком сложная структура блоков. Доступны только объекты самой модели.");
   if(m.warnings)warnings.push("Замечаний при чтении — "+m.warnings+". Часть данных может отсутствовать.");
-  if(m.duplicates)warnings.push("Совпадений в одном слое — "+m.duplicates+". Повторы сняты с выбора, их можно включить вручную.");
+  if(m.duplicates)warnings.push("Совпадений в модели — "+m.duplicates+". Повторы сняты с выбора, их можно включить вручную.");
+  if(hasInner&&inner.duplicates)innerNote.textContent+=" Совпадений внутри блоков — "+inner.duplicates+". Повторы по умолчанию исключены.";
   if(m.lengthOnly)warnings.push("Сложных или неплоских контуров — "+m.lengthOnly+". Для них доступна только длина.");
   if(m.arrays)warnings.push("Массивов вставок — "+m.arrays+". Количество учитывает строки и столбцы массива.");
   const omitted=tag("details","dw-extra");
   const skip=m.omitted.reduce((a,[,n])=>a+n,0)+m.hidden;
-  omitted.append(tag("summary","","Что пропущено · "+skip),tag("p","","Скрытые и служебные объекты — "+m.hidden+". Модель без листов, вложенной геометрии блоков и внешних ссылок."));
+  const skippedInBlocks=(inner?.omitted||[]).reduce((a,[,n])=>a+n,0);
+  omitted.append(tag("summary","","Что пропущено · "+(skip+skippedInBlocks)),tag("p","","Скрытые и служебные объекты — "+m.hidden+". Листы и внешние ссылки не учитываются."));
   const types={spline:"Сплайны",ellipse:"Эллипсы",solid3d:"Тела",text:"Текст",mtext:"Многострочный текст",dimension:"Размеры",hatch:"Штриховка"};
   for(const [t,n] of m.omitted)omitted.append(tag("p","",(Object.hasOwn(types,t)?types[t]:t)+" — "+n));
+  if(hasInner){
+    omitted.append(tag("strong","","Внутри блоков"));
+    for(const [t,n] of inner.omitted)omitted.append(tag("p","",(Object.hasOwn(types,t)?types[t]:t)+" — "+n));
+    omitted.append(tag("p","","Совпадающие контуры проверяются и между слоями. При необходимости включите повтор в составе позиции."));
+  }
   const card=tag("div","dw-preview"),cv=tag("canvas"),caption=tag("div","dw-inline");
   const focusLabel=tag("strong","","Модель · вид сверху");
   caption.append(focusLabel,btn("Вся модель",()=>{focus=null;draw()}));card.append(cv,caption);
@@ -4511,17 +4525,18 @@ function bgDwgReview(s,m,cancel,active){
     sample.href=bgDwgUrl("practice.dwg");sample.download="practice.dwg";
     body.append(sample);
   }
-  if(m.groups.some(g=>g.kind==="contour"))body.append(tag("p","dw-note","Площади контуров складываются. Проёмы и перекрытия проверьте отдельно."));
+  if(m.groups.some(g=>g.kind==="contour")||inner?.groups.some(g=>g.kind==="contour"))body.append(tag("p","dw-note","Площади контуров складываются. Проёмы и перекрытия проверьте отдельно."));
   if(warnings.length)body.append(tag("p","dw-warning",warnings.join(" ")));
-  body.append(omitted,card,tag("h3","","Выберите позиции"),search,list,pager,summary,confirm.label,transfer);
+  body.append(omitted,switcher,innerNote,card,tag("h3","","Выберите позиции"),search,list,pager,summary,confirm.label,transfer);
   box.replaceChildren(body);
-  const gs=m.groups.map((g,id)=>({...g,id,chosen:false,title:g.name||g.layer,mode:g.kind==="contour"?"м²":g.kind==="path"?"м":"шт",height:"",items:g.items.map(i=>({...i,on:i.duplicateOf==null}))}));
+  const gs=[...m.groups,...(inner?.groups||[])].map((g,id)=>({...g,id,inner:id>=m.groups.length,chosen:false,title:g.name||g.layer,mode:g.kind==="contour"?"м²":g.kind==="path"?"м":"шт",height:"",items:g.items.map(i=>({...i,on:i.duplicateOf==null}))}));
   let focus=null,page=0,visible=[],chosen=[],valid=false;
+  const inView=g=>source.value==="chosen"?g.chosen:source.value==="inside"?g.inner:!g.inner;
   function draw(){
     const ctx=cv.getContext("2d");if(!ctx)return;
-    const all=focus?[focus.g]:gs;
+    const all=focus?[focus.g]:gs.filter(inView);
     const each=fn=>{for(const g of all)for(const i of (focus?.i?[focus.i]:g.items))fn(g,i)};
-    focusLabel.textContent=focus?focus.g.layer+(focus.i?" · № "+focus.i.handle:""):"Модель · вид сверху";
+    focusLabel.textContent=focus?focus.g.layer+(focus.i?" · № "+focus.i.handle:""):source.value==="inside"?"Внутри блоков":source.value==="chosen"?"К переносу":"Модель · вид сверху";
     let x=Infinity,y=Infinity,X=-Infinity,Y=-Infinity;
     each((g,i)=>{for(const [a,b] of i.points){x=Math.min(x,a);y=Math.min(y,b);X=Math.max(X,a);Y=Math.max(Y,b)}});
     const k=Math.min(1180/(X-x||1e-10),500/(Y-y||1e-10));
@@ -4564,7 +4579,7 @@ function bgDwgReview(s,m,cancel,active){
     if(redraw)draw();
   }
   function group(g){
-    const row=tag("div","dw-group");row.dataset.layer=g.layer;row.dataset.kind=g.kind;
+    const row=tag("div","dw-group");row.dataset.layer=g.layer;row.dataset.kind=g.kind;row.dataset.inside=g.inner?"1":"0";
     const top=tag("div","dw-inline"),sel=check(g.layer+(g.name?" · "+g.name:""),g.chosen),value=tag("strong","dw-value");
     top.append(sel.label,value);row.append(top);
     const form=tag("div","dw-stack");
@@ -4585,7 +4600,7 @@ function bgDwgReview(s,m,cancel,active){
     const renderItems=()=>{
       labels=[];items.replaceChildren();
       for(const i of g.items.slice(slice,slice+20)){
-        const line=tag("div","dw-item"),ch=check("№ "+i.handle+(i.duplicateOf!=null?" · повтор № "+i.duplicateOf:""),i.on);
+        const line=tag("div","dw-item"),ch=check((i.source?i.source+" · ":"")+"№ "+i.handle+(i.duplicateOf!=null?" · повтор № "+i.duplicateOf:""),i.on);
         const q=btn("",()=>locate(g,i));q.title="Показать объект на схеме";
         labels.push([q,i]);ch.e.onchange=()=>{i.on=ch.e.checked;refresh()};
         line.append(ch.label,q);items.append(line);
@@ -4613,7 +4628,8 @@ function bgDwgReview(s,m,cancel,active){
   function show(){
     list.replaceChildren();pager.replaceChildren();visible=[];
     const needle=search.value.toLowerCase().trim();
-    const filtered=gs.filter(g=>(g.layer+" "+(g.name||"")).toLowerCase().includes(needle));
+    const filtered=gs.filter(g=>inView(g)&&(!needle||(g.layer+" "+(g.name||"")).toLowerCase().includes(needle)));
+    if(source.value==="inside")filtered.sort((a,b)=>(a.kind!=="contour")-(b.kind!=="contour"));
     for(const g of filtered.slice(page,page+24))group(g);
     if(!filtered.length)list.append(tag("p","","Нет совпадений"));
     if(page)pager.append(btn("Назад",()=>{page-=24;show();search.scrollIntoView({block:"center"})}));
@@ -4623,15 +4639,19 @@ function bgDwgReview(s,m,cancel,active){
   }
   function commit(){
     if(!active()||!valid||!confirm.e.checked||transfer.disabled)return;
+    if(chosen.reduce((n,g)=>n+g.items.length,0)>30000){
+      summary.textContent="Для выгрузки разбейте расчёт на части до 30 000 объектов с учётом исключённых строк.";
+      return;
+    }
     const table=[["Наименование","Ед. изм.","Количество"]];
     const audit=[["Исходный DWG",f.name,m.version],["Единицы модели",units[unit.value][0],"Множитель длины",number(scale),"Метров в единице",ratio()],
-      ["Совпадений",m.duplicates,"Пропущено",skip,"Замечаний чтения",m.warnings],
+      ["Совпадений",countDuplicates,"Пропущено",skip+skippedInBlocks,"Замечаний чтения",m.warnings],
       ["Расчёт в момент переноса. Позиции для предбюджета проверены пользователем."],[],
-      ["Слой","Позиция","Блок","Результат","Единица","Высота, м","Код DWG","Длина, м","Площадь, м²","Вставки, шт","Повтор кода"]];
+      ["Слой","Позиция","Блок","Результат","Единица","Высота, м","Код DWG","Длина, м","Площадь, м²","Вставки, шт","Повтор кода","Блок-источник"]];
     for(const g of chosen){
       table.push([g.title.trim(),g.mode,g.qty]);
       audit.push([g.layer,g.title.trim(),g.name||"",g.qty,g.mode,g.mode==="м³"?number({value:g.height}):""]);
-      for(const i of g.items)audit.push([g.layer,i.on?"Учтён":"Исключён",i.type,i.on?amount(g,i):0,g.mode,"",String(i.handle),i.length?i.length*ratio():"",i.area?i.area*ratio()**2:"",i.count||"",i.duplicateOf||""]);
+      for(const i of g.items)audit.push([g.layer,i.on?"Учтён":"Исключён",i.type,i.on?amount(g,i):0,g.mode,"",String(i.handle),i.length?i.length*ratio():"",i.area?i.area*ratio()**2:"",i.count||"",i.duplicateOf||"",i.source||""]);
     }
     const wb=XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(table),"Измерения");
@@ -4641,6 +4661,9 @@ function bgDwgReview(s,m,cancel,active){
       bgDwgReset();bgRender();document.getElementById("bgRead").scrollIntoView({block:"center"});
     }
   }
+  source.onchange=()=>{
+    search.value="";page=0;focus=null;innerNote.hidden=source.value!=="inside";show();
+  };
   search.oninput=()=>{page=0;show()};
   unit.onchange=()=>{note.textContent=(unitFromFile?"В файле выбраны "+units[unitFromFile][0].toLowerCase()+". ":"В файле единицы не заданы. ")+"Сверьте с контрольным размером.";refresh(false)};scale.oninput=()=>refresh(false);
   confirm.e.onchange=()=>{transfer.disabled=!(valid&&confirm.e.checked)};
