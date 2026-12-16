@@ -1,6 +1,6 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>СМР-Контроль Публицист 11</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
 <style>
 :root{color-scheme:light}
 /* Layout: Procore CORE (@procore/core-react 12.54): Inter 14/20, серые в HSL(200,8%), оранжевый 19°/100% как единственный акцент, кнопки 36px без бордера, шапка таблиц 48px на gray96, пилюли 12/16 с бордером tone90, карточки radius 4 с тенью. Слева навигация 200px (активный пункт — полоса 5px orange50), сверху белая полоса 48px. На телефоне навигация — горизонтальная лента. */
@@ -642,6 +642,81 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
   .review-values>div{padding-inline:8px}
   .smr-review .review-issues{table-layout:fixed}
 }
+
+.smr-review .ks-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.smr-review .ks-tools .ks-upload,.smr-review .ks-clear{min-height:44px;margin:0;text-align:center;min-width:0}
+.ks-clear[hidden]{display:none!important}
+.smr-review :is(.ks-warning,.ks-cases,.ks-editions,.ks-how,.ks-selection){max-width:680px;overflow-wrap:anywhere;line-height:1.45}
+.ks-warning{background:var(--warn-bg);color:var(--warn);padding:12px;border-left:3px solid var(--warn-mark);border-radius:6px}
+.ks-cases,.ks-editions{display:grid;grid-template-columns:minmax(0,1fr);margin:16px 0;gap:12px}
+.ks-case,.ks-version{padding:14px;border:1px solid var(--line);border-radius:10px;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.ks-case{border-left:3px solid var(--warn-mark)}
+.ks-case>div{display:grid;grid-template-columns:58px 1fr;gap:6px}
+.ks-case b{white-space:nowrap}
+.ks-version.ks-same{border-color:var(--ok);box-shadow:inset 3px 0 var(--ok)}
+.ks-match:empty{display:none}
+.ks-version .review-values,.ks-editions .ks-match,.smr-review .ks-editions label{margin:0}
+.ks-version .review-values>div{padding-inline:0}
+.ks-version .review-values>div:last-child{border-bottom:0}
+.ks-editions input{min-height:44px;padding:8px 12px;width:100%}
+@media(max-width:480px){
+ .smr-review .ks-tools>*{width:100%;max-width:none}
+ .ks-case,.ks-version{padding:10px}
+ .ks-case>div{grid-template-columns:1fr;gap:3px}
+ .ks-version .review-values>div{display:grid;grid-template-columns:minmax(0,1fr)}
+}
+
+.smr-review .ks-clear:not([hidden]){display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.smr-review .ks-meta{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap;margin:16px 0 12px}
+.ks-meta>span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.ks-report{display:grid;grid-template-columns:minmax(0,1fr);align-items:start}
+.ks-first{min-width:0}
+.ks-first .review-values dd{white-space:normal;overflow-wrap:anywhere}
+.ks-report .ks-editions{width:100%;margin:16px 0 0}
+.ks-report .ks-editions .ks-match{font-size:inherit}
+@media(min-width:1050px){
+  .ks-report{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+}
+@media(max-width:480px){
+  .ks-version .review-values>div{display:flex;flex-wrap:wrap;gap:4px 10px}
+}
+/* Локальная сверка спецификации с оригиналом в Предсметах */
+#bgSpecFile[hidden],#bgSpec[hidden],#bgSpec [hidden]{display:none!important}
+#bgSpec{container:spec / inline-size;margin-top:16px;border-top:1px solid #d5dfdc;padding-top:16px;color:var(--fg);font-size:15px;line-height:1.45}
+#bgSpec *{min-width:0;box-sizing:border-box}
+#bgSpec :is(p,h3){margin:0;overflow-wrap:break-word}
+#bgSpec h3{font-size:18px;font-weight:650;line-height:1.35}
+#bgSpec :is(label,summary){display:block;font-weight:600;line-height:1.4;margin:0;font-size:14px}
+#bgSpec :is(button,input,select){min-height:44px;height:auto;max-width:100%;margin:0;line-height:1.3}
+#bgSpec :is(input:not([type=checkbox]),select){width:100%;padding:10px;font-size:16px;color:inherit;background:#fff;border:1px solid #aebfb9;border-radius:7px;display:block;margin-top:5px}
+#bgSpec button{font-size:15px;padding:10px 13px;border-radius:8px;white-space:normal;overflow-wrap:anywhere;justify-content:center;align-items:center}
+#bgSpec button:disabled{opacity:.55;cursor:default}
+#bgSpec .spec-actions{display:flex;flex-flow:row wrap;gap:10px;align-items:center;justify-content:space-between}
+#bgSpec .spec-stack{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+#bgSpec .spec-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+#bgSpec .spec-tools label{flex:1 1 152px;max-width:520px}
+#bgSpec .spec-status{border-radius:8px;padding:12px 14px;background:#edf5f2;color:#1b5046}
+#bgSpec .spec-status.warn{background:#fff2da;color:#71450a}
+#bgSpec details{margin:0;border:1px solid #d5dfda;border-radius:9px;padding:0 12px}
+#bgSpec summary{cursor:pointer;min-height:44px;display:list-item;padding:12px 0}
+#bgSpec pre{max-height:300px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 system-ui;color:#304c44}
+#bgSpec canvas{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;background:#fff;margin-bottom:12px}
+#bgSpec .spec-row{display:grid;grid-template-columns:58px minmax(140px,2fr) minmax(86px,1fr) 80px 100px auto;align-items:end;gap:12px;background:#f4f7f6;padding:14px;border:1px solid #d7e2de;border-radius:9px}
+#bgSpec .spec-row .spec-remove{background:#fff;color:#813526;font-size:14px}
+#bgSpec .spec-tick{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+#bgSpec .spec-tick input{width:20px;min-height:20px;height:20px;flex-shrink:0;accent-color:#196453}
+#bgSpec .spec-row input[aria-invalid=true]{border:2px solid #af3524}
+#bgSpec .spec-rows{display:grid;gap:12px;max-height:66vh;overflow-y:auto;overscroll-behavior:contain}
+#bgSpec .spec-rows:empty{display:none}
+#bgSpec [data-pg]{text-align:left;background:#e7efec;padding:7px 12px;border-radius:6px;color:#23483f;font-weight:600}
+@container spec (max-width:760px){
+ #bgSpec .spec-row{grid-template-columns:1fr 1fr;gap:11px 10px;padding:12px}
+ #bgSpec .spec-name{grid-column:1/-1;grid-row:1}
+ #bgSpec .spec-remove{grid-column:1/-1}
+ #bgSpec .spec-tools label{max-width:none;flex-basis:100%}
+ #bgSpec .spec-tools button,#bgSpec [data-transfer]{width:100%}
+ #bgSpec .spec-rows{max-height:none;overflow:visible}
+}
 /*/PLUS-CSS*/
 </style><style>.smr-distribution {
   container-type: inline-size;
@@ -1074,7 +1149,33 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
   .view .ui-row-toggle::before{content:"";height:8px;width:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
   .view .ui-row-toggle[aria-expanded=true]::before{transform:rotate(225deg)}
   .view .ui-lines td button:not(.ui-row-toggle){max-width:100%;white-space:normal;justify-content:center}
-  .view .ui-lines .ui-totals td{background:var(--ui-soft)!important;padding:8px!important}
+  /* У итога нет кнопки раскрытия. Вся карточка использует общие поля. */
+  .view .ui-lines tr.ui-totals:not([hidden]){
+    margin-block:12px;padding:12px;border:0;border-radius:10px;background:var(--ui-soft)
+  }
+  .view .ui-lines tr.ui-totals:last-child{margin-bottom:0}
+  .view .ui-lines tr.ui-totals>td{padding:10px 0!important;background:transparent!important}
+  .view .ui-lines tr.ui-totals>td.ui-heading{
+    min-height:0!important;padding:0 0 10px!important;font-size:16px
+  }
+  .view .ui-lines tr.ui-totals>td:not(.ui-heading,.ui-blank){
+    border-top:1px solid var(--ui-line)!important;font-size:15px;font-weight:600
+  }
+  .view .ui-lines tr.ui-totals>td:not(.ui-blank):not(:has(~ td:not(.ui-blank))){padding-bottom:0!important}
+  /* Подпись занимает всё свободное место, значение остаётся по центру строки. */
+  .view .ui-lines tr.ui-totals>td:not(.ui-heading,.ui-blank),
+  #v-staff table.ui-lines:not([id]) tr.ui-row>td.ui-summary,
+  #v-staff table.ui-lines:not([id]) tr.ui-open>td:not(.ui-heading,.ui-blank){
+    display:grid!important;grid-template-columns:minmax(0,1fr) max-content;gap:12px;align-items:center;
+    font-variant-numeric:tabular-nums;white-space:nowrap!important
+  }
+  .view .ui-lines tr.ui-totals>td:not(.ui-heading)::before,
+  #v-staff table.ui-lines:not([id]) tr.ui-row>td:not(.ui-heading)::before{
+    float:none;max-width:none;padding:0;white-space:normal;overflow-wrap:break-word;
+    font-size:14px;text-wrap:pretty
+  }
+  .view .ui-lines tr.ui-totals>td::after,
+  #v-staff table.ui-lines:not([id]) tr.ui-row>td::after{content:none}
   .view .ui-lines .ui-row .pdot{margin:3px 0 0 4px}
   .view #payTable tr.sel td{background:var(--ui-soft)}
   .view table.ui-lines .ui-row td.ui-heading .who,#rwLogBox .ui-row td.ui-summary .who{display:block;color:var(--ui-muted);font-size:13px}
@@ -1805,6 +1906,71 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
   #v-dashboard #sysTable.mc-table tr:not(:first-child) td:nth-child(5) {grid-column:2}
 }
 
+
+/* ФИО, неразрывные суммы и единицы измерения на всех размерах экрана. */
+.smr-run {
+  white-space:nowrap; word-break:normal; overflow-wrap:normal; hyphens:none;
+  font-variant-numeric:lining-nums tabular-nums; pointer-events:none;
+}
+.smr-copy {min-width:0;white-space:inherit;word-break:normal;overflow-wrap:break-word}
+button .smr-copy,a .smr-copy,summary .smr-copy {pointer-events:none}
+@media screen {
+  .view .tiles .tile :is(.v,.l,.d), .view :is(th,td,p,h1,h2,h3,dd,.who),
+  #v-flow .fl-area, #v-flow .fl-area .fl-metrics dd {
+    word-break:normal;overflow-wrap:break-word;hyphens:none
+  }
+  .view .tiles>.tile:has(.v .smr-run) {grid-template-columns:minmax(0,1fr)}
+  .view .tiles>.tile :is(.l,.d,.v) {min-width:0}
+  .view .tiles .tile .v {font-variant-numeric:tabular-nums}
+  .view .tiles>.tile:has(.v .smr-wide) {grid-column:1/-1}
+  #v-flow .fl-area .fl-metrics>div:has(.smr-wide){grid-column:1/-1}
+  #v-flow .fl-area .fl-metrics dd {min-width:0}
+  .view :is(.wrap,.hint,.note,.who) {min-width:0}
+  #v-rtabel .panel:has(.tb-sheet){container-type:inline-size}
+  #v-rtabel .tb-sheet :is(td,th) {word-break:normal;overflow-wrap:normal;hyphens:none}
+  #v-rtabel .tb-sheet .n {white-space:nowrap;font-variant-numeric:tabular-nums}
+  #v-rtabel :is(.tb-person,#tbP) tr:not([id])>td:first-child {white-space:nowrap;text-align:left}
+  #v-rtabel .tb-sheet tr:not([hidden]) td {vertical-align:middle}
+  #v-rtabel .tb-issues {list-style:none;padding:0;display:grid;grid-template-columns:minmax(0,1fr);margin:0;gap:12px}
+  #v-rtabel .tb-issues li {display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 12px;line-height:1.5}
+  #v-rtabel .tb-issues .pill {flex:none}
+  #v-rtabel .tb-issues li>span:last-child {flex:1 1 232px;min-width:0;overflow-wrap:break-word}
+  #v-rtabel .tb-flags {display:flex;flex-wrap:wrap;gap:8px}
+  #v-rtabel .tb-flags .pill {height:auto;white-space:normal;line-height:1.35}
+  #v-rtabel .tb-sheet .tb-fold {display:flex;align-items:center;justify-content:space-between;gap:10px;border:0;background:transparent;color:inherit;text-align:left;padding:0;min-height:44px;width:100%;font:inherit;font-weight:600;white-space:inherit;border-radius:4px}
+  #v-rtabel .tb-fold::after {content:"+";font-size:20px;line-height:1;color:var(--ui-brand)}
+  #v-rtabel .tb-fold[aria-expanded=true]::after {content:"−"}
+  #v-rtabel .tb-days {display:grid;grid-template-columns:repeat(auto-fit,minmax(38px,1fr));gap:7px}
+  #v-rtabel .tb-days>span {font-variant-numeric:tabular-nums}
+  @container(max-width:900px){
+    #v-rtabel .wrap:has(>.tb-sheet) {overflow:visible;margin:0;padding:0}
+    #v-rtabel .tb-sheet,#v-rtabel .tb-sheet tbody {display:block;position:relative;width:100%;min-width:0}
+    #v-rtabel .tb-sheet tr:first-child {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+    #v-rtabel .tb-sheet tr:not(:first-child,[hidden]) {display:grid;grid-template-columns:minmax(0,1fr);gap:9px;padding:14px 0;border-bottom:1px solid var(--ui-line);background:none}
+    #v-rtabel .tb-sheet tr:not(:first-child):last-child {padding-bottom:0;border-bottom:0}
+    #v-rtabel .tb-sheet tr:nth-child(2) {padding-top:6px}
+    #v-rtabel :is(.tb-person,#tbP) tr:not([id])>td:first-child {white-space:normal;overflow-wrap:break-word}
+    #v-rtabel .tb-sheet tr:not(:first-child)>th {height:auto}
+    #v-rtabel .tb-sheet tr:not(:first-child)>:is(td,th) {display:block;min-width:0;padding:0;border:0;width:auto;background:none;color:var(--ui-ink);text-transform:none;letter-spacing:normal;line-height:1.4;font-size:15px;white-space:normal;text-align:left;overflow-wrap:break-word}
+    #v-rtabel .tb-sheet tr:not(:first-child,[id])>:first-child {font-weight:650;font-size:16px;white-space:normal;text-wrap:pretty}
+    #v-rtabel .tb-sheet tr:not(:first-child)>td[data-caption] {display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;justify-content:space-between;font-variant-numeric:tabular-nums;text-align:right}
+    #v-rtabel .tb-sheet td[data-caption]::before {content:attr(data-caption);color:var(--ui-muted);font-size:14px;font-weight:400;text-align:left;margin-right:auto}
+    #v-rtabel .tb-sheet tr:not(:first-child)>td.n {white-space:nowrap;font-weight:600}
+    #v-rtabel .tb-sheet td.n .who {width:100%;text-align:right}
+    #v-rtabel .tb-sheet tr:not(:first-child)>td:has(.tb-flags:empty) {display:none}
+    #v-rtabel .tb-sheet tr:not(:first-child)>td:has(.tb-flags:not(:empty)) {display:grid;justify-content:start;gap:6px;text-align:left}
+    #v-rtabel #tbP tr[data-i]:has(.tb-fold[aria-expanded=true]) {border-bottom:0;padding-bottom:0}
+    #v-rtabel #tbP tr[data-i]:nth-last-child(2):has(.tb-fold[aria-expanded=false]) {border-bottom:0;padding-bottom:0}
+    #v-rtabel .tb-cost tr:not(:first-child)>td:last-child {display:block;text-align:left;color:var(--ui-muted);font-size:14px}
+    #v-rtabel .tb-cost td:last-child::before {content:none}
+    #v-rtabel .tb-person tr:not(:first-child):last-child {margin-top:0;background:var(--ui-soft);padding:12px;border-radius:8px}
+    #v-rtabel .tb-person tr:nth-last-child(2) {border-bottom:none}
+  }
+  @media(max-width:375px){
+    #v-rtabel .tb-issues li>span:last-child {flex-basis:100%}
+    #v-rtabel .tb-issues li {row-gap:5px}
+  }
+}
 </style></head><body>
 
 <header class="top">
@@ -1821,7 +1987,7 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
 <a href="#pay"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></svg>Оплаты</a>
     <a href="#forecast"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M7 14l4-4 3 3 5-6"/></svg>Прогноз</a>
     <a href="#estimate"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h3"/></svg>Предсметы</a>
-    <a href="#ai"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z M18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/></svg>ИИ-агент</a>
+    
 <!--/PLUS-NAV-->
 
   </nav>
@@ -1998,37 +2164,7 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
   <div class="panel">
     <h2>Сводка недели для руководителя</h2>
     <div id="pDigest" class="digest"></div>
-    <div class="toolbar" style="margin-top:12px"><button class="pri" type="button" id="pDigestPdf">Скачать сводку (Word)</button><button class="sec" type="button" id="pDigestAsk">Спросить ИИ-агента про эту неделю</button></div>
-  </div>
-</section>
-
-<!-- ───────── ПОМОЩНИК ───────── -->
-<section class="view" id="v-ai" hidden>
-  <h1>ИИ-агент руководителя</h1>
-
-
-  <div class="aigrid">
-    <div class="panel aichat">
-      <div class="aiq" id="aiChips"></div>
-      <div class="ailog" id="aiLog" aria-live="polite"></div>
-      <form class="aiform" id="aiForm"><input id="aiIn" type="text" autocomplete="off" placeholder="Например: где мы теряем деньги?"><button class="pri" type="submit">Спросить</button></form>
-    </div>
-    <div>
-      <div class="panel" style="margin-bottom:14px">
-        <h2>Как устроен ИИ-агент</h2>
-        <ol class="aisteps">
-          <li><b>Данные</b> — Синтека, 1С, КС-2 от строителей, журнал прораба, табель. Одна база.</li>
-          <li><b>Расчёт</b> — программа по формулам, которые можно проверить кнопкой «?».</li>
-          <li><b>ИИ-агент</b> — читает только готовые расчёты и объясняет словами.</li>
-          <li><b>Человек</b> — подтверждает каждое действие. Всё пишется в журнал.</li>
-        </ol>
-
-      </div>
-      <div class="panel">
-        <h2>Журнал ИИ-агента</h2>
-        <div class="wrap"><table id="aiJournal"></table></div>
-      </div>
-    </div>
+    <div class="toolbar" style="margin-top:12px"><button class="pri" type="button" id="pDigestPdf">Скачать сводку (Word)</button></div>
   </div>
 </section>
 
@@ -2044,8 +2180,10 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
       <label class="bgfile">Загрузить ведомость<input type="file" id="bgFile" accept=".xlsx,.xls,.csv" title="XLSX, XLS, CSV"></label>
     </div>
 
-    <div class="toolbar"><button type="button" id="bgDemo">Показать пример</button><button type="button" id="bgPdf">Чертежи и PDF</button><span class="who" id="bgSrc"></span></div>
-    <ul class="alerts" id="bgRead"></ul>
+    <div class="toolbar"><button type="button" id="bgDemo">Показать пример</button><button type="button" id="bgPdf" title="Спецификация в PDF, JPG, PNG или DXF">Чертежи и PDF</button><span class="who" id="bgSrc"></span></div>
+    <input type="file" id="bgSpecFile" accept=".pdf,.png,.jpg,.jpeg,.dxf,application/pdf,image/png,image/jpeg" hidden>
+    <ul class="alerts" id="bgRead" aria-live="polite"></ul>
+    <div id="bgSpec" hidden></div>
   </div>
   <div id="bgWork" hidden>
     <div class="tiles" id="bgTiles"></div>
@@ -2072,7 +2210,7 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
       <div class="esys" id="eSys"></div>
     </div>
     <div class="panel">
-      <h2>ИИ-агент проверил комплектность</h2>
+      <h2>Проверка комплектности</h2>
       <ul class="alerts" id="eChecks"></ul>
     </div>
   </div>
@@ -2228,8 +2366,8 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
 
 <script>const POS=[["АСУД", "Приборы", "1.1", "Концентратор 7.2/485 Тип. ЛНГС.465213.270-03 ООО 'Лифт-Комплекс ДС'", 2, "шт", 18410, 1200], ["АСУД", "Приборы", "1.3", "Переговорное устройство АПУ-2Н Тип ЛНГС.465213.300.200 ООО 'Лифт-Комплекс ДС'", 168, "шт", 4750, 800], ["АСУД", "Приборы", "1.4", "Адаптер сухих контактов АСК-16 Тип ЛНГС.468223.121 ООО 'Лифт-Комплекс ДС'", 10, "шт", 4440, 1200], ["АСУД", "Приборы", "1.5", "Адаптер лампы индикаторной АЛИ-3П Тип. ЛНГС.263050.300.350-03 ООО 'Лифт-Комплекс ДС'", 138, "шт", 4460, 1200], ["АСУД", "Приборы", "1.6", "Ретранслятор шины CAN П Тип. ЛНГС.263050.270.040-01 ООО 'Лифт-Комплекс ДС'", 12, "шт", 4110, 300], ["АСУД", "Приборы", "1.7", "Адаптер ModBUS Тип. ЛНГС.465213.271 ООО 'Лифт-Комплекс ДС'", 2, "шт", 5230, 1200], ["АСКУЭ", "Шкафы/Щиты", "4.1", "Щит с монтажной панелью ЩМП 800x600x300мм IP66 серия ST RSST0863 DKC", 2, "компл", 18261.5, 2800], ["АСКУЭ", "Материалы", "4.2", "Кабельный короб 25x60, с промежуточным расстоянием 8/12 мм Тип 05 063 ABB", 4.04, "мп", 573.59, 300], ["АСКУЭ", "Материалы", "4.3", "Кабельный короб 40x60, с промежуточным расстоянием 8/12 мм Тип 05 065 ABB", 2.02, "мп", 716.19, 300], ["АСКУЭ", "Материалы", "4.15", "S201-C 4. Автоматический выключатель 1-полюсный серии S200, характеристика С Тип 2CDS25100", 10, "шт", 921, 150], ["АСКУЭ", "Материалы", "4.16", "S201-C 20. Автоматический выключатель 1-полюсный серии S200, характеристика С Тип. 2CDS251", 2, "шт", 607, 150], ["АСКУЭ", "Материалы", "4.17", "DIN рейка металлическая, 35x15 мм,перфорированная Тип ED6 ABB\n", 6, "шт", 1490, 300], ["АСКУВТ", "Материалы", "7.1", "Щит с монтажной панелью ЩМП 800x600x300мм IP66 серия ST. Тип R5ST0863 DKC, в том числе:", 2, "шт", 18262, 2800], ["АСКУВТ", "Материалы", "7.2", "Кабельный короб 25x60, с промежуточным расстоянием 8/12 мм Тип. 05 063 ABB", 4.04, "мп", 573.59, 300], ["АСКУВТ", "Материалы", "7.3", "Кабельный короб 40x60, с промежуточным расстоянием 8/12 мм Тип 05 065 ABB", 2.02, "мп", 716.19, 300], ["АСКУВТ", "Материалы", "7.15", "S201-C 4. Автоматический выключатель 1-полюсный серии S200, характеристика С Тип. 2CDS2510", 26, "шт", 921, 150], ["АСКУВТ", "Материалы", "7.16", "S201-C 20. Автоматический выключатель 1-полюсный серии S200, характеристика С Тип. 2CDS251", 2, "шт", 607, 150], ["АСКУВТ", "Материалы", "7.17", "DIN рейка металлическая, 35x15 мм,перфорированная Тип. ED6 \n", 6, "шт", 1490, 300], ["СДЛ", "Приборы", "10.1", "Лифтовой блок 7.2 в комплекте ЛНГС.465213.270-ххх, ООО 'Лифт-Комплекс ДС'", 19, "шт", 18410, 1200], ["СДЛ", "Приборы", "10.3", "Устройство переговорное 7.2 в комплекте ЛНГС.465213.270.500-02, ООО 'Лифт-Комплекс ДС'", 38, "шт", 2460, 800], ["СДЛ", "Приборы", "10.4", "Переговорное устройство накладное для режима 'ППП' ПУЭП-Н ЛНГС.465213.300.300, ООО 'Лифт-К", 11, "шт", 2460, 800], ["СДЛ", "Приборы", "10.5", "Выносной модуль управления ЛНГС.465213.270.800, ООО 'Лифт-Комплекс ДС'", 19, "шт", 5650, 600], ["СДЛ", "Материалы", "10.7", "Модем USB 3G/4G WiFi, ООО 'Лифт-Комплекс ДС'", 6, "шт", 7500, 600], ["СДЛ", "гофра", "11.1", "Труба ПВХ гибкая гофрированная с протяжным зондом, D=20 мм. Тип 91920  DKC", 2373.5, "мп", 25.55, 40], ["АДСП", "Шкафы/Щиты", "12.1", "Шкаф управления задвижкой до 1,5 кВт ШУЗ-1,5-00-R3 НПК 'Рубеж'", 1, "шт", 60000, 2800], ["АДСП", "Приборы", "12.2", "Адресная метка, 4 шлейфа АМ-4 прот.R3 НПК 'Рубеж'", 7, "шт", 1684, 600], ["АДСП", "Кабель", "13.1", "Кабель силовой ВВГнг(А)-FRLS 5х1,5", 20.2, "мп", 143.59, 70], ["АДСП", "Кабель", "13.2", "Кабель контрольный КПСнг(А)-FRLS 1x2x0,5", 707, "мп", 20, 70], ["АДСП", "кабель", "13.3", "Провод установочный ПуГПнг(A)-LS 1х1,5", 20.2, "мп", 21, 70], ["АДСП", "гофра", "13.4", "Металлорукав гофрированный Ду=32мм в ПВХ изоляции, с протяжкой ", 30.3, "мп", 249, 70], ["АОВ", "Приборы", "14.1", "Прибор управления одним дренажным насосом, 2,2кВт, 220В ШАУ-Д-220-11-010-54 МЕГАТРОН", 33, "шт", 140000, 4200], ["АОВ", "Приборы", "14.2", "Прибор управления двумя дренажными насосами, 1,5кВт, 380В ШАУ-Д-380-22-004-54П МЕГАТРОН", 2, "шт", 220000, 4200], ["АОВ", "Приборы", "14.3", "Прибор управления двумя дренажными насосами, 2,2кВт, 380В ШАУ-Д-380-22-006-54П МЕГАТРОН", 11, "шт", 220000, 4200], ["АОВ", "Приборы", "14.4", "Прибор управления одним дренажным насосом  МЕГАТРОН", 8, "шт", 140000, 4200], ["АОВ", "Приборы", "14.5", "Подвесной сигнализаторы уровня для КНС и сточных вод ПСУ-1/10 Овен", 151, "шт", 4971.5, 300], ["АОВ", "Приборы", "14.7", "Система ротации и резервирования кондиционеров, в комплекте: БУРР-1М Климат24", 1, "компл", 12000, 300], ["Радио", "Оборудование", "17.1", "Телекоммуникационный шкаф настенный 19', Racknet S3000 22U 600x600 60F-22-66-30BL Eurolan", 1, "шт", 42000, 2100], ["Радио", "Приборы", "17.2", "Вентиляционная панель с термостатом 19', 1U, 3 вентилятора, с контроллером 60A-91-11-30BL ", 1, "шт", 24518, 600], ["Радио", "Оборудование", "17.3", "Источник бесперебойного питания 19', 2U SKAT-UPS 3000-RACK-ON-6X9 Бастион", 1, "шт", 77326, 600], ["Радио", "Оборудование", "17.4", "Батарейный блок 19', 2U SKAT BC 72/18S3 RACK Бастион", 1, "шт", 103000, 600], ["Радио", "Приборы", "17.5", "Устройство сопряжения с РСО г. Москвы УС-2 (БУУ-БСМС) Информтелесеть", 1, "шт", 110000, 7800], ["Радио", "Оборудование", "17.6", "Конвертер IP/СПВ Блок на 25Вт БПР2-BF3/50 (или аналог) НТК «Темас» ", 3, "шт", 139800, 600], ["Т", "Шкафы/Щиты", "20.1", "Шкаф телемонтажный 1200х800х300 ПФ 'АКТ'", 4, "шт", 63637.5, 2800], ["Т", "Материалы", "20.3", "Светильник светодиодный линейный ДБО 3002 LDBO0-3002-7-4000-K01 IEK", 4, "шт", 592.92, 600], ["Т", "Приборы", "20.6", "Усилитель субмагистральный VX26 WISI", 28, "шт", 32000, 1200], ["Т", "Материалы", "20.8", "Делитель магистральный на 2 ДТМ2 diSat", 6, "шт", 813, 150], ["Т", "Материалы", "21.1", "Ответвитель абонентский на 4 отвода FA 4-24 DL Transmedia (Telco Group)", 28, "шт", 281, 150], ["Т", "Материалы", "21.2", "Ответвитель абонентский на 4 отвода FA 4-20 DL Transmedia (Telco Group)", 48, "шт", 186, 150], ["АПС", "Приборы", "23.1", "Прибор приемно-контрольный и управления охранно-пожарный адреcный R3-РУБЕЖ-2ОП ООО 'Рубеж'", 26, "шт", 42981, 3200], ["АПС", "Приборы", "23.2", "Источник вторичного электропитания резервированный ИВЭПР 12/3,5 RS-R3 исп. 2×12 БР ООО ООО", 26, "шт", 9128, 1200], ["АПС", "АКБ", "23.3", "Аккумулятор 12В, 7А/ч ", 72, "шт", 1317.71, 300], ["АПС", "Приборы", "23.4", "Источник вторичного электропитания резервированный ИВЭПР 12/3,5 RS-R3 исп. 2×12 БР ООО 'Ру", 31, "шт", 9128, 1200], ["АПС", "АКБ", "23.5", "Аккумулятор 12В, 17А/ч", 74, "шт", 3374, 300], ["АПС", "Приборы", "23.6", "Бокс резервного электропитания БР 24 2х40 ООО 'Рубеж'", 16, "шт", 7346, 600], ["АПВ", "Оборудование", "26.1", "Автоматизированное рабочее место ЦПИУ 'Рубеж' исп. 2 ООО «Рубеж»", 1, "шт", 581381, 2800], ["АПВ", "Приборы", "26.2", "Прибор приемно-контрольный и управления охранно-пожарный адреcный R3-РУБЕЖ-2ОП ООО «Рубеж»", 11, "шт", 42981, 3200], ["АПВ", "Приборы", "26.3", "Источник вторичного электропитания резервированный ИВЭПР 12/3,5 RS-R3 исп. 2×17 БР ООО «Ру", 11, "шт", 9128, 1200], ["АПВ", "АКБ", "26.4", "Аккумулятор 12В, 17А/ч", 22, "шт", 3374, 300], ["АПВ", "Приборы", "26.5", "Изолятор шлейфа ИЗ-1-R3 ООО «Рубеж»", 215, "шт", 682, 300], ["АПВ", "Приборы", "26.6", "Модуль управления клапаном МДУ-1С-R3 ООО «Рубеж»", 1034, "шт", 4150, 1200], ["СОУЭ", "стойки", "29.1", "Cтойка СОУЭ в сборе SONAR RACK SPM 16U Ш-31-0126", 1, "шт", 1300000, 8500], ["СОУЭ", "стойки", "29.2", "Cтойка СОУЭ в сборе SONAR RACK SPM 16U Ш-32-0126", 1, "шт", 1300000, 8500], ["СОУЭ", "стойки", "29.3", "Cтойка СОУЭ в сборе  SONAR RACK SPM 16U Ш-33-0126 ", 1, "шт", 1300000, 8500], ["СОУЭ", "стойки", "29.4", "Cтойка СОУЭ в сборе SONAR RACK SPM 16U Ш-34-0126", 1, "шт", 1300000, 8500], ["СОУЭ", "стойки", "29.5", "Cтойка СОУЭ в сборе SONAR RACK SPM 16U Ш-35-0126", 1, "шт", 1300000, 8500], ["СОУЭ", "стойки", "29.6", "Cтойка СОУЭ в сборе  SONAR RACK SPM 16U Ш-36-0126 ", 1, "шт", 1300000, 8500], ["ККСС", "Лоток", "32.1", "Металлический лоток перфорированный 300х50 ДКС", 651.45, "мп", 757, 300], ["ККСС", "Лоток", "32.2", "Крышка к лотку 300  ДКС", 651.45, "мп", 518, 150], ["ККСС", "лоток", "32.3", "Угол плоский 90 град. к лотку 300х50 ДКС", 52, "шт", 3621.57, 300], ["ККСС", "Лоток", "32.4", "Крышка к Углу плоскому 90 град. к лотку 300 ДКС", 52, "шт", 2156, 150], ["ККСС", "лоток", "32.5", "Угол плоский плавный 90 град. к лотку 300х50 ДКС", 2, "шт", 3621.57, 300], ["ККСС", "Лоток", "32.6", "Крышка к Углу плоскому плавному 90 град. к лотку 300 ДКС", 2, "шт", 2246, 150], ["СОВ", "Приборы", "35.1", "Панель вызова многоабонентская (к-т: кронштейн врезной, к-ты проводов, заглушек, винтов) с", 22, "шт", 99550, 2800], ["СОВ", "Оборудование", "35.2", "Монитор консьержа (к-т: кронштейн для настольной установки, к-т проводов,трубка) AМ-02 BAS", 11, "шт", 78400, 600], ["СОВ", "Приборы", "35.4", "Считыватель со встроенным контроллером ProxWay CR-02TD BAS-IP", 22, "шт", 33720, 900], ["СОВ", "Приборы", "35.5", "Источник вторичного электропитания резервированный ИВЭПР 12/2 1х7-Р ООО 'КБ Пожарной автом", 44, "шт", 3817, 1200], ["СОВ", "АКБ", "35.6", "Аккумулятор 12В, 7А/ч", 88, "шт", 1317.71, 300], ["СОВ", "Материалы", "35.7", "Замок электромагнитный ST-EL250ML Smartec", 22, "шт", 2978, 1600], ["СКЗ", "Оборудование", "37.1", "Блок питания и сигнализации стационарный БПС-3И ИБЯЛ.426479.046-01 Аналитприбор ", 2, "шт", 44380, 1200], ["СКЗ", "Приборы", "37.2", "Сигнализатор загазованности шлейфовый  СТГ-3-И-СО ИБЯЛ.413411.051-20 Аналитприбор ", 47, "шт", 22000, 900], ["СКЗ", "коробки", "37.3", "Коробка соединительная для СТГ-3-И-СО КСИ ИБЯЛ.426479.045-02 Аналитприбор ", 47, "шт", 2880, 600], ["СКЗ", "Приборы", "37.4", "Блок питания стабилизированный 12В, ток 3А БП-3А-Г Телеинформсвязь", 2, "шт", 1915, 300], ["СКЗ", "Кабель", "37.5", "Кабель монтажный парной скрутки, с низким дымо - и газовыделением пониженной пожароопаснос", 808, "мп", 194, 70], ["СКЗ", "Кабель", "37.6", "Кабель монтажные парной скрутки, с низким дымо – и газовыделением пониженной пожароопаснос", 80.8, "мп", 30, 70], ["СВН", "Шкафы/Щиты", "38.1", "Шкаф напольный, 600х800х1632, со стеклянной дверцей 33U NetLink 00930 КДДС", 1, "шт", 34000, 4500], ["СВН", "Приборы", "38.2", "Вентиляционная панель на 2 вентилятора 19', 1U КДДС арт. 008778 КДДС", 1, "шт", 6426, 600], ["СВН", "Материалы", "38.3", "Кросс оптический стоечный 19' ШКОС-М-1U/2-16SC/APC ЗАО «Связьстройдеталь»", 1, "шт", 5377, 5100], ["СВН", "Кабель", "38.4", "Кабель электропитания 3х1,5 3м с разъёмами С13 121203-00258 ЗАО «Связьстройдеталь»", 1, "шт", 853, 70], ["СВН", "Оборудование", "38.5", "Видеосервер VIDEOMAX-IP-Ntr-71-36000R5HS-19' VIDEOMAX-IP-Ntr-71-36000R5HS-19' VIDEOMAX", 1, "шт", 1100000, 7200], ["СВН", "Приборы", "38.6", "Маршрутизатор Mikrotik RB3011UiAS-RM RB3011UiAS-RM Mikrotik", 1, "шт", 24000, 3400]];
 </script>
-<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="./spec/docx.umd.js"></script>
+<script src="./spec/xlsx.full.min.js"></script>
 <script>
 // ───────── данные ─────────
 const SYS_BUDGET = { // из листа «Сводный расчет»: СМР предбюджет по системам, ₽ без НДС
@@ -2810,7 +2948,7 @@ function staff(){
 
 // ───────── личные кабинеты ─────────
 const ROLES={
-  director:{name:"Демо 01",role:"руководитель",home:"dashboard",tools:["dashboard","journal","contractors","staff","extra","acts","pay","forecast","estimate","ai"]},
+  director:{name:"Демо 01",role:"руководитель",home:"dashboard",tools:["dashboard","journal","contractors","staff","extra","acts","pay","forecast","estimate"]},
   pto:{name:"Демо 02",role:"ПТО",home:"journal",tools:["journal","contractors","staff","extra","acts"]},
   foreman:{name:"Демо 03",role:"прораб",home:"foreman",tools:["foreman","journal","extra"]},
   sub:{name:"Подрядчик Б",role:"субподрядчик",home:"sub",tools:["sub"]},
@@ -2854,6 +2992,7 @@ function applyWorkView(role){
 }
 function setRole(r){
   dismissToast();
+  if(ROLE!==r)document.getElementById("ksReviewClear")?.click();
   ROLE=r; const R=ROLES[r];
   applyWorkView(r);
   document.querySelectorAll("[data-pilot-boss]").forEach(el=>el.hidden=r!=="director"&&(r!=="pto"||!!el.closest("#v-staff")));
@@ -3066,7 +3205,7 @@ function ks3(){
 }
 function ksInit(){const s=document.getElementById("ksSys");s.innerHTML='<option value="">Все системы</option>'+Object.keys(SYS_BUDGET).map(x=>`<option>${x}</option>`).join("");document.getElementById("ks2").addEventListener("click",ks2);document.getElementById("ks3").addEventListener("click",ks3)}
 // ───────── роутинг ─────────
-const VIEWS=["dashboard","journal","contractors","staff","extra","acts","pay","forecast","estimate","ai","foreman","sub","client"];
+const VIEWS=["dashboard","journal","contractors","staff","extra","acts","pay","forecast","estimate","foreman","sub","client"];
 function route(){let h=(location.hash||"#dashboard").slice(1);if(!VIEWS.includes(h)||!ROLES[ROLE].tools.includes(h)){h=ROLES[ROLE].home;history.replaceState(null,"",location.pathname+location.search+"#"+h)}
   VIEWS.forEach(v=>{document.getElementById("v-"+v).hidden=v!==h});
   document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+h))}
@@ -3212,7 +3351,7 @@ function addExtraFrom(r,q,sys){
 }
 function uxInit(){folds();subnavs();inboxInit();actBars();lockMarks();bell();gate()}
 /*PLUS-JS*/
-// ═════════ ДОБАВЛЕНО 11.11: монтажники сделка/почасовка, прогноз и «что если», ИИ-агент, предсметы ═════════
+// ═════════ ДОБАВЛЕНО 11.11: монтажники сделка/почасовка, прогноз и «что если», Модуль, предсметы ═════════
 
 // ───── монтажники: кто, что, сколько, по какой оплате ─────
 const PIECE_RATE={"32.1":85,"32.2":25,"23.1":1800,"23.3":120,"35.1":950,"32.3":110,"23.2":350,"35.5":300};
@@ -3337,88 +3476,8 @@ function digestDocx(){
   D.Packer.toBlob(doc).then(b=>saveFile("Сводка_недели_Публицист11_02.11.2026.docx",b));
 }
 
-// ───── ИИ-агент ─────
-const AI_SRC={sys:["сводка по системам","system_progress"],skew:["перекос по позициям","overclosed_positions"],subs:["расценки субподрядчиков","subcontractor_rates"],
- fot:["табель и ФОТ","labor_cost"],work:["выработка монтажников","crew_output"],eac:["прогноз на конец","forecast_eac"],wi:["расчёт «что если»","what_if"],extra:["реестр допработ","extra_works"],acts:["реестр актов","acts_register"]};
-const AI_LOG=[];
-let AI_N=0;
-function aiProp(text,who,act){return {id:"P"+(++AI_N),text,who,act}}
-const INTENTS=[
- {q:"Где мы теряем деньги?",r:"D",k:["теря","перерасход","минус","дыр","убыт"],f:()=>{const B=eac();const top=SYS.filter(x=>x.sub>x.client).sort((a,b)=>(b.sub-b.client)-(a.sub-a.client)).slice(0,3);
-   return {t:`Три места. <b>1. Перекос закрытия</b> — субподрядчикам принято на ${fmtM(T_SKEW)} больше, чем сдано заказчику: деньги ушли раньше, чем пришли. <b>2. Маржа субподряда</b> ${pct(factMargin)} вместо ${pct(planMargin)}. <b>3. Свой ФОТ</b> ${fmtM(FOT_MON_FULL)} в месяц не привязан к системам — по прогнозу поставка и ПНР должны покрыть ${fmtM(-B.res)}.`,
-   tb:[["Система","Подрядчик","Принято сверх сданного"],...top.map(x=>[x.s,x.who,fmt(x.sub-x.client)])],src:["sys","skew","eac"],
-   p:[aiProp(`Придержать оплату ${top[0].who} по ${top[0].s} на ${fmt(top[0].sub-top[0].client)} ₽ до сдачи заказчику`,"ПТО",()=>send("pto",`ИИ-агент (подтвердил руководитель): придержать оплату ${top[0].who} по ${top[0].s} на ${fmt(top[0].sub-top[0].client)} ₽ до сдачи КС-2`,"contractors"))]}}},
- {q:"Какие системы дают наибольшую себестоимость?",r:"D",k:["систем","дорог","себестоим","крупн"],f:()=>{const L=[...SYS].map(x=>({...x,cost:x.b*(1-0)*SUB_RATE[x.who]})).sort((a,b)=>b.cost-a.cost),tot=sum(L,x=>x.cost),t3=L.slice(0,3);
-   return {t:`Больше всего стоят <b>${t3.map(x=>x.s).join(", ")}</b> — вместе ${pct(sum(t3,x=>x.cost)/tot)} себестоимости СМР по договору. Из них только ${t3.filter(x=>x.sub>x.client).map(x=>x.s).join(" и ")||"—"} закрываются у подрядчика быстрее, чем сдаются заказчику — там и смотреть в первую очередь.`,
-   tb:[["Система","Подрядчик","Себестоимость по договору","Доля"],...t3.map(x=>[x.s,x.who,fmt(x.cost),pct(x.cost/tot)])],src:["sys","subs"],p:[]}}},
- {q:"Почему упала маржа?",r:"D",k:["маржа","почему","вырос","упал","прибыл"],f:()=>{const skewLoss=T_SKEW*(1-factMargin);
-   return {t:`Маржа субподряда ${pct(factMargin)} при плане ${pct(planMargin)}. Причины по весу: <b>подрядчик Б</b> берёт ${Math.round(SUB_RATE["Подрядчик Б"]*100)} % от сметы на АПС, АПВ и ККСС — самые дорогие системы; <b>перекос</b> ${fmtM(T_SKEW)} — за эти объёмы уже заплачено, а выручки ещё нет; <b>свой ФОТ</b> не разнесён по системам, поэтому маржа систем на бумаге выше, чем на деле.`,
-   tb:[["Причина","Деньги"],["Цена подрядчика Б выше средней",fmt(sum(SYS.filter(x=>x.who==="Подрядчик Б"),x=>x.sub)*(SUB_RATE["Подрядчик Б"]-sum(SYS.filter(x=>x.who!=="Подрядчик Б"),x=>x.sub*SUB_RATE[x.who])/sum(SYS.filter(x=>x.who!=="Подрядчик Б"),x=>x.sub)))],["Оплачено вперёд (перекос)",fmt(skewLoss)],["Свой ФОТ май–октябрь с налогами",fmt(FOT_FULL)]],src:["subs","skew","fot"],
-   p:[aiProp("Запросить у подрядчика Б расценки на остаток ККСС — сравнить со своими бригадами по сделке","руководитель",()=>{location.hash="#staff";toast("Открыл «Свой персонал»","Сравнение сделки и цены субподрядчика — в блоке «Монтажники: сделка и почасовка».")})]}}},
- {q:"Что будет, если срок сдвинется на 2 месяца?",r:"D",k:["срок","сдвин","задерж","месяц","перенос"],f:()=>{const B=eac(),N=eac({d:2});
-   return {t:`Объект закончится ${N.end.toLocaleDateString("ru-RU")} вместо ${B.end.toLocaleDateString("ru-RU")}. Выручка не изменится, а свой ФОТ будет идти ещё два месяца: <b>минус ${fmtM(N.fot-B.fot)}</b>. Покрыть поставкой и ПНР придётся ${fmtM(-N.res)} вместо ${fmtM(-B.res)}.`,
-   tb:[["","Сейчас","Срок +2 мес."],["Свой ФОТ на конец",fmt(B.fot),fmt(N.fot)],["Должны покрыть поставка и ПНР",fmt(-B.res),fmt(-N.res)]],src:["eac","wi","fot"],
-   p:[aiProp("Открыть «Что если» с этим сценарием","руководитель",()=>{location.hash="#forecast";setWI({d:2,p:0,g:0,s:0})})]}}},
- {q:"Какой подрядчик дороже остальных?",r:"DP",k:["подрядчик","дороже","субподряд","кто дорог"],f:()=>{const L=Object.entries(SUB_RATE).filter(([k])=>k!=="Штатные сотрудники").sort((a,b)=>b[1]-a[1]);
-   const w=workRows().find(x=>x.code==="32.1");
-   return {t:`<b>${L[0][0]}</b> — ${Math.round(L[0][1]*100)} % от сметной расценки, самый дорогой. Самый дешёвый — ${L[L.length-1][0]} (${Math.round(L[L.length-1][1]*100)} %). Для сравнения: лоток 300×50 своими на сделке — ${fmt(w.unit)} ₽ за метр с налогами, у ${w.subWho} — ${fmt(w.sub)} ₽.`,
-   tb:[["Подрядчик","От сметы","Системы"],...L.map(([k,v])=>[k,Math.round(v*100)+" %",Object.keys(SYS_SUB).filter(s=>SYS_SUB[s]===k).join(", ")])],src:["subs","work"],p:[]}}},
- {q:"Какие позиции требуют проверки?",r:"DP",k:["позиц","провер","ошиб","сверх"],f:()=>{const L=rows.filter(r=>r.sub>r.client*1.1&&r.sub>0).sort((a,b)=>(b.sub-b.client)*b.ps-(a.sub-a.client)*a.ps).slice(0,5);
-   return {t:`${L.length} позиций, где принято у подрядчика заметно больше, чем сдано заказчику. Самая крупная — <b>${L[0].code} ${L[0].name.slice(0,40)}</b>: принято ${L[0].sub} ${L[0].unit}, сдано ${L[0].client}. КС-2 по ним заказчик подпишет только после 100 % — до этого заплаченное подрядчику — деньги вперёд. Проверьте на месте, что принятое у подрядчика не больше сделанного.`,
-   tb:[["Шифр","Позиция","Принято","Сдано","Разница, ₽"],...L.map(r=>[r.code,r.name.slice(0,34),r.sub+" "+r.unit,r.client+" "+r.unit,fmt((r.sub-r.client)*r.ps)])],src:["skew"],
-   p:[aiProp(`Поручить прорабу пересчитать на месте ${L.length} позиций (${L.map(r=>r.code).join(", ")})`,"прораб",()=>send("foreman",`ИИ-агент (подтвердил руководитель): пересчитать на месте позиции ${L.map(r=>r.code).join(", ")} — принято больше, чем сдано заказчику`,"foreman"))]}}},
- {q:"Что с допработами?",r:"DP",k:["допработ","доп","дс","743"],f:()=>{const L=noDec();const late=EXTRA.filter(x=>t743(x)[0]==="bad");
-   return {t:`${L.length} допработ без решения на ${fmtM(sum(L,x=>x.sum))} по цене субподрядчика. По ${late.length} — проблема с уведомлением заказчика по ст. 743 ГК: без него доплату не получить.`,
-   tb:[["Допработа","Подрядчик","Сумма","Уведомление"],...EXTRA.slice(0,6).map(x=>[x.t.slice(0,40),x.who,fmt(x.sum),t743(x)[1].slice(0,40)])],src:["extra"],
-   p:late.length?[aiProp(`Отправить заказчику уведомление по ${late.length} допработам`,"ПТО",()=>send("client",`Уведомление о дополнительных работах (ст. 743 ГК РФ): ${late.length} поз. — просим согласовать`,"client"))]:[]}}},
- {q:"Сколько объектов потянем одновременно?",r:"DP",k:["объект","потян","одновремен","нагруз"],f:()=>{const multi=STAFF.filter(s=>s[9]>0);
-   return {t:`По одному «Публицисту 11» точно не скажу — нужны табели остальных 14 объектов. Что видно уже сейчас: ${multi.length} человек в октябре работали и на других объектах, у троих больше 8 часов в день суммарно. Когда все объекты будут в одной базе, ИИ-агент посчитает загрузку бригад по неделям и скажет, где появится дыра.`,
-   tb:[["Кто","Часов на других объектах"],...multi.map(s=>[s[0],s[9]])],src:["fot"],p:[]}}},
- {q:"Кому можно платить на этой неделе?",r:"DP",k:["платить","оплат","кому можно","стоп-кран"],f:()=>{const Q=payQueue(),T=sum(Q,x=>x.pay),H=sum(Q,x=>x.hold+x.blocked);
-   return {t:`Из ${Q.length} актов на ${fmtM(sum(Q,x=>x.S))} платить можно <b>${fmtM(T)}</b>. Стоп-кран остановил ${fmtM(H)}: это объёмы, не сданные заказчику, не оплаченные им или без документов. ${Q.filter(x=>x.state==="bad").length} акта оплачивать нельзя совсем.`,
-   tb:[["Акт","Подрядчик","К оплате","Остановлено","Почему"],...Q.map(x=>[x.no,x.who,fmt(x.pay),x.hold+x.blocked?fmt(x.hold+x.blocked):"—",(x.c.find(k=>k[0]!=="ok")||["","нет замечаний"])[1].slice(0,46)])],src:["acts","skew"],
-   p:[aiProp("Открыть «Оплаты» и согласовать платежи, прошедшие проверки","руководитель",()=>{location.hash="#pay"})]}}},
- {q:"Сводка недели",r:"D",k:["сводк","недел","итог","кратко"],f:()=>({t:digestData().map(([h,t])=>`<b>${h}.</b> ${t}`).join("<br>"),tb:null,src:["eac","sys","extra","fot"],p:[aiProp("Отправить сводку в Telegram руководителю","руководитель",()=>send("director","Сводка недели по «Публицисту 11» — в Telegram и на почту","forecast"))]})},
-];
-const aiCan=it=>it.r.includes(ROLE==="director"?"D":"P");
-function aiMatch(q){const s=q.toLowerCase();let best=null,bs=0;INTENTS.filter(aiCan).forEach(it=>{const sc=it.k.filter(k=>s.includes(k)).length;if(sc>bs){bs=sc;best=it}});return best}
-function aiAsk(q){
-  const log=document.getElementById("aiLog");
-  log.insertAdjacentHTML("beforeend",`<div class="msg me"><span>${ROLES[ROLE].name}</span>${q.replace(/</g,"&lt;")}</div>`);
-  const exact=INTENTS.find(x=>x.q===q), denied=exact&&!aiCan(exact)||(!exact&&!aiMatch(q)&&INTENTS.some(it=>!aiCan(it)&&it.k.some(k=>q.toLowerCase().includes(k))));
-  const it=denied?null:(exact||aiMatch(q));
-  const id="m"+Date.now();
-  log.insertAdjacentHTML("beforeend",`<div class="msg ai" id="${id}"><span>ИИ-агент</span><div class="think">Беру данные · считаю · проверяю…</div></div>`);
-  log.scrollTop=log.scrollHeight;
-  setTimeout(()=>{const el=document.getElementById(id);
-    if(denied){el.innerHTML=`<span>ИИ-агент</span>Эти данные доступны только руководителю: маржа, прогноз и свой ФОТ в роль «${ROLES[ROLE].role}» не входят. Спросите про позиции, допработы или расценки субподрядчиков.`;return}
-    if(!it){el.innerHTML=`<span>ИИ-агент</span>Этого пока не умею. Могу ответить на вопросы ниже — нажмите любой. В платформе вопрос понимает языковая модель, но отвечать она будет только по посчитанным данным.`;return}
-    const a=it.f();
-    let h=`<span>ИИ-агент</span><div>${a.t}</div>`;
-    if(a.tb)h+=`<div class="wrap"><table class="aitb"><tr>${a.tb[0].map(c=>`<th>${c}</th>`).join("")}</tr>${a.tb.slice(1).map(r=>`<tr>${r.map((c,i)=>`<td class="${i&&/^[−\d]/.test(String(c))?"n":""}">${c}</td>`).join("")}</tr>`).join("")}</table></div>`;
-    h+=`<div class="src">Откуда цифры: ${a.src.map(k=>`<i title="${AI_SRC[k][1]}">${AI_SRC[k][0]}</i>`).join(" · ")}</div>`;
-    a.p.forEach(p=>{AI_LOG.unshift({id:p.id,t:p.text,who:p.who,st:"ждёт решения"});h+=`<div class="prop" data-id="${p.id}"><b>Предлагаю:</b> ${p.text}<div class="pb"><button class="pri" type="button" data-ok="${p.id}">Подтвердить</button><button class="sec" type="button" data-no="${p.id}">Отклонить</button></div></div>`});
-    el.innerHTML=h; el.querySelectorAll("[data-ok],[data-no]").forEach(b=>b.addEventListener("click",()=>{const pid=b.dataset.ok||b.dataset.no, p=a.p.find(x=>x.id===pid), rec=AI_LOG.find(x=>x.id===pid), ok=!!b.dataset.ok;
-      rec.st=(ok?"подтверждено":"отклонено")+" · "+ROLES[ROLE].name; b.closest(".prop").querySelector(".pb").innerHTML=`<span class="pill ${ok?"ok":"mut"}">${ok?"подтверждено":"отклонено"}</span>`; aiJournal(); if(ok)p.act()}));
-    aiJournal(); log.scrollTop=log.scrollHeight;
-  },700);
-}
-function aiJournal(){document.getElementById("aiJournal").innerHTML=`<tr><th>№</th><th>Предложение</th><th>Кому</th><th>Решение</th></tr>`+(AI_LOG.length?AI_LOG.map(x=>`<tr><td>${x.id}</td><td>${x.t}</td><td>${x.who}</td><td><span class="pill ${x.st.startsWith("подтв")?"ok":x.st.startsWith("откл")?"mut":"warn"}">${x.st}</span></td></tr>`).join(""):`<tr><td colspan="4" style="color:var(--muted)">Пока пусто — задайте вопрос.</td></tr>`)}
-function aiChips(){
-  document.getElementById("aiChips").innerHTML=INTENTS.filter(aiCan).map(it=>`<button type="button" class="chip">${it.q}</button>`).join("");
-  document.querySelectorAll("#aiChips .chip").forEach(b=>b.addEventListener("click",()=>aiAsk(b.textContent)));
-}
-function aiInit(){
-  aiChips();
-  document.getElementById("aiForm").addEventListener("submit",e=>{e.preventDefault();const v=document.getElementById("aiIn").value.trim();if(v){aiAsk(v);document.getElementById("aiIn").value=""}});
-  aiHello();
-  aiJournal();
-  document.getElementById("pDigestPdf").addEventListener("click",digestDocx);
-  document.getElementById("pDigestAsk").addEventListener("click",()=>{location.hash="#ai";aiAsk("Сводка недели")});
-}
-
 // ───── предсметы ─────
-const E_OFF=["СОУЭ","СКЗ"]; // в примере «забыты» — ИИ-агент это ловит
+const E_OFF=["СОУЭ","СКЗ"]; // в примере «забыты» — Модуль это ловит
 function estimate(){
   const area=+document.getElementById("eArea").value||0, ref=+document.getElementById("eRef").value||1, mon=+document.getElementById("eMon").value||1;
   const on=[...document.querySelectorAll("#eSys input:checked")].map(i=>i.value);
@@ -3444,8 +3503,7 @@ function estimateInit(){
   document.querySelectorAll("#v-estimate input").forEach(i=>i.addEventListener("input",i.id==="eQ"?eFind:estimate));
   estimate();eFind();
 }
-function aiHello(){document.getElementById("aiLog").innerHTML=`<div class="msg ai"><span>ИИ-агент</span>${ROLE==="director"?"Доброе утро. За неделю прогноз по «Публицисту 11» ухудшился — главное в перекосе по ККСС. Спросите, что важно, или нажмите вопрос выше.":"Здравствуйте. Отвечаю в пределах вашей роли: позиции, допработы, расценки субподрядчиков, загрузка людей."}</div>`}
-function plusInit(){bgInit();work();forecast2();whatIfInit();payInit();aiInit();estimateInit();
+function plusInit(){bgInit();work();forecast2();whatIfInit();payInit();estimateInit();
   // шапка: её настоящая высота — для прилипающей строки разделов; активный пункт меню всегда на виду
   const top=document.querySelector(".top"),hdr=()=>document.documentElement.style.setProperty("--hdr",top.offsetHeight+"px");hdr();addEventListener("resize",hdr);if(window.ResizeObserver)new ResizeObserver(hdr).observe(top);
   const navSee=()=>{const n=document.getElementById("nav"),a=n.querySelector("a.on");if(!a)return;const r=a.getBoundingClientRect(),q=n.getBoundingClientRect();if(r.left<q.left+8||r.right>q.right-8)n.scrollLeft+=r.left-q.left-(q.width-r.width)/2};
@@ -3453,7 +3511,7 @@ function plusInit(){bgInit();work();forecast2();whatIfInit();payInit();aiInit();
   // любая таблица — внутри своей прокручиваемой рамки (на телефоне не вылезает за плашку)
   document.querySelectorAll(".view table").forEach(t=>{if(t.closest(".wrap"))return;const w=document.createElement("div");w.className="wrap";t.parentNode.insertBefore(w,t);w.appendChild(t)});
   let _view=null; window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h!==_view&&VIEWS.includes(h)){_view=h;scrollTo(0,0)}});
-  const _setRole=setRole; setRole=function(r){_setRole(r);aiChips();aiHello()}}
+  const _setRole=setRole; setRole=function(r){_setRole(r);}}
 
 // Вошёл через экран входа — кабинет закреплён: в правом верхнем углу только «кто я» и «Выйти», чужие кабинеты не выбрать и по адресу не открыть.
 let PINNED=null;
@@ -3550,7 +3608,7 @@ function payInit(){
 }
 // ───── ПРЕДБЮДЖЕТ ИЗ ВЕДОМОСТИ ЗАКАЗЧИКА ─────
 // Требования «Автоматизация подготовки предбюджета тендера»: этап 1 — перенос ведомости и защита от задвоения,
-// этап 3 — подбор цен из своей базы, этап 4 — итоговая проверка. Этап 2 (чертежи и PDF) и поиск по сайтам поставщиков — на сервере.
+// этап 3 — подбор цен из своей базы, этап 4 — итоговая проверка. Спецификации передаются в тот же разбор таблицы.
 const BG_GROUPS=[ // справочник групп — как в рабочем шаблоне АСТЭКС; порядок важен: первое совпадение
   ["Огн.Защита",/огнезащит|противопожарн\S* (пена|муфт|изоляц|состав|герметик|подуш)|пена \S*\s?противопожар|огнестойк\S* (пена|герметик|проходк)|проходк/],
   ["Материалы",/кабельный короб|кабель-канал|кабельный канал/],
@@ -3574,7 +3632,11 @@ const BG_GNAMES=[...new Set(BG_GROUPS.map(g=>g[0]))];
 const BG_SYS=[["СДЛ",/диспетчеризац\S* лифт|(^|[^а-я])сдл([^а-я]|$)/],["АСУД",/диспетчеризац|асуд/],["АСКУЭ",/уч[её]та электро|аскуэ/],["АСКУВТ",/уч[её]та (вод|тепл)|аскувт/],["АДСП",/адсп/],["АПС",/пожарн\S* сигнализ|(^|[^а-я])апс([^а-я]|$)/],["АПВ",/противодымн|противопожарн\S* вентил|(^|[^а-я])апв([^а-я]|$)/],["АОВ",/автоматизац\S* (отоплен|вентил|общеобмен)|(^|[^а-я])аов([^а-я]|$)/],["СОУЭ",/оповещен|соуэ/],["ККСС",/кабеленесущ|кабельн\S* канализ|кксс/],["СВН",/видеонаблюд|(^|[^а-я])свн([^а-я]|$)/],["СОВ",/охран\S* вход|домофон|(^|[^а-я])сов([^а-я]|$)/],["СКЗ",/загазован|(^|[^а-я])скз([^а-я]|$)/],["Радио",/радиофикац|^радио/],["Т",/телефон|^т$/]];
 const BG_WORK=/^(монтаж|прокладка|установка|укладка|затягивание|подключение|сборка|крепление|пусконаладка|разделка|наладка|устройство (и монтаж|монтаж|кабельн|проход))/i;
 const BG_AGE=270; // дней: цена старше — предупреждаем
-const BG_TODAY=new Date("2026-11-12");
+// При вводе цены сохраняем календарную дату на устройстве пользователя.
+function bgToday(){
+  const d=new Date(),two=n=>String(n).padStart(2,"0");
+  return d.getFullYear()+"-"+two(d.getMonth()+1)+"-"+two(d.getDate());
+}
 // своя история цен: счета поставщиков (в платформе — из 1С и загруженных счетов)
 const BG_HIST=[["Аккумулятор 12В, 7А/ч",1490,0,"счёт поставщика № 318","2025-02-10"],["Кабель КПСнг(А)-FRLS 1х2х0,5 НПП «Спецкабель»",139.9,70,"счёт поставщика № 1107","2026-09-22"],["Кабель КПСнг(А)-FRLS 1х2х1,5 НПП «Спецкабель»",358.6,70,"счёт поставщика № 1107","2026-09-22"],["Кабель UTP, категории 5е 19С-U5-03WT-B305 Eurolan",216.8,70,"счёт поставщика № 1162","2026-10-03"],["Труба гофрированная ПВХ D20 с протяжным зондом",25.55,40,"счёт поставщика № 1162","2026-10-03"],["Громкоговоритель настенный 100В 3Вт Sonar SWS-103",8190,990,"счёт поставщика № 42","2025-01-17"]];
 // пример ведомости заказчика — с типовыми ловушками: материал и монтаж отдельными строками, повтор, пропуски цен, другая запись марки
@@ -3630,18 +3692,24 @@ function bgBase(){ // база цен: прошлые объекты + счет�
   B.forEach(b=>b.tok=bgTok(b.name));return B}
 function bgMap(row,astex){ // по шапке понимаем, в какой колонке что лежит
   const m=astex?{sysC:[],grp:1}:{sysC:[]};
-  row.forEach((c,i)=>{if(astex&&i===1)return;const t=bgStr(c).toLowerCase();if(!t||t.length>60)return;const set=k=>{if(m[k]==null)m[k]=i};
+  row.forEach((c,i)=>{if(astex&&i===1)return;const t=bgStr(c).toLowerCase().replace(/ё/g,"е").replace(/[‐‑‒–—−]/g,"-");if(!t||t.length>120)return;const set=k=>{if(m[k]==null)m[k]=i};
     if(/итого|сумма|всего|наш/.test(t))return;
-    if(/цена.*(смр|работ|монтаж)|смр за ед/.test(t))return set("pj");
+    if(/цена.*(смр|работ|монтаж)|смр за ед|(?:смр|монтаж|работ).*цена|стоимость (?:смр|работ|монтажа).*ед/.test(t))return set("pj");
     if(/цена|стоимость (за )?ед/.test(t))return set("pm");
-    if(/наименован|товар|характеристик/.test(t))return set("name");
+    if(/групп/.test(t))return set("grp");
+    if(/наименован|товар|характеристик|^материал(?:ы)?$/.test(t))return set("name");
     if(/марк|тип|артикул|обознач/.test(t))return set("mark");
     if(/завод|изготовит|производит/.test(t))return set("maker");
-    if(/кол-?\s?во|количеств/.test(t))return set("qty");
-    if(/ед\.?\s?изм|единиц/.test(t))return set("unit");
-    if(/групп/.test(t))return set("grp");
+    if(/кол\.?\s*-?\s*во|количеств|^объем(?:\s|,|$)/.test(t))return set("qty");
+    if(/ед\.?\s?изм|единиц|^ед\.?$/.test(t))return set("unit");
+    if(/^страница pdf$/.test(t))return set("page");
+    if(/^(шифр|код)(?!.*систем)(?: |$)/.test(t))return set("code");
     if(/систем|раздел|проект|шифр/.test(t))return void m.sysC.push(i);
     if(/^№|п\/п|^поз/.test(t))return set("code")});
+  // Оригинал АСТЭКС и штатный импорт бюджета КС используют именно эту шапку.
+  if(bgStr(row[0]).toLowerCase()==="проект"&&bgStr(row[2]).toLowerCase()==="система"&&bgStr(row[3]).toLowerCase()==="товар"){
+    m.astex=true;m.sysC=[0];m.grp=1;m.code=2;m.name=3;
+  }
   return m}
 function bgSysOf(t){const s=bgStr(t).toLowerCase();const e=BG_SYS.find(([k])=>k.toLowerCase()===s);if(e)return e[0];const f=BG_SYS.find(([,re])=>re.test(s));return f?f[0]:""}
 function bgGroup(r){ // группа: из файла, если она там есть, иначе по словам названия; не поняли — честно помечаем
@@ -3649,30 +3717,81 @@ function bgGroup(r){ // группа: из файла, если она там е
   if(hit)return [hit,"из файла"+(hit!==bgStr(r.grpIn)?" (написание приведено к справочнику)":""),false];
   const t=(r.name+" "+r.mark).toLowerCase().replace(/ё/g,"е"), f=BG_GROUPS.find(([,re])=>re.test(t));
   return f?[f[0],"по слову в названии",false]:["Материалы","группа не определена — поставлена общая",true]}
+class BGInputError extends Error {}
+function bgImportNumber(value,label,price){
+  if(typeof value==="number"&&Number.isFinite(value)&&value>=0)return value;
+  let v=bgStr(value);
+  if(!v||/^[—–-]$/.test(v))return 0;
+  if(price)v=v.replace(/\s*(?:₽|руб\.?|р\.)$/i,"");
+  if(/^\+?(?:\d+|\d{1,3}(?: \d{3})+)(?:[.,]\d+)?$/.test(v)){
+    const n=Number(v.replace(/ /g,"").replace(",","."));
+    if(Number.isFinite(n))return n;
+  }
+  throw new BGInputError("Проверьте "+label+". Нужны числа без формул в виде текста. Дробную часть можно отделить запятой.");
+}
+function bgPageNumber(v){
+  const n=Number(v);
+  return Number.isSafeInteger(n)&&n>0?n:"";
+}
 function bgRead(wb,fname,astex=false){
-  let best=null;
+  let best=null, columnBConflict=false;
   wb.SheetNames.forEach(sn=>{const sheet=wb.Sheets[sn];if(!sheet["!ref"])return;
     const range=XLSX.utils.decode_range(sheet["!ref"]);range.s.c=0;
-    const A=XLSX.utils.sheet_to_json(sheet,{header:1,defval:"",blankrows:true,range});
-    for(let i=0;i<Math.min(A.length,40);i++){const m=bgMap(A[i]||[],astex);if(m.name==null||m.qty==null)continue;const sc=Object.keys(m).length;if(!best||sc>best.sc)best={sn,A,hr:i,m,sc}}});
+    // Просматриваем только начало, остальные листы не разворачиваем целиком.
+    const preview={s:range.s,e:{r:Math.min(range.e.r,range.s.r+39),c:Math.min(range.e.c,255)}};
+    const A=XLSX.utils.sheet_to_json(sheet,{header:1,defval:"",blankrows:true,range:preview});
+    for(let i=0;i<A.length;i++){
+      const m=bgMap(A[i]||[],astex);
+      if(m.name==null||m.qty==null){
+        if(astex){const alt=bgMap(A[i]||[],false);if(alt.name!=null&&alt.qty!=null)columnBConflict=true}
+        continue;
+      }
+      const sc=Object.keys(m).length+(bgStr(sn).toLowerCase()==="материалы"?2:0);
+      if(!best||sc>best.sc)best={sn,hr:i+range.s.r,m,sc,range};
+    }
+  });
+  if(!best&&columnBConflict)throw new BGInputError("Столбец B содержит название или количество. Снимите отметку «Группа в столбце B» и выберите файл ещё раз.");
   if(!best)return null;
-  const {A,hr,m}=best, body=A.slice(hr+1), col=i=>body.map(r=>bgStr(r[i]));
+  const {hr,m,range}=best,sheet=wb.Sheets[best.sn];
+  const last=Math.max(m.name,m.qty,m.mark??0,m.maker??0,m.unit??0,m.grp??0,m.code??0,m.pm??0,m.pj??0,m.page??0,...m.sysC);
+  const body=hr>=range.e.r?[]:XLSX.utils.sheet_to_json(sheet,{header:1,defval:"",blankrows:true,range:{s:{r:hr+1,c:0},e:{r:range.e.r,c:last}}});
+  const col=i=>body.map(r=>bgStr(r[i]));
+  let hasFormulas=false;
+  function verify(i,c){
+    if(c==null)return;
+    const key=XLSX.utils.encode_cell({r:i,c}),cell=sheet[key];
+    if(!cell)return;
+    if(cell.t==="e"||((cell.f||cell.F)&&(cell.t==="z"||cell.v==null||cell.v==="")))
+      throw new BGInputError("На листе «"+best.sn+"» в ячейке "+key+" отсутствует результат формулы или есть ошибка. Пересчитайте и сохраните книгу в Excel либо вставьте значения.");
+    if(cell.f||cell.F)hasFormulas=true;
+  }
   // «Система» и «Проект»: шифр системы — там, где текст; где числа вида 1.1 — это номер позиции
-  let sysI=null;m.sysC.forEach(i=>{const v=col(i).filter(Boolean),txt=v.filter(x=>!/^[\d.,\s]+$/.test(x)).length;if(v.length&&txt/v.length>.6){if(sysI==null)sysI=i}else if(m.code==null)m.code=i});
+  let sysI=m.astex?0:null;m.sysC.forEach(i=>{const v=col(i).filter(Boolean),txt=v.filter(x=>!/^[\d.,\s]+$/.test(x)).length;if(v.length&&txt/v.length>.6){if(sysI==null)sysI=i}else if(m.code==null)m.code=i});
   if(m.mark!=null){const v=col(m.mark).filter(Boolean);if(v.length&&v.every(x=>/^\d+$/.test(x)))m.mark=null} // в колонке «Марка» просто номера строк — не марка
   const rows=[];let cur="",sec="",id=0;
-  body.forEach((r,k)=>{const name=bgStr(r[m.name]);if(!name||/^(итого|всего)/i.test(name))return;const qty=bgNum(r[m.qty]);
+  body.forEach((r,k)=>{
+    const row=hr+1+k,name=bgStr(r[m.name]);
+    if(/^(итого|всего)/i.test(name))return;
+    if(!name){if(bgStr(r[m.qty]))verify(row,m.name);return}
+    if(typeof r[m.qty]==="string"&&/[а-я]/i.test(r[m.qty])){const repeated=bgMap(r,astex);if(repeated.name===m.name&&repeated.qty===m.qty)return}
+    verify(row,m.qty);
+    const qty=bgImportNumber(r[m.qty],"количество в строке "+(row+1));
     if(!(qty>0)){const s=bgSysOf(name);if(s)cur=s;sec=name;return}
+    for(const c of [m.name,m.grp,m.pm,m.pj,m.unit])verify(row,c);
     const sys=(sysI!=null&&bgStr(r[sysI]))||cur||"Без системы";
-    rows.push({id:id++,n:hr+2+k,sys,sec,code:m.code!=null?bgStr(r[m.code]):"",name,mark:m.mark!=null?bgStr(r[m.mark]):"",maker:m.maker!=null?bgStr(r[m.maker]):"",qty,unit:m.unit!=null?bgStr(r[m.unit]):"",
-      pm:m.pm!=null?bgNum(r[m.pm]):0,pj:m.pj!=null?bgNum(r[m.pj]):0,grpIn:m.grp!=null?r[m.grp]:"",off:false})});
+    rows.push({id:id++,n:hr+2+k,sys,sec,page:bgPageNumber(r[m.page]),code:m.code!=null?bgStr(r[m.code]):"",name,mark:m.mark!=null?bgStr(r[m.mark]):"",maker:m.maker!=null?bgStr(r[m.maker]):"",qty,unit:m.unit!=null?bgStr(r[m.unit]):"",
+      pm:m.pm!=null?bgImportNumber(r[m.pm],"цену материала в строке "+(row+1),true):0,pj:m.pj!=null?bgImportNumber(r[m.pj],"цену работ в строке "+(row+1),true):0,grpIn:m.grp!=null?r[m.grp]:"",off:false})});
   const L=n=>n==null?"не найдена":"колонка "+XLSX.utils.encode_col(n);
-  const bg={name:fname,sheet:best.sn,hr:hr+1,map:{"Наименование":L(m.name),"Марка":L(m.mark),"Завод":L(m.maker),"Количество":L(m.qty),"Единица":L(m.unit),"Цена материала":L(m.pm),"Цена работ":L(m.pj),"Система":sysI!=null?L(sysI):"по заголовкам разделов","Группа":m.grp!=null?L(m.grp):"определяет программа"},rows,dups:[],log:[]};
+  const bg={name:fname,hasFormulas,sheet:best.sn,hr:hr+1,map:{"Наименование":L(m.name),"Марка":L(m.mark),"Завод":L(m.maker),"Количество":L(m.qty),"Единица":L(m.unit),"Цена материала":L(m.pm),"Цена работ":L(m.pj),"Система":sysI!=null?L(sysI):"по заголовкам разделов","Группа":m.grp!=null?L(m.grp):"определяет программа"},rows,dups:[],log:[]};
+  if(m.code!=null)bg.map["Шифр"]=L(m.code);
+  if(m.page!=null)bg.map["Страница PDF"]=L(m.page);
+  const fromB=astex||m.astex;
   rows.forEach(r=>{const sourceGroup=bgStr(r.grpIn);
-    const g=astex?(sourceGroup?[sourceGroup,"из столбца B",false]:["Без группы","столбец B пуст",true]):bgGroup(r);r.grp=g[0];r.gWhy=g[1];r.gQ=g[2];r.sm=r.pm>0?{t:"cust",txt:"цена из файла"}:null;r.sj=r.pj>0?{t:"cust",txt:"цена из файла"}:null});
+    const g=fromB?(sourceGroup?[sourceGroup,"из столбца B",false]:["Без группы","столбец B пуст",true]):bgGroup(r);r.grp=g[0];r.gWhy=g[1];r.gQ=g[2];r.sm=r.pm>0?{t:"cust",txt:"цена из файла"}:null;r.sj=r.pj>0?{t:"cust",txt:"цена из файла"}:null});
   bgDups(bg);
   bg.log.push(`Прочитан файл «${fname}», лист «${best.sn}», шапка в строке ${hr+1}: ${rows.length} позиций, ${new Set(rows.map(r=>r.sys)).size} систем.`);
-  const gq=rows.filter(r=>r.gQ).length;bg.log.push(astex?`Группы взяты из столбца B. Строк без группы: ${gq}.`:`Группы присвоены всем позициям по справочнику (${BG_GNAMES.length} групп)`+(gq?`; у ${gq} группа не определена однозначно.`:"."));
+  if(hasFormulas)bg.log.push("Для формул использованы последние сохранённые значения. Программа не пересчитывает исходную книгу.");
+  const gq=rows.filter(r=>r.gQ).length;bg.log.push(fromB?`Группы взяты из столбца B. Строк без группы: ${gq}.`:`Группы присвоены всем позициям по справочнику (${BG_GNAMES.length} групп)`+(gq?`; у ${gq} группа не определена однозначно.`:"."));
   return bg}
 function bgDups(bg){ // задвоение: материал и его монтаж отдельными строками — иначе материал посчитается дважды; и повторы одной позиции
   const R=bg.rows;
@@ -3683,13 +3802,13 @@ function bgDups(bg){ // задвоение: материал и его монт�
   const by={};R.forEach(r=>{const k=r.sys+"|"+bgKey(r);(by[k]=by[k]||[]).push(r.id)});
   Object.values(by).filter(v=>v.length>1).forEach(v=>bg.dups.push({k:"rep",ids:v,st:"open"}));
   if(bg.dups.length)bg.log.push(`Найдено подозрений на задвоение: ${bg.dups.filter(d=>d.k==="mw").length} «материал и монтаж отдельно», ${bg.dups.filter(d=>d.k==="rep").length} повторов позиции. Ничего не объединено без вашего решения.`)}
-function bgResolve(i,how){const d=BG.dups[i],R=id=>BG.rows.find(r=>r.id===id);if(!d||d.st!=="open")return;
+function bgResolve(i,how){const d=BG.dups[i],R=id=>BG.rows.find(r=>r.id===id);if(!d||d.st!=="open")return;BG.edited=true;
   if(d.k==="mw"){const a=R(d.a),w=R(d.b);if(how==="join"){const p=w.pj||w.pm;if(p){a.pj=p;a.sj={t:"cust",txt:`цена работ из строки ${w.n} файла`}}w.off=true;d.st="joined";BG.log.push(`Строка ${w.n} «${w.name}» объединена со строкой ${a.n}: цена монтажа ${fmt(p)} ₽ перенесена в цену работ, материал посчитан один раз.`)}else{d.st="kept";BG.log.push(`Строки ${a.n} и ${w.n} оставлены отдельными по вашему решению.`)}}
   else{const rs=d.ids.map(R);if(how==="join"){const f=rs[0];rs.slice(1).forEach(r=>{f.qty+=r.qty;r.off=true});d.st="joined";BG.log.push(`Повтор «${f.name}»: количество сложено в строку ${f.n} (стало ${f.qty.toLocaleString("ru-RU")} ${f.unit}), строки ${rs.slice(1).map(r=>r.n).join(", ")} убраны.`)}else{d.st="kept";BG.log.push(`Повтор «${rs[0].name}» (строки ${rs.map(r=>r.n).join(", ")}) оставлен: это разные места.`)}}
   bgRender()}
 function bgPick(){ // подбор цен: сначала то, что вы сами исправляли, потом своя база; из нескольких найденных — самая низкая; старую цену и неточное совпадение показываем
   const B=bgBase();let fm=0,fj=0,mb=0,old=0;
-  const age=d=>Math.round((BG_TODAY-new Date(d))/864e5), dru=d=>d.split("-").reverse().join(".");
+  const today=Date.parse(bgToday()),age=d=>Math.round((today-Date.parse(d))/864e5), dru=d=>d.split("-").reverse().join(".");
   BG.rows.filter(r=>!r.off).forEach(r=>{const needM=!(r.pm>0),needJ=!(r.pj>0);if(!needM&&!needJ)return;
     const mem=BG_MEM[bgKey(r)];
     if(mem){if(needM&&mem.pm>0){r.pm=mem.pm;r.sm={t:"mem",txt:"ваше исправление от "+dru(mem.d)};fm++}if(needJ&&mem.pj>0){r.pj=mem.pj;r.sj={t:"mem",txt:"ваше исправление от "+dru(mem.d)};fj++}}
@@ -3700,7 +3819,7 @@ function bgPick(){ // подбор цен: сначала то, что вы са
     const put=(k,sk)=>{const pp=pool.filter(x=>x.b[k]>0).sort((x,y)=>x.b[k]-y.b[k]),c=pp[0];if(!c)return false;const hi=pp[pp.length-1].b[k];r[k]=c.b[k];const a=age(c.b.date);
       r[sk]={t:"base",txt:`${c.b.src}, ${dru(c.b.date)}`,maybe:q2,old:a>BG_AGE,alt:pp.length,spread:k==="pm"&&hi>c.b[k]*1.5?hi:0,like:c.b.name,pct:Math.round(c.s*100)};if(q2)mb++;if(a>BG_AGE)old++;return true};
     if(!(r.pm>0)&&put("pm","sm"))fm++;if(!(r.pj>0)&&put("pj","sj"))fj++});
-  BG.picked=true;BG.log.push(`Подбор цен из своей базы (${B.length} цен: прошлые объекты, счета поставщиков, ваши исправления): материалов найдено ${fm}, работ ${fj}; неточных совпадений ${mb}, цен старше ${Math.round(BG_AGE/30)} месяцев ${old}. Из нескольких найденных цен взята самая низкая.`);
+  if(fm||fj)BG.edited=true;BG.picked=true;BG.log.push(`Подбор цен из своей базы (${B.length} цен: прошлые объекты, счета поставщиков, ваши исправления): материалов найдено ${fm}, работ ${fj}; неточных совпадений ${mb}, цен старше ${Math.round(BG_AGE/30)} месяцев ${old}. Из нескольких найденных цен взята самая низкая.`);
   bgRender();toast("Цены подобраны",`материалов ${fm}, работ ${fj} · неточных ${mb}`)}
 const bgTot=r=>r.qty*(r.pm||0)+r.qty*(r.pj||0);
 function bgFlags(r){const f=[];const open=BG.dups.some(d=>d.st==="open"&&(d.k==="mw"?(d.a===r.id||d.b===r.id):d.ids.includes(r.id)));
@@ -3715,6 +3834,7 @@ function bgRender(){
   const c=bgCalc(), bigAtt=c.att.filter(r=>r.big), openD=BG.dups.map((d,i)=>[d,i]).filter(x=>x[0].st==="open"), R=id=>BG.rows.find(r=>r.id===id);
   $("bgWork").hidden=false;$("bgSrc").textContent=BG.name;
   $("bgRead").innerHTML=`<li class="ok"><b>Файл прочитан:</b> лист «${bgEsc(BG.sheet)}», шапка в строке ${BG.hr}. ${Object.entries(BG.map).map(([k,v])=>`${k} — ${v}`).join(" · ")}.</li>`;
+  if(BG.hasFormulas)$("bgRead").insertAdjacentHTML("beforeend",'<li class="warn">Использованы сохранённые значения формул. Если данные менялись, пересчитайте и сохраните книгу перед загрузкой.</li>');
   const T=[["Позиций",fmt(c.R.length),new Set(c.R.map(r=>r.sys)).size+" систем · из файла "+BG.rows.length,""],["Материалы",fmtM(c.mat),"оборудование и материалы",""],["Работы (СМР)",fmtM(c.smr),c.noj?`без цены работ ${c.noj} поз.`:"цена работ есть у всех",c.noj?"warn":""],["Итого",fmtM(c.tot),"без НДС",""],
     ["Требуют проверки",fmt(c.att.length),bigAtt.length?`из них крупных ${bigAtt.length}`:"крупных среди них нет",c.att.length?(bigAtt.length?"bad":"warn"):"ok"],["Крупные позиции",fmt(c.big.length),"дают 80 % суммы — их и смотреть",""]];
   $("bgTiles").innerHTML=T.map(([l,v,d,k])=>`<div class="tile ${k}"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
@@ -3757,14 +3877,21 @@ function bgTable(){
    <td class="n">${r.qty.toLocaleString("ru-RU")}</td><td>${bgEsc(r.unit)}</td><td class="n"><input class="bgp" data-id="${r.id}" data-k="pm" inputmode="decimal" value="${r.pm||""}" aria-label="Цена материала"></td><td class="n"><input class="bgp" data-id="${r.id}" data-k="pj" inputmode="decimal" value="${r.pj||""}" aria-label="Цена работ"></td><td class="n"><b>${fmt(bgTot(r))}</b></td><td class="bgs">${src(r.sm)}${r.sj&&r.sj.t!=="cust"&&(!r.sm||r.sj.txt!==r.sm.txt)?`<div>работы: ${src(r.sj)}</div>`:""}</td></tr>`).join("");
   $("bgNote").innerHTML=R.length>show.length?`Показано ${show.length} из ${R.length}. <button type="button" id="bgAll">Показать все</button>`:`Показано ${R.length} из ${BG.rows.filter(r=>!r.off).length}.`;
   const all=$("bgAll");if(all)all.addEventListener("click",()=>{BG_SHOW=1e6;bgTable()});
-  $("bgTable").querySelectorAll("input.bgp").forEach(i=>i.addEventListener("change",()=>{const r=BG.rows.find(x=>x.id===+i.dataset.id),k=i.dataset.k,v=bgNum(i.value);r[k]=v;r[k==="pm"?"sm":"sj"]=v>0?{t:"hand"}:null;
-    const key=bgKey(r),m=BG_MEM[key]=BG_MEM[key]||{};m[k]=v;m.d="2026-11-12";bgSave();BG.log.push(`Строка ${r.n} «${r.name}»: ${k==="pm"?"цена материала":"цена работ"} вписана вручную — ${fmt(v)} ₽. Запомнено: в следующий раз для такой позиции подставится сама.`);setTimeout(bgRender,0)}));
-  $("bgTable").querySelectorAll("select.bgg").forEach(sl=>sl.addEventListener("change",()=>{const r=BG.rows.find(x=>x.id===+sl.dataset.id);BG.log.push(`Строка ${r.n}: группа изменена вручную «${r.grp}» → «${sl.value}».`);r.grp=sl.value;r.gQ=false;r.gWhy="выбрано вручную";setTimeout(bgRender,0)}))}
+  $("bgTable").querySelectorAll("input.bgp").forEach(i=>i.addEventListener("change",()=>{const r=BG.rows.find(x=>x.id===+i.dataset.id),k=i.dataset.k,v=bgNum(i.value);BG.edited=true;r[k]=v;r[k==="pm"?"sm":"sj"]=v>0?{t:"hand"}:null;
+    const key=bgKey(r),m=BG_MEM[key]=BG_MEM[key]||{};m[k]=v;m.d=bgToday();bgSave();BG.log.push(`Строка ${r.n} «${r.name}»: ${k==="pm"?"цена материала":"цена работ"} вписана вручную — ${fmt(v)} ₽. Запомнено: в следующий раз для такой позиции подставится сама.`);setTimeout(bgRender,0)}));
+  $("bgTable").querySelectorAll("select.bgg").forEach(sl=>sl.addEventListener("change",()=>{const r=BG.rows.find(x=>x.id===+sl.dataset.id);BG.edited=true;BG.log.push(`Строка ${r.n}: группа изменена вручную «${r.grp}» → «${sl.value}».`);r.grp=sl.value;r.gQ=false;r.gWhy="выбрано вручную";setTimeout(bgRender,0)}))}
 function bgBook(){ // выгрузка в виде рабочего шаблона: лист «материалы» с формулами итогов, «Сводный расчет» с суммами по системам, «Проверка»
   const c=bgCalc(), wb=XLSX.utils.book_new(), stxt=x=>!x?"":x.t==="hand"?"вручную":x.txt+(x.maybe?" (неточно)":"")+(x.old?" (старая)":"");
+  const pages=c.R.some(r=>bgPageNumber(r.page));
   const M=[["Проект","Группа","Система","Товар","Марка","Завод-изготовитель","Кол-во","Ед. изм.","цена мат","цена смр","итого мат","Итого СМР","Откуда цена материала","Откуда цена работ","Проверить"]];
-  c.R.forEach((r,i)=>{const n=i+2;M.push([r.sys,r.grp,r.code,r.name,r.mark,r.maker,r.qty,r.unit,r.pm||0,r.pj||0,{t:"n",v:r.qty*(r.pm||0),f:`G${n}*I${n}`},{t:"n",v:r.qty*(r.pj||0),f:`G${n}*J${n}`},stxt(r.sm),stxt(r.sj),r.fl.map(x=>x[1]).join("; ")])});
-  const ws=XLSX.utils.aoa_to_sheet(M);ws["!cols"]=[8,14,8,60,22,22,10,8,12,12,14,14,34,34,30].map(w=>({wch:w}));
+  if(pages)M[0].push("Страница PDF");
+  c.R.forEach((r,i)=>{const n=i+2;M.push([r.sys,r.grp,r.code,r.name,r.mark,r.maker,r.qty,r.unit,r.pm||0,r.pj||0,{t:"n",v:r.qty*(r.pm||0),f:`G${n}*I${n}`},{t:"n",v:r.qty*(r.pj||0),f:`G${n}*J${n}`},stxt(r.sm),stxt(r.sj),r.fl.map(x=>x[1]).join("; ")]);if(pages)M[i+1].push(bgPageNumber(r.page))});
+  const ws=XLSX.utils.aoa_to_sheet(M);
+  ws["!cols"]=[16,22,16,60,22,22,10,8,12,12,14,14,34,34,30,...(pages?[18]:[])].map(w=>({wch:w}));
+  // Названия столбцов менять нельзя. Уточняем их смысл в примечаниях без сдвига формул.
+  ws.A1.c=[{a:"СМР-Контроль",t:"Система работ. Заголовок «Проект» сохранён по форме АСТЭКС."}];
+  ws.C1.c=[{a:"СМР-Контроль",t:"Шифр позиции. Заголовок «Система» сохранён по форме АСТЭКС."}];
+  ws.A1.c.hidden=ws.C1.c.hidden=true;
   const sy=[...new Set(c.R.map(r=>r.sys))], S=[["№","Наименование системы","Стоимость оборудования и материалов","СМР","ИТОГО стоимость"]];
   sy.forEach((s,i)=>{const n=i+2,R=c.R.filter(r=>r.sys===s),m=sum(R,r=>r.qty*(r.pm||0)),j=sum(R,r=>r.qty*(r.pj||0));S.push([i+1,s,{t:"n",v:m,f:`SUMIF(материалы!A:A,B${n},материалы!K:K)`},{t:"n",v:j,f:`SUMIF(материалы!A:A,B${n},материалы!L:L)`},{t:"n",v:m+j,f:`C${n}+D${n}`}])});
   const e=sy.length+1;S.push(["","ИТОГО ПО ВСЕМ СИСТЕМАМ",{t:"n",v:c.mat,f:`SUM(C2:C${e})`},{t:"n",v:c.smr,f:`SUM(D2:D${e})`},{t:"n",v:c.tot,f:`SUM(E2:E${e})`}]);
@@ -3773,26 +3900,958 @@ function bgBook(){ // выгрузка в виде рабочего шаблон
   XLSX.utils.book_append_sheet(wb,ws2,"Сводный расчет");XLSX.utils.book_append_sheet(wb,ws,"материалы");
   const P=[["Что проверить лично"],["Строка файла","Система","Позиция","Сумма","Крупная","Замечание"],...c.att.sort((a,b)=>bgTot(b)-bgTot(a)).map(r=>[r.n,r.sys,r.name,Math.round(bgTot(r)),r.big?"да":"",r.fl.map(x=>x[1]).join("; ")]),[],["Журнал: что программа сделала и почему"],...BG.log.map(t=>[t])];
   const ws3=XLSX.utils.aoa_to_sheet(P);ws3["!cols"]=[12,10,60,14,9,40].map(w=>({wch:w}));XLSX.utils.book_append_sheet(wb,ws3,"Проверка");return wb}
-function bgLoad(wb,name,astex=false){const b=bgRead(wb,name,astex);const $=id=>document.getElementById(id);
-  if(!b||!b.rows.length){BG=null;$("bgWork").hidden=true;$("bgRead").innerHTML='<li class="bad"><b>Таблица материалов в файле не найдена.</b> Нужны как минимум колонки «Наименование» и «Количество». Программа ничего не придумала и не перенесла — проверьте файл.</li>';return}
-  BG=b;BG_SHOW=150;$("bgF").value="";$("bgQ").value="";bgRender()}
+let bgGeneration=0;
+function bgCurrent(token){return token===bgGeneration}
+function bgClear(){
+  BG=null;
+  const $=id=>document.getElementById(id);
+  $("bgWork").hidden=true;
+  for(const id of ["bgSrc","bgRead","bgTiles","bgTodo","bgSys","bgTable","bgNote","bgLog","bgS"]){
+    if($(id))$(id).replaceChildren();
+  }
+  $("bgF").value="";$("bgQ").value="";
+}
+function bgBeginImport(name){
+  if(BG?.edited&&!window.confirm("В ведомости есть изменения. Перед заменой их можно выгрузить в Excel. Заменить текущую ведомость?"))return null;
+  const token=++bgGeneration;
+  bgClear();
+  if(typeof bgSpecReset==="function")bgSpecReset();
+  document.getElementById("bgSrc").textContent=name;
+  document.getElementById("bgRead").innerHTML='<li>Читаем файл…</li>';
+  return token;
+}
+function bgFail(message,token=bgGeneration){
+  if(!bgCurrent(token))return false;
+  bgClear();
+  document.getElementById("bgRead").innerHTML='<li class="bad">'+bgEsc(message)+'</li>';
+  return false;
+}
+function bgLoad(wb,name,astex=false,token=bgBeginImport(name)){
+  if(!bgCurrent(token))return false;
+  try{
+    const b=bgRead(wb,name,astex);
+    if(!b||!b.rows.length)return bgFail("Таблица материалов в файле не найдена. Нужны колонки «Наименование» и «Количество» в одной строке и хотя бы одна позиция с положительным количеством.",token);
+    BG=b;BG_SHOW=150;bgRender();return true;
+  }catch(err){
+    return bgFail(err instanceof BGInputError?err.message:"Не получилось прочитать ведомость. Проверьте столбцы, пересчитайте формулы и сохраните копию в XLSX.",token);
+  }
+}
+function bgCSV(bytes){
+  let text;
+  if(bytes[0]===255&&bytes[1]===254)text=new TextDecoder("utf-16le").decode(bytes);
+  else if(bytes[0]===254&&bytes[1]===255)text=new TextDecoder("utf-16be").decode(bytes);
+  else try{text=new TextDecoder("utf-8",{fatal:true}).decode(bytes)}
+  catch(e){text=new TextDecoder("windows-1251").decode(bytes)}
+  const sep=text.match(/^sep=([;,\t])\r?\n/i);
+  if(sep)text=text.slice(sep[0].length);
+  // Ищем разделитель в шапке. Запятая в числе и внутри кавычек разделителем не считается.
+  let delimiter=sep?.[1];
+  if(!delimiter){
+    for(const line of text.split(/\r\n?|\n/,40)){
+      const sample=line.replace(/"(?:[^"]|"")*"/g,"");
+      const d=[";","\t",","].find(c=>sample.includes(c));
+      if(d){delimiter=d;break}
+    }
+  }
+  if(!delimiter)throw new BGInputError("В CSV не найдены столбцы. Сохраните таблицу с разделителем «;», запятой или табуляцией.");
+  return XLSX.read(text,{type:"string",raw:true,FS:delimiter});
+}
 function bgInit(){const $=id=>document.getElementById(id);if(!$("bgFile"))return;
-  $("bgFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const astex=$("bgAstex").checked;const rd=new FileReader();rd.onload=()=>{try{bgLoad(XLSX.read(rd.result,{type:"array"}),f.name,astex)}catch(err){$("bgRead").innerHTML='<li class="bad"><b>Файл не открылся.</b> Нужен Excel (.xlsx, .xls) или CSV.</li>'}e.target.value=""};rd.readAsArrayBuffer(f)});
+  $("bgRead").setAttribute("role","status");
+  $("bgFile").addEventListener("change",async e=>{
+    const f=e.target.files[0];if(!f)return;
+    e.target.value="";
+    const astex=$("bgAstex").checked,token=bgBeginImport(f.name);
+    if(token===null)return;
+    try{
+      if(!/\.(xlsx|xls|csv)$/i.test(f.name))return bgFail("Выберите ведомость XLSX, XLS или CSV.",token);
+      if(!f.size)return bgFail("Файл пуст. Выберите ведомость с данными.",token);
+      const bytes=new Uint8Array(await f.arrayBuffer());
+      if(!bgCurrent(token))return;
+      const csv=/\.csv$/i.test(f.name);
+      if(!csv&&bytes[0]!==0x50&&bytes[0]!==0xd0&&bytes[0]!==0x09)
+        return bgFail("Файл не похож на книгу Excel. Откройте оригинал и сохраните копию как XLSX.",token);
+      const wb=csv?bgCSV(bytes):XLSX.read(bytes,{type:"array",sheetStubs:true});
+      bgLoad(wb,f.name,astex,token);
+    }catch(err){
+      bgFail(err instanceof BGInputError?err.message:"Файл не открылся. Нужен Excel (.xlsx, .xls) или CSV.",token);
+    }
+  });
   $("bgDemo").addEventListener("click",()=>{const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(BG_SAMPLE),"Ведомость");bgLoad(wb,"Пример: ведомость заказчика, ЖК «Пример», корпус 2")});
-  $("bgPdf").addEventListener("click",()=>{$("bgRead").innerHTML='<li><b>Чертежи и PDF.</b> Найти в рабочей документации раздел «Спецификация» и вытащить из него таблицу умеет ИИ-агент на сервере (распознаёт и текст, и изображение страницы). В этой демо-версии сервера нет — загрузите таблицу Excel. Дальше обработка одна и та же, откуда бы таблица ни пришла.</li>'});
+  bgSpecInit();
   $("bgPrice").addEventListener("click",bgPick);
   $("bgXls").addEventListener("click",()=>{const out=XLSX.write(bgBook(),{bookType:"xlsx",type:"array"});saveFile("Предбюджет_"+BG.name.replace(/\.[a-z]+$/i,"").replace(/[^\wа-яё]+/gi,"_").slice(0,40)+".xlsx",new Blob([out],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));BG.log.push("Выгружен файл Excel: листы «Сводный расчет», «материалы» (итоги формулами), «Проверка».");bgRender()});
-  $("bgKeep").addEventListener("click",()=>{const R=BG.rows.filter(r=>!r.off&&r.pm>0);R.forEach(r=>BG_STORE.push([[r.name,r.mark].filter(Boolean).join(" "),r.pm,r.pj||0,"предбюджет «"+BG.name.slice(0,40)+"»","2026-11-12"]));BG_STORE=BG_STORE.slice(-3000);bgSave();BG.log.push(`Цены ${R.length} позиций сохранены в свою базу — будут предлагаться в следующих предбюджетах.`);bgRender();toast("Сохранено в базу цен",R.length+" позиций")});
+  $("bgKeep").addEventListener("click",()=>{const R=BG.rows.filter(r=>!r.off&&r.pm>0);R.forEach(r=>BG_STORE.push([[r.name,r.mark].filter(Boolean).join(" "),r.pm,r.pj||0,"предбюджет «"+BG.name.slice(0,40)+"»",bgToday()]));BG_STORE=BG_STORE.slice(-3000);bgSave();BG.log.push(`Цены ${R.length} позиций сохранены в свою базу — будут предлагаться в следующих предбюджетах.`);bgRender();toast("Сохранено в базу цен",R.length+" позиций")});
   ["bgF","bgS"].forEach(i=>$(i).addEventListener("change",bgTable));$("bgQ").addEventListener("input",bgTable)}
+// Чтение раздела спецификации. Документ, страницы и OCR остаются на устройстве.
+let bgSpecSession=null, bgOcrLibrary=null;
+function bgSpecReset(){
+  const s=bgSpecSession; bgSpecSession=null;
+  if(s){
+    s.ocr?.terminate().catch(()=>{});
+    s.task?.destroy().catch(()=>{});
+    if(s.url)URL.revokeObjectURL(s.url);
+  }
+  const box=document.getElementById("bgSpec");
+  if(box){box.replaceChildren();box.hidden=true}
+}
+function bgSpecRows(items){
+  // Приводим и координаты текста PDF, и слова OCR, и тексты DXF к строкам.
+  const text=v=>String(v||"").replace(/\s+/g," ").trim();
+  const lines=[];
+  for(const w of items.filter(w=>text(w.t)).sort((a,b)=>a.y-b.y||a.x-b.x)){
+    let l=lines.at(-1);
+    if(!l||Math.abs(w.y-l.y)>.55*Math.max(3,Math.min(w.h,l.h))) {
+      l={y:w.y,h:w.h,parts:[]};lines.push(l);
+    }
+    l.parts.push(w);
+  }
+  for(const l of lines){
+    l.parts.sort((a,b)=>a.x-b.x);
+    l.val=l.parts.map(w=>text(w.t)).join(" ");
+  }
+  const u="(?:пог\\.?\\s*м\\.?|м\\.\\s*п\\.?|км|шт\\.?|штук[аи]?|компл\\.?|к-т|комплект(?:а|ов)?|рул\\.?|кг|упак\\.?|уп\\.?|пар[аы]?|м[²³23]?|л|т|ед\\.?)";
+  const digit="\\d{1,9}(?:[.,]\\d{1,6})?";
+  const number=v=>new RegExp("^"+digit+"$").test(v)&&Number(v.replace(",","."))>0;
+  const unitRe=new RegExp("^"+u+"$","i");
+  const joined=new RegExp("^(.+?)\\s+("+u+")\\s+("+digit+")$","i");
+  let heads=null,headerY=-1,confidence=0;const rows=[];
+  const idRe=/^(?:\d{1,5}[.\/-]?){1,4}$/;
+  for(let i=0;i<lines.length;i++){
+    const l=lines[i], raw=l.val.replace(/[|¦]+/g," ").replace(/\s+/g," ").trim();
+    if(/наименова|наименов[ао]|название|материал[ыа] и оборудование/i.test(raw)){
+      const down=lines.slice(i,i+3).filter(a=>a.y-l.y<2.8*l.h);
+      const cand=[...(lines[i-1]&&l.y-lines[i-1].y<1.6*l.h?[lines[i-1]]:[]),...down];
+      const keys=[["name",/наименова|название|материалы и оборудование/i],["qty",/кол[.\s-]*(?:во|ич|$)|к[о0]л-в/i],["unit",/^ед([. ]|ин|$)|измерен/i],["code",/^№|^поз|^п\/п/i],["mark",/^тип|^марка|^артикул/i],["other",/^код |^завод|^масс|^примечан|^изготов|^производит|^стоимость|^цена/i]];
+      const keysAt=[];
+      for(const row of [l,...cand.filter(a=>a!==l)]){
+        for(const w of row.parts){
+          for(const [k,re] of keys)if(re.test(text(w.t))&&(k==="other"||!keysAt.some(z=>z.k===k))){
+            if(!keysAt.some(z=>Math.abs(z.x-w.x)<.7*l.h))keysAt.push({k,x:w.x});
+            break;
+          }
+        }
+      }
+      if(keysAt.some(z=>z.k==="qty")&&keysAt.some(z=>z.k==="name")){
+        heads=keysAt.sort((a,b)=>a.x-b.x);
+        headerY=l.y;confidence++;
+      }
+      continue;
+    }
+    if(/^(?:всего|итого|в том числе|сдал|принял|подпис[ьа]|проверил|примечани|утвержд|согласован|спецификац)/i.test(raw))continue;
+    let a={code:"",name:"",mark:"",unit:"",qty:""};
+    if(heads&&l.y>headerY){
+      for(const w of l.parts){
+        const v=text(w.t).replace(/[|¦]/g,"").trim();if(!v)continue;
+        let j=0;
+        for(let q=1;q<heads.length;q++){
+          const h=heads[q],before=heads[q-1];
+          const gutter=Math.min(l.h*2.35,(h.x-before.x)*.42);
+          if(w.x>=h.x-gutter)j=q;else break;
+        }
+        let k=heads[j].k;
+        if(k in a)a[k]=text(a[k]+" "+v);
+      }
+      a.qty=a.qty.replace(/(\d)\s+(?=\d{3}(?:[.,]|$))/g,"$1").replace(/\s*([.,])\s*/g,"$1");
+    }
+    const match=raw.match(joined);
+    if((!heads||!a.name||!number(a.qty)||!unitRe.test(a.unit))&&match){
+      let [first,...rest]=match[1].split(/\s+/);
+      const code=idRe.test(first)&&rest.length?first:"";
+      a={code,name:code?rest.join(" "):match[1],mark:"",unit:match[2],qty:match[3]};
+    }
+    if(!text(a.name)||!/[а-яёa-z]{2}/i.test(a.name)||/наименован|количество|^итого|^всего|^ед\.?\s*изм/i.test(a.name))continue;
+    if(!number(a.qty))continue;
+    if(!heads&&(!a.code||!unitRe.test(a.unit)))continue;
+    if(a.unit&&!unitRe.test(a.unit)&&!a.code)continue;
+    rows.push(a);
+  }
+  return {rows,text:lines.map(l=>l.val).join("\n"),header:confidence>0};
+}
+function bgSpecDxf(bytes){
+  const u=new Uint8Array(bytes);
+  let str;
+  try {str=new TextDecoder("utf-8",{fatal:true}).decode(u)}catch(e){str=new TextDecoder("windows-1251").decode(u)}
+  if(str.startsWith("AutoCAD Binary DXF"))throw Error("binary");
+  const src=str.split(/\r\n|\n|\r/),out=[];
+  let ent={},section=false;
+  const finish=()=>{
+    if(!["TEXT","MTEXT","ATTRIB"].includes(ent.kind)||!ent.t||!Number.isFinite(ent.x)||!Number.isFinite(ent.y))return;
+    if(ent.angle&&Math.abs(ent.angle)>.1)return;
+    const t=ent.t.replace(/\\U\+([A-Fa-f0-9]{4})/g,(_,hex)=>String.fromCharCode(parseInt(hex,16))).replace(/\\P/g," ").replace(/\\[a-zA-Z][^;]*;/g,"").replace(/[{}]/g,"");
+    const unit=ent.h||2.5;
+    out.push({t,x:ent.x/unit*12,y:-ent.y/unit*12,h:12,ox:ent.x,oy:-ent.y,oh:unit});
+  };
+  if(src.length>3000000)throw Error("tooMany");
+  for(let i=0;i<src.length-1;i+=2){
+    const c=src[i].trim(),v=src[i+1].trim();
+    if(c==="0"){finish();ent={kind:v,t:""};if(v==="ENDSEC")section=false;continue}
+    if(c==="2"&&v==="ENTITIES"&&ent.kind==="SECTION")section=true;
+    if(!section)continue;
+    if(c==="1"||c==="3")ent.t+=v;
+    else if(c==="10")ent.x=Number(v);
+    else if(c==="20")ent.y=Number(v);
+    else if(c==="40")ent.h=Number(v);
+    else if(c==="50")ent.angle=Number(v);
+  }
+  finish();
+  const sizes=out.map(x=>x.oh).filter(x=>x>0).sort((a,b)=>a-b);
+  const k=12/(sizes[Math.floor(sizes.length/2)]||1);
+  return out.map(x=>({x:x.ox*k,y:x.oy*k,h:x.oh*k,t:x.t}));
+}
+function bgSpecInit(){
+  const $=id=>document.getElementById(id);
+  const btn=$("bgPdf"),input=$("bgSpecFile"),box=$("bgSpec");
+  if(!btn||!input||!box||btn.dataset.ready)return;
+  btn.dataset.ready="1";
+  const base=new URL(/\/mobile-preview(?:\/|$)/.test(location.pathname)?"../spec/":"./spec/",location.href);
+  const fileAt=n=>new URL(n,base).href;
+  btn.addEventListener("click",()=>input.click());
+  input.addEventListener("change",async()=>{
+    const f=input.files[0];input.value="";if(!f)return;
+    const token=bgBeginImport(f.name);if(token===null)return;
+    const fail=txt=>{if(bgCurrent(token)){bgSpecReset();bgFail(txt,token)}};
+    const ext=f.name.split(".").pop().toLowerCase();
+    if(!["pdf","png","jpg","jpeg","dxf"].includes(ext))return fail("Нужна спецификация в PDF, JPG, PNG или текстовом DXF. Из DWG сохраните в PDF лист со спецификацией.");
+    if(!f.size||f.size>50*1024*1024)return fail("Нужен непустой документ до 50 МБ. Для большого проекта сохраните отдельно листы со спецификацией.");
+    const s={token,f,at:1,book:new Map(),selected:[],total:1};
+    bgSpecSession=s;
+    const current=()=>bgSpecSession===s&&bgCurrent(token);
+    const el=(tag,txt,cls)=>{const a=document.createElement(tag);if(txt!==undefined)a.textContent=txt;if(cls)a.className=cls;return a};
+    const action=(txt,fn,cls)=>{const a=el("button",txt,cls);a.type="button";a.onclick=fn;return a};
+    const canvas=el("canvas"),summary=el("p","","spec-status"),bar=el("div",undefined,"spec-actions");
+    const pages=el("select"),tools=el("div",undefined,"spec-tools"),label=el("label","Страница");
+    const details=el("details"),raw=el("pre"),all=el("div",undefined,"spec-rows");
+    const check=el("input"),note=el("label","","spec-tick"),submit=action("Перенести в предбюджет",transfer,"pri");
+    const title=el("h3","Проверка спецификации"),caption=el("p","Сверьте название, единицу и количество по оригиналу. Удалите лишние строки.");
+    const cancel=action("Отменить",()=>{bgSpecReset();$("bgRead").replaceChildren();$("bgSrc").textContent="";btn.focus()});
+    const scan=action("Распознать скан",()=>processScan(false)),batch=action("Распознать все сканы",()=>processScan(true));
+    const add=action("Добавить строку",()=>{const r=s.book.get(s.at);r.rows.push({name:"",code:"",mark:"",unit:"",qty:""});r.checked=false;draw();all.lastElementChild?.querySelector(".spec-name input")?.focus()});
+    const stack=el("div",undefined,"spec-stack");
+    pages.id="bgSpecPage";scan.id="bgSpecScan";batch.id="bgSpecBatch";submit.id="bgSpecSubmit";submit.dataset.transfer="1";check.id="bgSpecCheck";
+    check.type="checkbox";note.append(check,"Сверил строки с оригиналом");
+    bar.append(title,cancel);label.append(pages);tools.append(label,scan,batch);
+    details.append(el("summary","Оригинал и прочитанный текст"),canvas,raw);
+    stack.append(bar,summary,tools,details,caption,all,add,note,submit);
+    box.replaceChildren(stack);box.hidden=false;$("bgRead").replaceChildren();
+    function say(txt,warn=false){summary.textContent=txt;summary.classList.toggle("warn",warn)}
+    summary.setAttribute("role","status");
+    function lock(b){
+      s.busy=b;
+      for(const a of [pages,scan,batch,submit,check,add])a.disabled=b;
+      all.querySelectorAll("button,input").forEach(a=>a.disabled=b);
+      if(!b)submit.disabled=!check.checked;
+    }
+    function total(){let n=0;for(const p of s.book.values())n+=p.rows.length;return n}
+    function info(){
+      for(const opt of pages.options){
+        const rec=s.book.get(+opt.value);
+        opt.textContent=(ext==="dxf"?"Чертёж":"Стр. "+opt.value)+(rec?.rows.length?" · позиций "+rec.rows.length:rec&&!rec.text?" · скан":"");
+      }
+      const n=total(); submit.textContent=n?"Перенести в предбюджет ("+n+")":"Перенести в предбюджет";
+      note.hidden=submit.hidden=!n;
+      submit.disabled=!check.checked||s.busy;
+    }
+    check.onchange=info;
+    function draw(){
+      if(!current())return;
+      check.checked=false;all.replaceChildren();
+      for(const [n,p] of [...s.book].sort((a,b)=>a[0]-b[0])){
+        if(!p.rows.length)continue;
+        const h=el("div",ext==="dxf"?"Чертёж":"Страница "+n);h.dataset.pg=n;all.append(h);
+        for(const a of p.rows){
+          const line=el("div",undefined,"spec-row");
+          for(const [key,text] of [["code","Поз."],["name","Наименование"],["mark","Марка"],["unit","Ед."],["qty","Кол-во"]]){
+            const l=el("label",text,"spec-"+key),i=el("input");
+            i.type="text";i.value=a[key]||"";i.maxLength=key==="name"?450:120;
+            if(key==="qty")i.inputMode="decimal";
+            i.oninput=()=>{a[key]=i.value.trim();i.removeAttribute("aria-invalid");check.checked=false;info()};
+            l.append(i);line.append(l);
+          }
+          line.append(action("Удалить",()=>{p.rows.splice(p.rows.indexOf(a),1);draw()},"spec-remove"));all.append(line);
+        }
+      }
+      info();lock(s.busy);
+    }
+    function transfer(){
+      if(!current()||!check.checked||s.busy||!total())return;
+      const data=[["Позиция","Наименование","Марка","Ед. изм.","Количество"]],refs=[];
+      let bad=null;
+      for(const [n,p] of [...s.book].sort((a,b)=>a[0]-b[0]))for(const a of p.rows){
+        const v=a.qty.replace(/\s/g,"").replace(",",".");
+        for(const k of ["name","unit","qty"]){
+          const ok=k==="qty"?/^\d{1,9}(?:\.\d{1,6})?$/.test(v)&&Number(v)>0:k==="name"?!!a.name&&!/^(итого|всего)/i.test(a.name):!!a.unit;
+          if(!ok){const i=all.querySelectorAll(".spec-"+k+" input")[data.length-1];i.setAttribute("aria-invalid","true");if(!bad)bad=i}
+        }
+        data.push([a.code,a.name,a.mark,a.unit,Number(v)]);refs.push(n);
+      }
+      if(bad){say("Заполните название, единицу и количество больше нуля. Проверьте выделенные поля.",true);bad.focus();return}
+      if(!window.XLSX){say("Не загрузился модуль таблиц. Обновите страницу.",true);return}
+      const wb=XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(data),"Спецификация");
+      if(bgLoad(wb,f.name,false,token)){
+        if(BG.rows.length!==refs.length){bgFail("При переносе потерялись строки. Проверьте единицы и наименования.",token);return}
+        if(ext==="pdf")BG.rows.forEach((r,i)=>{r.page=refs[i]});
+        BG.log.push("Проверено вручную. "+f.name+" · страницы "+[...new Set(refs)].join(", ")+" · позиций "+refs.length+".");
+        bgSpecReset();bgRender();$("bgRead").scrollIntoView({block:"center"});
+      }
+    }
+    function pageText(x){return x.text?x.text.slice(0,32000):"Текстового слоя нет. Можно распознать изображение или добавить строку вручную."}
+    async function render(n){
+      const ctx=canvas.getContext("2d",{willReadFrequently:true});
+      if(s.pdf){
+        const pg=await s.pdf.getPage(n);if(!current())return;
+        const v=pg.getViewport({scale:1}), scale=Math.min(4,2400/Math.max(v.width,v.height));
+        const viewport=pg.getViewport({scale});
+        canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
+        await pg.render({canvasContext:ctx,viewport,background:"white"}).promise;
+      }else if(s.img){
+        const w=s.img.naturalWidth,h=s.img.naturalHeight,k=Math.min(3,2400/Math.max(w,h));
+        canvas.width=Math.round(w*k);canvas.height=Math.round(h*k);
+        ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(s.img,0,0,canvas.width,canvas.height);
+      }
+    }
+    function onpage(){
+      const p=s.book.get(s.at);
+      raw.textContent=pageText(p);pages.value=String(s.at);
+      const n=total(),cards=s.book.size,rest=[...s.book.values()].filter(x=>!x.text&&!x.scanned).length;
+      const msg=n?"Найдено позиций "+n+". Проверьте их перед переносом.":"Нет готовых строк. Проверьте исходный текст или добавьте строку вручную.";
+      say((p.scanned?"Распознавание завершено. ":"")+msg+(rest?" Страниц без текста "+rest+".":"")+(cards>1?" Обработано страниц "+cards+".":""),!n||rest>0);
+      batch.hidden=s.total<2||!rest;scan.hidden=ext==="dxf";tools.hidden=ext==="dxf";canvas.hidden=ext==="dxf";
+      if(!n)details.open=true;
+      caption.textContent=n?"Сверьте с оригиналом все страницы, названия, единицы и количество. Удалите лишнее и дополните пропуски.":"Файл сам по себе не подтверждает объём. Нужна спецификация с названиями и количеством.";
+      info();
+    }
+    async function show(n){
+      lock(true);s.at=n;
+      try{await render(n);if(current())onpage()}
+      catch(e){if(current()){canvas.width=1;raw.textContent=pageText(s.book.get(n));say("Не удалось показать лист. Проверьте прочитанный текст по оригиналу.",true)}}
+      finally{if(current())lock(false)}
+    }
+    pages.onchange=()=>show(Number(pages.value));
+    async function recognize(n){
+      if(!window.Tesseract){
+        if(!bgOcrLibrary)bgOcrLibrary=new Promise((ok,no)=>{
+          const a=document.createElement("script");a.src=fileAt("tesseract.min.js");a.onload=ok;a.onerror=()=>{bgOcrLibrary=null;no(Error("load"))};document.head.append(a)
+        });
+        await bgOcrLibrary;
+      }
+      if(!current())return;
+      const prefix="Распознаём страницу "+n+" из "+s.total;
+      if(!s.ocr){
+        const worker=await window.Tesseract.createWorker(["rus"],1,{
+          corePath:fileAt("tesseract-core-lstm.wasm.js"),langPath:base.href,workerPath:fileAt("worker.min.js"),
+          workerBlobURL:false,cacheMethod:"none",gzip:true,
+          logger:m=>{if(current()&&m.status==="recognizing text")say("Распознаём страницу "+s.at+" из "+s.total+" · "+Math.round(m.progress*100)+" %")},
+          errorHandler:()=>{if(current())say("Ошибка распознавания. Проверьте лист по оригиналу.",true)}
+        });
+        if(!current()){await worker.terminate();return}
+        s.ocr=worker;await worker.setParameters({tessedit_pageseg_mode:"6",preserve_interword_spaces:"1"});
+      }
+      if(!current())return;
+      // Убираем длинные линии сетки только в рабочей копии. Оригинал остаётся в предпросмотре.
+      const copy=el("canvas"),w=copy.width=canvas.width,h=copy.height=canvas.height,ctx=copy.getContext("2d");
+      ctx.drawImage(canvas,0,0);const im=ctx.getImageData(0,0,w,h),a=im.data;
+      function strip(n,m,dx,dy,min){
+        for(let i=0;i<n;i++){
+          let first=-1;
+          for(let j=0;j<=m;j++){
+            const k=i*dy+j*dx;
+            if(j<m&&a[k]+a[k+1]+a[k+2]<470){if(first<0)first=j;continue}
+            if(first>=0&&j-first>=min)for(let q=first;q<j;q++){const idx=i*dy+q*dx;a[idx]=a[idx+1]=a[idx+2]=255}
+            first=-1;
+          }
+        }
+      }
+      strip(h,w,4,4*w,Math.max(58,w*.06));strip(w,h,4*w,4,Math.max(65,h*.05));
+      ctx.putImageData(im,0,0);say(prefix+"…");
+      const res=await s.ocr.recognize(copy,{}, {blocks:true,text:true});
+      copy.width=1;
+      if(!current())return;
+      const words=[];
+      for(const b of res.data.blocks||[])for(const para of b.paragraphs||[])for(const l of para.lines||[])for(const word of l.words||[]){
+        const z=word.bbox;
+        words.push({x:z.x0,y:(z.y0+z.y1)/2,h:Math.max(z.y1-z.y0,10),t:word.text});
+      }
+      const result=bgSpecRows(words);
+      result.scanned=true;result.text=res.data.text||result.text;
+      const old=s.book.get(n);
+      if(!result.rows.length&&old.rows.length)result.rows=old.rows;
+      s.book.set(n,result);
+    }
+    async function processScan(multi){
+      if(!current()||s.busy)return;
+      const list=multi?[...s.book].filter(([,p])=>!p.text&&!p.scanned).map(([k])=>k):[s.at];
+      if(list.some(k=>s.book.get(k).rows.length)&&!confirm("Повторное распознавание может заменить строки этого листа. Продолжить?"))return;
+      lock(true);let timer;
+      try{
+        for(const n of list){
+          if(!current())return;
+          say("Готовим страницу "+n+" из "+s.total+" для распознавания…");pages.value=String(n);
+          if(n!==s.at){s.at=n;await render(n)}
+          if(!current())return;
+          await Promise.race([recognize(n),new Promise((_,no)=>{timer=setTimeout(()=>no(Error("time")),100000)})]);
+          clearTimeout(timer);
+          if(!current())return;
+          draw();onpage();
+        }
+      }catch(e){if(current()){s.ocr?.terminate().catch(()=>{});s.ocr=null;say("Не удалось распознать лист. Откройте более чёткий скан или перенесите строки вручную.",true)}}
+      finally{clearTimeout(timer);if(current()){lock(false);if(s.ocr){s.ocr.terminate().catch(()=>{});s.ocr=null}}}
+    }
+    lock(true);say("Читаем документ…");
+    try{
+      if(ext==="pdf"){
+        const pdfjs=await import(fileAt("pdf.min.mjs"));
+        if(!current())return;
+        pdfjs.GlobalWorkerOptions.workerSrc=fileAt("pdf.worker.min.mjs");
+        const data=new Uint8Array(await f.arrayBuffer());
+        if(!current())return;
+        s.task=pdfjs.getDocument({data,isEvalSupported:false,useSystemFonts:true,enableXfa:false,useWasm:false,maxImageSize:25000000});
+        s.pdf=await s.task.promise;if(!current())return;
+        s.total=s.pdf.numPages;
+        if(!s.total||s.total>200)throw Error("long");
+        for(let n=1;n<=s.total;n++){
+          if(!current())return;
+          say("Ищем спецификацию · "+n+" из "+s.total);
+          const pg=await s.pdf.getPage(n),v=pg.getViewport({scale:1}),items=[];
+          const part=await pg.getTextContent({disableNormalization:true});
+          for(const w of part.items){
+            if(!w.str?.trim()||!w.transform)continue;
+            const tr=pdfjs.Util.transform(v.transform,w.transform);
+            const h=Math.max(2,Math.hypot(tr[2],tr[3]));
+            if(Math.abs(tr[1])>Math.abs(tr[0]))continue;
+            items.push({t:w.str.replace(/\u00ad/g,"-"),x:tr[4],y:tr[5]-h*.4,h});
+          }
+          if(items.length>70000)throw Error("tooMany");
+          s.book.set(n,bgSpecRows(items));pg.cleanup();
+        }
+      }else if(ext==="dxf"){
+        const pts=bgSpecDxf(await f.arrayBuffer());
+        if(!pts.length)throw Error("binary");
+        s.book.set(1,bgSpecRows(pts));
+      }else{
+        const im=new Image();s.url=URL.createObjectURL(f);im.src=s.url;
+        await im.decode();s.img=im;s.book.set(1,{text:"",rows:[]});
+      }
+      if(!current())return;
+      if(total()>3000)throw Error("tooMany");
+      for(let n=1;n<=s.total;n++)pages.add(new Option(String(n),String(n)));
+      draw();
+      const page=[...s.book].find(([,x])=>x.rows.length||x.header)?.[0]||1;
+      await show(page);
+      if(current()&&s.total===1&&!s.book.get(1).text&&ext!=="dxf")await processScan(false);
+    }catch(e){
+      if(current())fail(e.name==="PasswordException"?"PDF защищён паролем. Нужна доступная копия спецификации.":
+        e.message==="long"?"Выделите до 200 страниц со спецификациями в отдельный PDF.":
+        e.message==="tooMany"?"Слишком много объектов. Сохраните нужную спецификацию отдельным листом.":
+        ext==="dxf"?"В чертеже нет доступных надписей TEXT или MTEXT. Выгрузите спецификацию в PDF.":
+        "Не удалось открыть документ. Проверьте его формат и целостность.");
+    }
+  });
+}
+// Чтение только в браузере. СМР, материалы и полную цену единицы не смешиваем.
+// Один выбор колонки для загрузки плана и для сверки трёх форм.
+// Ненумерованный месяц можно показать для проверки, но он не подтверждает номер или день.
+function ksJournalColumn(s,no,actDate) {
+  const enc=XLSX.utils.encode_col, end=XLSX.utils.decode_range(s["!ref"]).e;
+  if(end.c>1000 || end.r>50000)throw new Error("Слишком большой лист КС-6а.");
+  const text=addr=>String(s[addr]?.v??"").toLowerCase().replace(/\s+/g," ").trim();
+  const words="января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split(" ");
+  const months="январь февраль март апрель май июнь июль август сентябрь октябрь ноябрь декабрь".split(" ");
+  const pad=x=>String(x).padStart(2,"0");
+  const matches=[],legacy=[];
+  let numbered=false;
+  for(let i=8;i<=end.c;i++){
+    const col=enc(i), header=text(col+"41");
+    const id=header.match(/^(?:кс\s*)?№\s*(\d+)(?=\s|$)/);
+    if(id){
+      numbered=true;
+      if(id[1]===String(no))matches.push({i,col,header,tail:header.slice(id[0].length).trim()});
+      continue;
+    }
+    const m=header.match(/^([а-я]+)\s+(\d{4})(?:\s*г\.?)?$/);
+    if(m && months.includes(m[1]) && actDate?.slice(3)===pad(months.indexOf(m[1])+1)+"."+m[2])
+      legacy.push({i,col,header});
+  }
+  const monthOnly=!numbered && legacy.length===1;
+  if(!monthOnly && matches.length!==1)
+    throw new Error("В КС-6а не найдена единственная колонка для КС № "+no+". Выберите накопительный журнал с номером акта.");
+  const source=monthOnly?legacy[0]:matches[0];
+  const {i,col,header,tail}=source;
+  if(i+2>end.c || !/^количество/.test(text(col+"42").replace(/[-\s]/g,"")))
+    throw new Error("Проверьте столбец количества "+col+" в КС-6а.");
+  if(monthOnly)return {...source,monthOnly:true,notice:"В "+col+"41 указан только месяц «"+header+"». Проверьте вручную соответствие КС № "+no+" и периода."};
+  const m=tail.match(/^(?:от\s+)?(?:(\d{1,2})\s+([а-я]+)\s+(\d{4})|(\d{1,2})\.(\d{1,2})\.(\d{4}))(?:\s+(\d{4}))?(?:\s*г\.?)?$/);
+  if(!m){
+    if(tail || header.startsWith("№"))throw new Error("Проверьте дату в "+col+"41 КС-6а. Не удалось прочитать «"+header+"».");
+    return {...source,notice:"В "+col+"41 нет даты КС. Проверьте её по акту."};
+  }
+  const day=+(m[1]||m[4]),month=m[2]?words.indexOf(m[2])+1:+m[5],year=+(m[3]||m[6]);
+  const dt=new Date(Date.UTC(year,month-1,day));
+  if((m[7] && +m[7]!==year)||dt.getUTCDate()!==day||dt.getUTCMonth()!==month-1||dt.getUTCFullYear()!==year)
+    throw new Error("Проверьте дату в "+col+"41 КС-6а.");
+  return {...source,date:pad(day)+"."+pad(month)+"."+year};
+}
+
+// Стоимость работ за период отделена от расчётов с заказчиком.
+function ksCertificateAmounts(s) {
+  const norm=v=>String(v??"").replace(/\s+/g," ").trim().toLowerCase().replace(/ё/g,"е");
+  const end=XLSX.utils.decode_range(s["!ref"]).e.r+1;
+  if(end>50001)throw new Error("Слишком большой лист КС-3.");
+  let total, payable;
+  const deductions=[];
+  for(let i=37;i<=end;i++){
+    const label=norm(s["L"+i]?.v || s["J"+i]?.v);
+    const val=s["M"+i]?.v;
+    if(/^всего с учетом ндс/.test(norm(s["J"+i]?.v))){
+      if(total!=null)throw new Error("В КС-3 несколько итогов за период. Проверьте редакцию.");
+      if(!Number.isFinite(val))throw new Error("Проверьте число в ячейке M"+i+" КС-3.");
+      total=val;
+    }else if(/^(?:итого )?к оплате(?:$|\s|:)/.test(label)){
+      if(payable!=null || !Number.isFinite(val))throw new Error("Проверьте итог к оплате в M"+i+" КС-3.");
+      payable=Math.round(val*100)/100;
+    }else if(/^(?:гарантийное удержание|зачет аванса)/.test(label) && Number.isFinite(val)){
+      deductions.push([String(s["L"+i]?.v || s["J"+i]?.v),Math.round(val*100)/100]);
+    }
+  }
+  if(total==null)throw new Error("Не найден итог КС-3 с НДС за отчётный период.");
+  return {total,payable,deductions};
+}
+
+function flowReadBook(book, kind, no, actDate) {
+  const txt = x => String(x ?? "").replace(/\s+/g, " ").trim();
+  const norm = x => txt(x).toLowerCase().replace(/ё/g, "е");
+  const fail = message => { throw new Error(message) };
+  const result = {lines:[],warnings:[]};
+  const {encode_col,decode_range} = XLSX.utils;
+  const sheets = (book?.SheetNames || []).map(n => book.Sheets[n]).filter(s => s?.["!ref"]);
+  const value = (s, key) => s[key]?.v;
+  function checkRange(s) {
+    const {e} = decode_range(s["!ref"]);
+    if (!Number.isInteger(e.r) || !Number.isInteger(e.c) || e.r > 50000 || e.c > 1000)
+      fail("Размер листа слишком велик. Выберите файл только с нужной таблицей.");
+    return e;
+  }
+  function only(test) {
+    const found = sheets.filter(test);
+    if (found.length > 1) fail("В книге несколько подходящих листов. Оставьте один лист нужного объекта.");
+    return found[0];
+  }
+  function num(x, field) {
+    const text = txt(x).replace(/\s/g, "").replace(",", ".");
+    if (typeof x !== "number" && !/^\d+(\.\d+)?$/.test(text)) fail("Проверьте число в ячейке " + field + ".");
+    const n = Number(text);
+    if (!Number.isFinite(n) || n < 0) fail("Проверьте число в ячейке " + field + ".");
+    // Убираем лишь двоичный хвост Excel (например, 4.766189999999999).
+    // Шестой значимый разряд останется на проверку при переносе в план.
+    const clean=Math.round(n*100000)/100000;
+    return clean>0 && Math.abs(n-clean)<=Math.min(1e-8,Math.abs(n)*Number.EPSILON*8) ? clean : n;
+  }
+  function money(x, field) {
+    const n = num(x, field), c = Math.round(n * 100);
+    if (!Number.isSafeInteger(c) || Math.abs(n * 100 - c) > 0.0001)
+      fail("Уточните сумму до копеек в ячейке " + field + ".");
+    return c / 100;
+  }
+  function date(x, field) {
+    if (typeof x === "number") {
+      const d = XLSX.SSF.parse_date_code(x, {date1904:!!book.Workbook?.WBProps?.date1904});
+      if (d) x = [String(d.d).padStart(2,"0"),String(d.m).padStart(2,"0"),d.y].join(".");
+    }
+    const a = txt(x).split(".");
+    if (!/^\d\d\.\d\d\.\d{4}$/.test(txt(x))) fail("Проверьте дату в ячейке " + field + ".");
+    const d = new Date(Date.UTC(+a[2], +a[1] - 1, +a[0]));
+    if (d.getUTCDate() !== +a[0] || d.getUTCMonth()+1 !== +a[1] || d.getUTCFullYear() !== +a[2])
+      fail("Проверьте дату в ячейке " + field + ".");
+    return txt(x);
+  }
+  function metadata(s, refs) {
+    for (const [key, ref] of Object.entries(refs)) {
+      const v = value(s,ref);
+      result[key] = ["from","to","date"].includes(key) ? date(v,ref) : txt(v);
+      if (!result[key] && ["no","object","contract"].includes(key)) fail("Не заполнена ячейка " + ref + ".");
+    }
+    if (result.no && txt(no) && result.no !== txt(no)) fail("В документе другой номер КС. Проверьте выбранный период.");
+    if (result.from && result.to && result.from.split(".").reverse().join("") > result.to.split(".").reverse().join(""))
+      fail("Дата начала периода позже его окончания.");
+  }
+  function position(s, i, codeCol, nameCol, unitCol) {
+    const code = txt(value(s,codeCol+i)), name = txt(value(s,nameCol+i)), unit = txt(value(s,unitCol+i));
+    if (!code || !name || !unit) fail("Проверьте шифр, наименование и единицу в строке " + i + ".");
+    return {code,name,unit};
+  }
+  function finish() {
+    if (kind !== "cert" && !result.lines.length) fail("В книге нет подходящих строк для выбранного документа и периода.");
+    const seen = new Set();
+    for (const line of result.lines) {
+      const key = norm(line.code) + "\u0001" + norm(line.sys);
+      if (seen.has(key)) fail("Шифр " + line.code + " повторяется. Уточните привязку к системе до загрузки.");
+      seen.add(key);
+    }
+    return result;
+  }
+  if (!sheets.length) fail("Не удалось найти заполненный лист Excel.");
+  if (!["plan","budget","client","act","cert"].includes(kind)) fail("Неизвестный вид документа.");
+
+  // Выгрузки этого экрана читаются обратно. Метка черновика не является подтверждением приёмки.
+  const draft = only(s => /^черновик · кс-/.test(norm(value(s,"A1"))));
+  if (draft) {
+    const label = {plan:"кс-6а",act:"кс-2",cert:"кс-3"}[kind];
+    if (!label || norm(value(draft,"A1")) !== "черновик · " + label) fail("Выбран черновик другого вида.");
+    result.draft = true;
+    result.warnings.push("Это черновик. Подписи заказчика он не подтверждает.");
+    metadata(draft,{no:"B2",from:"B3",to:"D3",date:"D2"});
+    result.object = txt(value(draft,"B4"));
+    result.contract = txt(value(draft,"B5"));
+    if (/ндс включен/.test(norm(value(draft,"A8")))) result.vatIncluded = true;
+    if (kind === "cert") {
+      result.total = money(value(draft,"D11"),"D11");
+      return finish();
+    }
+  }
+
+  // Журнал АСТЭКС. На КС приходится тройка столбцов. Количество стоит первым.
+  const journal = kind === "plan" && only(s => /форма № кс-6а/.test(norm(value(s,"J4"))));
+  if (journal) {
+    const s = journal, end = checkRange(s);
+    if (!txt(no)) fail("Укажите номер КС для выбора колонки КС-6а.");
+    const {col,date:journalDate,notice}=ksJournalColumn(s,txt(no),actDate);
+    result.no = txt(no);
+    metadata(s, {contract:"M19",object:"C15"});
+    if(journalDate)result.date=journalDate;
+    if(notice){result.needsPeriodCheck=true;result.warnings.push(notice)}
+    for (let i=44; i<=end.r+1; i++) {
+      if (/^итого\s*:?$/.test(norm(value(s,"A"+i)))) break;
+      if (!txt(value(s,"E"+i))) continue;
+      const cell = s[col+i];
+      if (cell?.f && cell.v == null) fail("Пересчитайте формулы КС-6а и сохраните файл. Не заполнена " + col + i + ".");
+      if (!txt(cell?.v)) continue;
+      const qty = num(cell.v,col+i);
+      if (qty) result.lines.push({...position(s,i,"B","C","E"),qty});
+    }
+    result.warnings.push("План из колонки " + col + ". Даты начала и окончания периода задаются отдельно.");
+    return finish();
+  }
+
+  // В КС-3 нужен итог отчётного периода, а не сумма накопительно или к оплате.
+  if (!draft && (kind === "act" || kind === "cert")) {
+    const act = kind === "act";
+    const s = only(sheet => act ? /кс-2/.test(norm(value(sheet,"M5"))) && norm(value(sheet,"E28")) === "акт"
+                                : /форма № кс-3/.test(norm(value(sheet,"A5"))));
+    if (!s) fail("Не распознан лист " + (act?"КС-2":"КС-3") + " в формате АСТЭКС.");
+    const end = checkRange(s);
+    metadata(s,act ? {contract:"L22",object:"D19",no:"G28",from:"J28",to:"K28",date:"H28"}
+                   : {contract:"M22",object:"D19",no:"E30",from:"K30",to:"L30",date:"G30"});
+    if (!act) {
+      Object.assign(result,ksCertificateAmounts(s));
+      result.total=money(result.total,"итог КС-3");
+      result.vatIncluded=true;
+      return finish();
+    }
+    let sum = 0;
+    for (let i=34; i<=end.r+1; i++) {
+      const label = norm(value(s,"A"+i));
+      if (/^всего по акту с ндс/.test(label)) {
+        result.total = Math.round(num(value(s,"M"+i),"M"+i)*100)/100;
+        result.vatIncluded = true;
+        break;
+      }
+      if (!txt(value(s,"E"+i))) continue;
+      const qty = num(value(s,"G"+i),"G"+i), amount = num(value(s,"M"+i),"M"+i);
+      sum += amount;
+      if (qty) result.lines.push({...position(s,i,"B","D","E"),qty,amount});
+      else if (amount) fail("В КС-2 сумма без объёма в строке " + i + ".");
+    }
+    if (result.total == null) fail("В форме не найден итог за отчётный период с НДС.");
+    if (act && Math.round(sum*100) !== Math.round(result.total*100)) fail("Итог КС-2 отличается от суммы её строк.");
+    return finish();
+  }
+
+  // Утверждение расценок и проверка спецификаций выполняются отдельно.
+  const review = kind === "budget" && only(s => norm(value(s,"I3")).includes("бюджет смр / ед") && norm(value(s,"M3"))==="сопоставление");
+  if (review) {
+    const s=review, end=checkRange(s), rates=new Map(), skip=new Set();
+    const contract = txt(value(book.Sheets["Акты"] || {},"A1")).match(/^Договор\s+(.+?)\s+\/\s+/i);
+    if (contract) result.contract=contract[1];
+    for (let i=4; i<=end.r+1; i++) {
+      const code=txt(value(s,"B"+i));
+      if (!code) continue;
+      if (norm(value(s,"M"+i)) !== "расчет по бюджету") { skip.add(code); continue }
+      const row = {...position(s,i,"B","N","F"),sys:txt(value(s,"E"+i)),qty:null,
+                   rate:money(value(s,"I"+i),"I"+i),material:money(value(s,"H"+i),"H"+i)};
+      const prev=rates.get(code);
+      if (prev && (prev.rate!==row.rate || prev.material!==row.material || prev.sys!==row.sys || prev.name!==row.name || prev.unit!==row.unit))
+        fail("В книге сверки разные расценки или реквизиты позиции " + code + ".");
+      rates.set(code,row);
+    }
+    for (const code of skip) rates.delete(code);
+    result.lines=[...rates.values()];
+    result.warnings.push("Это сверка закрытых объёмов К11, без сметных количеств. Уточните редакцию расценок и основу НДС. Не переносите ставки между объектами по сходству.");
+    if (skip.size) result.warnings.push("Требуют проверки или есть только материалы. Исключены шифры " + [...skip].join(", ") + ".");
+    return finish();
+  }
+
+  // В приложении к договору цена единицы разбита на материал, СМР и итог.
+  // В многолистовом файле К11 берём именно общую ведомость всех секций.
+  if (kind === "client") {
+    const candidates=sheets.filter(s => norm(value(s,"B1"))==="ведомость объемов работ" && norm(value(s,"G5"))==="смр" &&
+      norm(value(s,"F5")).includes("материал") && norm(value(s,"E4")).includes("объем работ"));
+    // Форма К12. В той же книге могут быть листы другого вида работ.
+    const estimate=only(s=>norm(value(s,"A4"))==="расчет сметной стоимости" &&
+      norm(value(s,"B9"))==="наименование работ" && norm(value(s,"E9"))==="объем работ" &&
+      norm(value(s,"F10")).includes("материал") && norm(value(s,"G10"))==="смр" && norm(value(s,"H10"))==="всего");
+    if (estimate) {
+      if(candidates.length)fail("В книге несколько ведомостей заказчика. Уточните редакцию.");
+      const s=estimate, end=checkRange(s), cover=only(t=>/форма № кс-6а/.test(norm(value(t,"J4"))));
+      const building=norm(value(s,"A7")).match(/корпус\s*№?\s*(\d+)\b/);
+      const project=txt(value(cover||{},"C15")), contract=txt(value(cover||{},"M19"));
+      if(!cover||!building||!contract||norm(project).match(/корпус\s*№?\s*(\d+)\b/)?.[1]!==building[1])
+        fail("Проверьте корпус и договор на обложке КС-6а и в расчёте сметной стоимости.");
+      result.object=project;
+      result.contract=contract;
+      const src=new Map(), units=x=>norm(x).replace(/[.\s]/g,"");
+      for(let i=44,n=checkRange(cover).r+1;i<=n;i++){
+        if(/^итого\s*:?$/i.test(txt(value(cover,"A"+i))))break;
+        if(!txt(value(cover,"E"+i)))continue;
+        const code=txt(value(cover,"B"+i));
+        if(!code||src.has(code))fail("Проверьте повтор шифра в КС-6а, строка "+i+".");
+        src.set(code,i);
+      }
+      const vat=x=>norm(x).match(/ндс\s*(\d{1,2})\s*%/)?.[1];
+      const headerVat=vat(value(s,"F9"));
+      let sys="",section="",sum=0,footer=false,missing=0;
+      for(let i=12;i<=end.r+1;i++){
+        const code=txt(value(s,"A"+i)), name=txt(value(s,"B"+i)), unit=txt(value(s,"C"+i));
+        if(!code && /^итого с ндс/i.test(name)){
+          const total=num(value(s,"K"+i),"K"+i);
+          if(Math.abs(sum-total)>.005)fail("Итог по всем позициям не совпадает с K"+i+". Проверьте редакцию и пересчёт формул.");
+          const footerVat=vat(name);
+          result.vatIncluded=!!(headerVat&&footerVat);
+          if(headerVat!==footerVat)result.taxNotice="Ставки НДС в заголовке и итоге различаются ("+(headerVat||"не указана")+"% и "+(footerVat||"не указана")+"%). Цены взяты из файла без пересчёта. Уточните ставку у ПТО.";
+          footer=true;break;
+        }
+        if(!unit&&/^\d+$/.test(code)){
+          section=code;
+          sys=name.match(/(?:^|[\s(])(АСУД|АСКУЭ|АСКУВТ|СДЛ|АДСП|АОВ|Т|АПС|АПВ|СОУЭ|ККСС|СОВ|СКЗ|СВН)[).]*$/)?.[1]||
+            (/радиофикации/i.test(name)?"Радио":/автоматизации общеобменной/i.test(name)?"АОВ":name.slice(0,60));
+          continue;
+        }
+        if(!unit && !value(s,"E"+i))continue;
+        const j=src.get(code);
+        if(!sys||!code.startsWith(section+".")||!j||!name||!unit||units(unit)!==units(value(cover,"E"+j)))
+          fail("Не совпадают раздел, шифр или единица в смете и КС-6а. Строка "+i+".");
+        const qty=num(value(s,"E"+i),"E"+i);
+        const price=c=>{
+          const cell=s[c+i];
+          if(cell?.t==="e"|| (cell?.f&&cell.v==null))fail("Проверьте формулу "+c+i+".");
+          return txt(cell?.v)==="" ? null : money(cell.v,c+i);
+        };
+        const material=price("F"),rate=price("G"),full=money(value(s,"H"+i),"H"+i);
+        if(!(qty>0)||Math.abs(qty-num(value(cover,"G"+j),"G"+j))>1e-7||
+           (material==null&&rate==null)||Math.abs((material??0)+(rate??0)-full)>.00001||
+           Math.abs(full-num(value(cover,"F"+j),"F"+j))>.00001)
+          fail("Проверьте количество, цены работ и материалов по "+code+" в смете и КС-6а.");
+        if(!rate)missing++;
+        sum+=qty*full;
+        src.delete(code);
+        result.lines.push({code,name,unit,sys,qty,material:material??0,rate:rate??0});
+      }
+      if(src.size||!footer)fail("Не все строки КС-6а найдены в расчёте сметной стоимости либо нет итога.");
+      result.warnings.push("Корпус "+building[1]+". Сверены шифры, единицы, количества, цены и итог. Без отдельной цены СМР — "+missing+". Эти позиции не используются для начислений.");
+      return finish();
+    }
+    const combined=candidates.filter(s=>/корпус\s*11\s+секции\s*1\s*[-–]\s*11\b/.test(norm(value(s,"A3"))) && /ППУШК11/i.test(txt(value(s,"L1"))));
+    if (candidates.length>1 && combined.length!==1) fail("В книге несколько ведомостей заказчика. Выберите один лист нужного объекта.");
+    const s=combined[0] || candidates[0];
+    if (s) {
+      const end=checkRange(s);
+      const contract=txt(value(s,"L1")).match(/догово[р][ау]?\s+подряда\s*№\s*(.+?)\s+от\s+/i);
+      if (contract) result.contract=contract[1];
+      result.object=txt(value(s,"A3"));
+      const cover = only(sh => /форма № кс-6а/.test(norm(value(sh,"J4"))));
+      // Ведомость содержит длинный адрес всех корпусов. На обложке КС-6а указан
+      // конкретный объект. Не подменяем реквизиты, если номера договоров не сошлись.
+      if (cover && result.contract && txt(value(cover,"M19"))===result.contract && txt(value(cover,"C15")))
+        result.object=txt(value(cover,"C15"));
+      if (/в т\.?ч\.? ндс/.test(norm(value(s,"F4")))) result.vatIncluded=true;
+      result.warnings.push("Проверьте объект и договор. Взята ведомость «"+book.SheetNames.find(n=>book.Sheets[n]===s)+"». "+
+        (result.vatIncluded?"Цена заказчика включает НДС.":"Основа НДС не определена."));
+      let sys="";
+      for (let i=7; i<=end.r+1; i++) {
+        if (!txt(value(s,"A"+i))) {
+          const head=txt(value(s,"B"+i));
+          if (/^итого с ндс/i.test(head)) break;
+          if (head && !/^корпус\s/i.test(head) && !txt(value(s,"C"+i))) {
+            const part=head.match(/(?:^|[\s(])(АСУД|АСКУЭ|АСКУВТ|СДЛ|АДСП|АОВ|Т|АПС|АПВ|СОУЭ|ККСС|СОВ|СКЗ|СВН)[).]*$/);
+            sys=part?part[1]:/радиофикации/i.test(head)?"Радио":"";
+          }
+          continue;
+        }
+        if (!txt(value(s,"E"+i)) && !value(s,"F"+i) && !value(s,"G"+i)) continue;
+        if (!txt(value(s,"C"+i))) {
+          result.warnings.push("Исключена позиция "+txt(value(s,"A"+i))+" без единицы измерения, строка "+i+".");
+          continue;
+        }
+        const qty=num(value(s,"E"+i),"E"+i);
+        if (!qty) continue;
+        const row={...position(s,i,"A","B","C"),sys,qty,rate:money(value(s,"G"+i),"G"+i),material:money(value(s,"F"+i),"F"+i)};
+        if (Math.round((row.rate+row.material)*100)!==Math.round(num(value(s,"H"+i),"H"+i)*100))
+          fail("Цена СМР и материалы не сходятся с общей ценой единицы в строке "+i+".");
+        result.lines.push(row);
+      }
+      return finish();
+    }
+  }
+
+  // Плоские шаблоны и лист «материалы» АСТЭКС. В последнем код записан
+  // в столбце «Система», а сама система в «Проект». Группа всегда из B.
+  const tables=[];
+  for (const s of sheets) {
+    const end=checkRange(s);
+    for (let i=1;i<=Math.min(end.r+1,30);i++) {
+      const h=Array.from({length:Math.min(end.c+1,120)},(_,j)=>norm(value(s,encode_col(j)+i)));
+      const astex=h[0]==="проект" && h[2]==="система" && h[3]==="товар";
+      const col=re=>{const j=h.findIndex(v=>re.test(v));return j<0?"":encode_col(j)};
+      const m={code:astex?"C":col(/^(шифр|код|позиция|поз\.?)$/),sys:astex?"A":col(/^система$/),
+        name:astex?"D":col(/^наименование(?: работ)?$/),unit:col(/^ед(?:\.|иница)?(?:\s*изм[.а-я]*)?$/),
+        qty:col(/^(объем|кол-во|количество|план)(?: работ| за период)?(?:,.*)?$/),
+        rate:col(/^(смр за ед\.?|цена работ|цена смр|смр за единицу)(?:,.*)?$/),
+        material:col(/^(цена мат\.?|цена материала|цена материалов|материалы за ед\.?)(?:,.*)?$/)};
+      if (m.code && m.name && m.unit && m.qty && (m.rate || kind==="plan")) {tables.push({s,i,m,astex,end}); break}
+    }
+  }
+  if (tables.length!==1) fail("Нужна одна таблица с шифром, наименованием, единицей, объёмом"+(kind==="plan"?".":" и ценой СМР за единицу."));
+  const {s,i:header,m,astex,end}=tables[0], missing=[];
+  if (astex && kind!=="budget") fail("Лист «материалы» содержит бюджет. Нужна ведомость заказчика или план за выбранный период.");
+  for (let i=header+1; i<=end.r+1; i++) {
+    if (draft && /^итого/.test(norm(value(s,"A"+i)))) {
+      if (kind==="act") result.total=money(value(s,"J"+i),"J"+i);
+      break;
+    }
+    const code=txt(value(s,m.code+i));
+    if (/^(итого|всего)(\s|:|$)/i.test(code) || (!code && !txt(value(s,m.qty+i)))) continue;
+    if (astex && !txt(value(s,m.qty+i)) && !txt(value(s,m.rate+i)) && !txt(value(s,m.material+i))) continue;
+    const qty=num(value(s,m.qty+i),m.qty+i);
+    if (!qty) continue;
+    if (astex && !txt(value(s,m.unit+i))) {
+      result.warnings.push("Исключена позиция "+code+" без единицы измерения, строка "+i+".");
+      continue;
+    }
+    const row={...position(s,i,m.code,m.name,m.unit),sys:m.sys?txt(value(s,m.sys+i)):"",qty};
+    if (astex) row.grp=txt(value(s,"B"+i));
+    if (kind!=="plan") {
+      if (astex && !txt(value(s,m.rate+i))) {missing.push(code); continue}
+      row.rate=money(value(s,m.rate+i),m.rate+i);
+      if (m.material && txt(value(s,m.material+i))) row.material=money(value(s,m.material+i),m.material+i);
+    }
+    result.lines.push(row);
+  }
+  if (missing.length) result.warnings.push("Исключены строки без цены СМР ("+missing.length+"). Шифры "+missing.join(", ")+".");
+  if (kind==="plan" && !result.no && txt(no)) {
+    result.no=txt(no);
+    result.warnings.push("У плоской таблицы нет реквизитов КС. Номер и период взяты с экрана, проверьте их до сохранения.");
+  }
+  if (astex) result.preliminary=true;
+  if (astex) result.warnings.push("Сверьте объект и редакцию. Нельзя переносить расценки по одному совпадению шифров. Основа НДС не определена.");
+  if (kind==="client" && result.lines.some(r=>r.material==null)) result.warnings.push("Есть позиции без цены материала. Для них в расчёт попадёт только стоимость работ.");
+  return finish();
+}
+
+// Не переносим в клиентские документы внутренний бюджет, ставки исполнителей и начисления.
+function flowExportBook(kind,period,ks={}) {
+  const title={plan:"КС-6а",act:"КС-2",cert:"КС-3"}[kind];
+  if (!title || !period?.lines?.length) throw new Error("Для черновика нужен план за период.");
+  const str=v=>String(v??"").trim();
+  const rows=[...period.lines,...(period.materials||[])].sort((a,b)=>(a.order??0)-(b.order??0));
+  // Цена в копейках, объём в стотысячных. Округление только на итог периода,
+  // иначе отдельные округления работ и материалов искажают стоимость КС.
+  const cash=v=>{
+    const cents=Number((v+50000n)/100000n);
+    if (!Number.isSafeInteger(cents) || cents<0) throw new Error("Проверьте объём и цену за единицу в плане.");
+    return cents/100;
+  };
+  const exact=v=>Number(v)/10000000;
+  const product=(q,r)=>{
+    const rate=Math.round(r*100);
+    if (!Number.isSafeInteger(rate) || r<0 || Math.abs(rate-r*100)>.0001) throw new Error("Проверьте цену за единицу в смете заказчика.");
+    const units=Math.round(q*100000);
+    if(!Number.isSafeInteger(units)||units<=0||Math.abs(units/100000-q)>Math.min(1e-8,Math.abs(q)*Number.EPSILON*8))
+      throw new Error("Проверьте объём в плане. Допустимо до пяти знаков после запятой.");
+    return BigInt(rate)*BigInt(units);
+  };
+  const table=[
+    ["ЧЕРНОВИК · "+title],
+    ["Номер",str(period.no),"Дата",str(period.date||period.to)],
+    ["Период с",str(period.from),"По",str(period.to)],
+    ["Объект",str(ks.stroy)],
+    ["Договор",str(ks.contract),"От",str(ks.cdate)],
+    ["Заказчик",str(ks.client)],
+    ["Подрядчик",str(ks.gp)],
+    [period.vatIncluded?"НДС включён в исходные цены. Дополнительно не начисляется.":"По ценам заказчика. НДС отдельно не рассчитывался."],
+    [period.importInfo && (period.importInfo.included<period.importInfo.total || rows.length<period.importInfo.total)
+      ? "Частичный план. Из КС-6а выбрано "+period.importInfo.included+" из "+period.importInfo.total+". Подписей нет. Для проверки ПТО."
+      : "Для проверки ПТО. Подписей нет. Приёмка работ не подтверждена."]
+  ];
+  const detail=[];
+  let labor=0n,materials=0n;
+  for (const l of rows) {
+    if (l.plan===0) continue;
+    if (!Number.isFinite(l.plan) || !(l.plan>0) || !str(l.code) || !str(l.name) || !str(l.unit))
+      throw new Error("Уточните шифр, название, единицу измерения и план по каждой позиции.");
+    const mat=product(l.plan,l.material??0),work=product(l.plan,l.rate);
+    materials+=mat;labor+=work;
+    detail.push([str(l.code),str(l.sys),str(l.name),str(l.unit),l.plan,l.rate,l.material??0,exact(work),exact(mat),exact(work+mat)]);
+  }
+  if (!detail.length) throw new Error("В выбранном периоде нет запланированных объёмов.");
+  if (kind==="cert") {
+    table.push(["Период","СМР, ₽","Материалы, ₽","Всего, ₽"]);
+    table.push([str(period.from)+" – "+str(period.to),cash(labor),cash(materials),cash(labor+materials)]);
+    table.push(["Справка о стоимости за отчётный период. Накопительные итоги и удержания не рассчитывались."]);
+  } else {
+    table.push(["Шифр","Система","Наименование","Ед.","Объём","СМР за ед., ₽","Материалы за ед., ₽","СМР, ₽","Материалы, ₽","Всего, ₽"]);
+    table.push(...detail,["Итого за период",null,null,null,null,null,null,cash(labor),cash(materials),cash(labor+materials)]);
+  }
+  const w=XLSX.utils.book_new(),s=XLSX.utils.aoa_to_sheet(table),cert=kind==="cert";
+  s["!cols"]=(cert?[32,26,25,23]:[17,16,64,15,15,17,22,19,20,21]).map(wch=>({wch}));
+  s["!merges"]=[0,7,8,...(cert?[11]:[])].map(r=>({s:{r,c:0},e:{r,c:cert?3:9}}));
+  for (const r of [3,5,6]) s["!merges"].push({s:{r,c:1},e:{r,c:cert?3:9}});
+  for (let i=10;i<table.length;i++) {
+    for (let j=cert?1:5;j<table[i].length;j++) {
+      const cell=s[XLSX.utils.encode_cell({r:i,c:j})];
+      if (cell?.t==="n") cell.z=Math.abs(cell.v*100-Math.round(cell.v*100))>1e-6?"#,##0.00#####":"#,##0.00";
+    }
+  }
+  XLSX.utils.book_append_sheet(w,s,title);
+  return w;
+}
+
+function flowEstimateTemplate(kind) {
+  if (kind!=="client" && kind!=="budget") throw new Error("Выберите вид сметы.");
+  const budget=kind==="budget",w=XLSX.utils.book_new();
+  const s=XLSX.utils.aoa_to_sheet([["Шифр","Система","Наименование","Ед.","Объём",budget?"СМР за ед.":"Цена работ","Цена материалов"]]);
+  s["!cols"]=[19,20,62,14,17,19,22].map(wch=>({wch}));
+  XLSX.utils.book_append_sheet(w,s,budget?"Себестоимость":"Смета заказчика");
+  const tips=XLSX.utils.aoa_to_sheet([
+    ["Заполните первый лист. Одна строка соответствует одной позиции."],
+    ["Шифр задайте текстом, чтобы сохранить, например, различие между 1.10 и 1.1."],
+    ["Объём укажите в единице измерения строки. Используйте одни и те же единицы в обеих сметах."],
+    [budget?"СМР за ед. — бюджетная стоимость работ на единицу, в рублях.":"Цена работ — стоимость СМР на единицу по договору, в рублях."],
+    ["Цена материалов — отдельная цена за единицу в рублях. При её отсутствии сумма рассчитана только по работам."],
+    ["До сравнения проверьте проект, редакции смет и единую основу НДС."]
+  ]);
+  tips["!cols"]=[{wch:124}];
+  XLSX.utils.book_append_sheet(w,tips,"Как заполнить");
+  return w;
+}
 // Сверка трёх форм АСТЭКС. Значения читаются из выбранных книг только в браузере.
-function compareKsBooks(books) {
+function compareKsBooks(books, names=[]) {
   const norm = v => String(v ?? "").trim().toLowerCase().replace(/\s+/g," ");
   const fail = message => { throw new Error(message) };
   const value = (sheet,address) => sheet[address]?.v;
   const number = v => typeof v === "number" && Number.isFinite(v);
   const cents = v => Math.round(v * 100);
-  const forms = {};
-  for (const book of books) {
+  const forms = {}, versions=[];
+  for (const [index,book] of books.entries()) {
     const found = [];
     for (const name of book.SheetNames) {
       const s = book.Sheets[name];
@@ -3800,21 +4859,23 @@ function compareKsBooks(books) {
       if (norm(value(s,"E28")) === "акт" && /кс-2/i.test(norm(value(s,"M5")))) found.push(["act",s]);
       if (/форма № кс-3/i.test(norm(value(s,"A5")))) found.push(["cert",s]);
     }
-    if (found.length !== 1 || forms[found[0][0]]) fail("Выберите три разные книги в формате АСТЭКС: КС-6а, КС-2 и КС-3.");
-    forms[found[0][0]] = found[0][1];
+    if(found.length!==1)fail("В файле "+(names[index]||index+1)+" нужна одна распознаваемая форма АСТЭКС.");
+    const [kind,s]=found[0];
+    if(!s["!ref"] || XLSX.utils.decode_range(s["!ref"]).e.r>50000)fail("Проверьте размер листа "+(names[index]||index+1)+".");
+    if(kind==="cert") versions.push({sheet:s,name:names[index]||"КС-3 · файл "+(index+1)});
+    else {
+      if(forms[kind])fail("Выберите одну КС-6а, одну КС-2 и одну или несколько редакций КС-3.");
+      forms[kind]=s;
+    }
   }
-  const {journal,act,cert} = forms;
-  if (!journal || !act || !cert) fail("Для проверки нужны все три формы.");
+  const {journal,act} = forms;
+  if (!journal || !act || !versions.length) fail("Для проверки нужны КС-6а, КС-2 и КС-3.");
   function same(values, message) {
     if (!norm(values[0]) || !values.every(v => norm(v) === norm(values[0]))) fail(message);
   }
-  same([value(act,"L22"),value(cert,"M22"),value(journal,"M19")],"В формах различаются договоры или отсутствует номер договора.");
   const address = v => norm(v).replace(/\.+$/, "");
-  same([value(act,"D17"),value(cert,"D17"),value(journal,"C13")].map(address),"Проверьте стройку в трёх формах.");
   const object=address(value(act,"D19")), journalObject=address(value(journal,"C15"));
-  same([object,address(value(cert,"D19"))],"Объекты КС-2 и КС-3 различаются.");
   if (!journalObject || (object!==journalObject && !object.startsWith(journalObject+". "))) fail("Объект КС-6а отличается от объекта акта.");
-  same([value(act,"G28"),value(cert,"E30")],"Номера КС-2 и КС-3 различаются или отсутствуют.");
   const no = Number(value(act,"G28"));
   if (!Number.isSafeInteger(no) || no < 1) fail("Не удалось определить номер акта.");
   function day(v) {
@@ -3824,58 +4885,71 @@ function compareKsBooks(books) {
     return [String(d.d).padStart(2,"0"),String(d.m).padStart(2,"0"),d.y].join(".");
   }
   const start=day(value(act,"J28")), end=day(value(act,"K28")), date=day(value(act,"H28"));
-  if (start!==day(value(cert,"K30")) || end!==day(value(cert,"L30"))) fail("Отчётные периоды КС-2 и КС-3 различаются.");
+  if(value(act,"J28")>value(act,"K28"))fail("Начало периода КС-2 позже его окончания.");
   const enc = XLSX.utils.encode_col;
-  const cols = [];
-  for (let i=8;i<XLSX.utils.decode_range(journal["!ref"]).e.c;i++) {
-    const h=norm(value(journal,enc(i)+"41")).match(/^кс\s*№\s*(\d+)\b/);
-    if (h && Number(h[1])===no) cols.push(i);
+  const {i:col,date:journalDate,monthOnly,notice}=ksJournalColumn(journal,no,date);
+  const issues=[],notices=notice?[notice]:[];
+  if (journalDate && journalDate!==date) issues.push(["Дата КС-6а",journalDate,date]);
+  const certs=versions.map(({sheet:cert,name})=>{
+    same([value(act,"L22"),value(cert,"M22"),value(journal,"M19")],"В формах различаются договоры или отсутствует номер договора.");
+    same([value(act,"D17"),value(cert,"D17"),value(journal,"C13")].map(address),"Проверьте стройку в трёх формах.");
+    same([object,address(value(cert,"D19"))],"Объекты КС-2 и КС-3 различаются.");
+    same([value(act,"G28"),value(cert,"E30")],"Номера КС-2 и КС-3 различаются или отсутствуют.");
+    if (start!==day(value(cert,"K30")) || end!==day(value(cert,"L30"))) fail("Отчётные периоды КС-2 и КС-3 различаются. Проверьте "+name+".");
+    const certDate=day(value(cert,"G30"));
+    if(certDate!==date)issues.push(["Дата КС-3 · "+name,certDate,date]);
+    const amounts=ksCertificateAmounts(cert);
+    return {...amounts,name,total:cents(amounts.total)/100};
+  });
+  const certTotal=certs.every(v=>v.total===certs[0].total)?certs[0].total:null;
+  if(certs.length>1){
+    const different=new Set(certs.map(v=>JSON.stringify([v.total,v.payable,v.deductions]))).size>1;
+    notices.push((different?"Данные в редакциях КС-3 различаются. ":"Несколько редакций КС-3. ")+"Сверьте с подписанным экземпляром. Редакция не выбрана.");
   }
-  if (cols.length!==1) fail("В КС-6а не найдена единственная колонка для акта № "+no+".");
-  const col=cols[0], journalHeader=norm(value(journal,enc(col)+"41"));
-  const dates=journalHeader.match(/(\d{1,2})\s+(января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)\s+(\d{4})/);
-  const months="января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split(" ");
-  const journalDate=dates ? [dates[1].padStart(2,"0"),String(months.indexOf(dates[2])+1).padStart(2,"0"),dates[3]].join(".") : "";
-  const issues=[];
-  if (journalDate!==date) issues.push(["Дата КС-6а", journalDate || journalHeader,date]);
-  const certDate=day(value(cert,"G30"));
-  if (certDate!==date) issues.push(["Дата КС-3",certDate,date]);
+  let calculated=false;
   function lines(s,isJournal,actLines) {
     const list=new Map(), from=isJournal?44:34, max=XLSX.utils.decode_range(s["!ref"]).e.r+1;
     const volume=isJournal?enc(col):"G", sum=isJournal?enc(col+2):"M";
-    let total;
+    let total, footer=false;
     for (let i=from;i<=max;i++) {
       const label=norm(value(s,"A"+i));
       if (isJournal ? /^итого\s*:?$/.test(label) : /^всего по акту с ндс/.test(label)) {
+        footer=true;
+        if(s[sum+i]?.f && value(s,sum+i)==null)fail("Пересчитайте формулу итога "+sum+i+" и сохраните файл.");
         total=value(s,sum+i); break;
       }
       const unit=value(s,"E"+i), qty=value(s,volume+i), amount=value(s,sum+i);
       const code=String(value(s,"B"+i)??"").trim();
-      if (!unit || (qty==null && amount==null)) continue;
+      if (!unit) continue;
+      if ([volume+i,sum+i].some(addr=>s[addr]?.f && value(s,addr)==null))
+        fail("Пересчитайте формулы в строке "+i+" и сохраните файл.");
+      if (qty==null && amount==null) continue;
       if (isJournal && !qty && !amount && !actLines.has(code)) continue;
       if (!code || !number(qty) || !number(amount)) fail("Проверьте шифр, объём и сумму в строке "+i+" формы "+(isJournal?"КС-6а":"КС-2")+".");
       if (list.has(code)) fail("Шифр "+code+" повторяется в одной форме. Требуется ручная сверка.");
       list.set(code,{name:value(s,(isJournal?"C":"D")+i),unit,qty,amount,row:i});
     }
+    if(!list.size)fail("Не найдены заполненные позиции "+(isJournal?"КС-6а":"КС-2")+".");
+    const sumRows=[...list.values()].reduce((n,r)=>n+r.amount,0);
+    if(isJournal&&monthOnly&&footer&&total==null){
+      calculated=true;
+      total=sumRows;
+      notices.push("В КС-6а отсутствует итог. Сумма рассчитана по строкам журнала.");
+    }
     if (!number(total)) fail("Не найдена итоговая сумма "+(isJournal?"КС-6а":"КС-2")+".");
-    if (cents([...list.values()].reduce((n,r)=>n+r.amount,0))!==cents(total)) issues.push([isJournal?"КС-6а: сумма строк":"КС-2: сумма строк","Итог отличается от строк","Проверить исходник"]);
+    if (cents(sumRows)!==cents(total)) issues.push([isJournal?"КС-6а, сумма строк":"КС-2, сумма строк","Итог отличается от строк","Проверить исходник"]);
     return {list,total};
   }
   const a=lines(act,false), j=lines(journal,true,a.list);
-  let certTotal;
-  for(let i=37;i<=XLSX.utils.decode_range(cert["!ref"]).e.r+1;i++) {
-    if (/^всего с уч[её]том ндс/.test(norm(value(cert,"J"+i)))) {certTotal=value(cert,"M"+i);break}
-  }
-  if (!number(certTotal)) fail("Не найден итог КС-3 с НДС за отчётный период.");
   for (const code of new Set([...j.list.keys(),...a.list.keys()])) {
     const x=j.list.get(code),y=a.list.get(code);
     if (!x || !y) { issues.push([code,x?"Есть в КС-6а":"—",y?"Есть в КС-2":"—"]);continue }
     const ref=code+" · строки "+x.row+" / "+y.row;
-    if (norm(x.name)!==norm(y.name) || address(x.unit)!==address(y.unit)) issues.push([ref,x.name+" · "+x.unit,y.name+" · "+y.unit]);
+    if (norm(x.name)!==norm(y.name) || address(x.unit)!==address(y.unit)) issues.push([ref,x.name+" · "+String(+x.qty.toFixed(8)).replace(".",",")+" "+x.unit,y.name+" · "+String(+y.qty.toFixed(8)).replace(".",",")+" "+y.unit]);
     if (Math.abs(x.qty-y.qty)>1e-8) issues.push([ref+" · объём",String(+x.qty.toFixed(8)),String(+y.qty.toFixed(8))]);
     if (cents(x.amount)!==cents(y.amount)) issues.push([ref+" · сумма, ₽",(cents(x.amount)/100).toFixed(2),(cents(y.amount)/100).toFixed(2)]);
   }
-  return {no,start,end,date,lines:a.list.size,journal:cents(j.total)/100,act:cents(a.total)/100,cert:cents(certTotal)/100,issues};
+  return {no,start,end,date,lines:a.list.size,journal:cents(j.total)/100,act:cents(a.total)/100,cert:certTotal,certs,calculated,issues,notices};
 }
 // Один интерфейс для учебной и серверной версий. Рабочую сводку передаёт сервер.
 function mountSmrReview(journalView, payrollView, reference) {
@@ -3913,33 +4987,88 @@ function mountSmrReview(journalView, payrollView, reference) {
     append(line,"dt",label);
     append(line,"dd",rub(value));
   }
+  function showEditions(parent,certs) {
+    const canSeePayment=ROLE==="director";
+    if(!certs || (!canSeePayment&&certs.length===1))return;
+    const block=append(parent,"div",null,"ks-editions");
+    append(block,"strong",certs.length>1?"Редакции КС-3":"КС-3 · расчёт с заказчиком");
+    const refs=[];
+    for(const v of certs){
+      const item=append(block,"div",null,"ks-version");
+      append(item,"strong",v.name);
+      const values=append(item,"dl",null,"review-values");
+      if(certs.length>1)amountLine(values,"За период",v.total);
+      if(!canSeePayment)continue;
+      for(const [name,value] of v.deductions)amountLine(values,name,value);
+      if(v.payable==null)append(item,"p","В справке нет строки «Итого к оплате».");
+      else amountLine(values,"Итого к оплате",v.payable);
+      refs.push({item,v});
+    }
+    if(!canSeePayment || !certs.some(v=>v.payable!=null))return;
+    const lbl=append(block,"label","К оплате по подписанной КС-3, ₽");
+    const input=append(lbl,"input");
+    input.id="ksSignedDue"; input.type="text"; input.inputMode="decimal"; input.autocomplete="off";
+    const note=append(block,"p",null,"ks-match");
+    note.setAttribute("role","status");
+    input.oninput=()=>{
+      const text=input.value.replace(/\s/g,"").replace(",",".");
+      for(const {item} of refs)item.classList.remove("ks-same");
+      note.textContent="";
+      if(!text)return;
+      const amount=Math.round(Number(text)*100);
+      if(!/^-?\d+(?:\.\d{1,2})?$/.test(text)||!Number.isSafeInteger(amount)){
+        note.textContent="Укажите сумму с точностью до копеек.";return;
+      }
+      const matches=refs.filter(({v})=>v.payable!=null && Math.round(v.payable*100)===amount);
+      for(const {item} of matches)item.classList.add("ks-same");
+      note.textContent=!matches.length?"Совпадений по сумме нет. Проверьте редакцию и удержания.":
+        matches.length===1?"По сумме совпадает "+matches[0].v.name+". Проверьте остальные реквизиты и подписи.":
+        "По сумме совпадают несколько редакций. Сверьте удержания и авансы вручную.";
+    };
+  }
   function showResult(parent,r) {
     parent.replaceChildren();
-    append(parent,"p","КС № "+r.no+" · "+r.start+" – "+r.end+" · строк КС-2: "+r.lines);
+    const main=parent;
+    if(r.certs && (ROLE==="director"||r.certs.length>1)){
+      main.classList.add("ks-report");
+      parent=append(main,"div",null,"ks-first");
+    }
+    const meta=append(parent,"div",null,"ks-meta");
+    append(meta,"strong","КС № "+r.no);
+    append(meta,"span",r.start+" – "+r.end);
+    append(meta,"span","строк КС-2: "+r.lines);
     const journalDiff=(Math.round(r.journal*100)-Math.round(r.act*100))/100;
-    const certDiff=(Math.round(r.act*100)-Math.round(r.cert*100))/100;
+    const certDiff=r.cert==null?null:(Math.round(r.act*100)-Math.round(r.cert*100))/100;
+    for(const message of r.notices||[])append(parent,"p",message,"ks-warning");
     const differences=append(parent,"dl",null,"review-values");
     differences.setAttribute("aria-label","Разница сумм между документами");
     amountLine(differences,"Разница КС-6а и КС-2",journalDiff,journalDiff!==0?"review-difference":"");
-    amountLine(differences,"Разница КС-2 и КС-3",certDiff,certDiff!==0?"review-difference":"");
+    if(certDiff!=null)amountLine(differences,"Разница КС-2 и КС-3",certDiff,certDiff!==0?"review-difference":"");
+    else append(parent,"p","Суммы за период в редакциях КС-3 различаются. Сравните их с КС-2.","ks-warning");
     if (journalDiff===0 && certDiff===0 && r.issues.length) {
       append(parent,"p","Итоговые суммы совпали. Проверьте расхождения в реквизитах или строках ниже.","hint");
     }
     const amounts=append(parent,"dl",null,"review-values");
     amounts.setAttribute("aria-label","Суммы по документам");
-    amountLine(amounts,"КС-6а",r.journal);
+    amountLine(amounts,r.calculated?"КС-6а по строкам":"КС-6а",r.journal);
     amountLine(amounts,"КС-2",r.act);
-    amountLine(amounts,"КС-3 за период",r.cert);
+    if(r.cert!=null)amountLine(amounts,"КС-3 за период",r.cert);
     if (r.start.slice(3)!==r.end.slice(3)) append(parent,"p","Период охватывает несколько месяцев. Суммы приведены за весь акт.","hint");
     if(r.issues.length) {
-      append(parent,"p","Детали для проверки");
-      const body=table(parent,["Что проверить","В журнале / проверяемой форме","В акте / для проверки"]);
-      body.parentElement.classList.add("review-issues");
-      for (const [label,left,right] of r.issues) {
-        const values=[left,right].map(v=>/ · (объём|сумма, ₽)$/.test(label) ? String(v).replace(/^(−?-?\d+)\.(\d+)$/,"$1,$2") : v);
-        row(body,[label,...values]);
+      const cards=append(parent,"div",null,"ks-cases");
+      for(const [label,l,rhs] of r.issues) {
+        const card=append(cards,"div",null,"ks-case");
+        append(card,"strong",label);
+        const first=label.startsWith("Дата КС-3")?"КС-3":label.startsWith("КС-2")?"КС-2":"КС-6а";
+        const second=label.includes("сумма строк")?"Действие":"КС-2";
+        for(const [title,raw] of [[first,l],[second,rhs]]){
+          const line=append(card,"div");
+          append(line,"b",title);
+          append(line,"span",/ · (объём|сумма, ₽)$/.test(label)?String(raw).replace(/^(-?\d+)\.(\d+)$/,"$1,$2"):raw);
+        }
       }
-    } else if(r.act===r.cert && r.journal===r.act) append(parent,"p","Строки, даты и суммы совпали.","note");
+    } else if(!r.notices?.length&&r.act===r.cert&&r.journal===r.act)append(parent,"p","Строки, даты и суммы совпали.");
+    showEditions(main,r.certs);
   }
   const box=panel(journalView,"Сверка КС-6а, КС-2 и КС-3");
   if(reference) {
@@ -3961,22 +5090,37 @@ function mountSmrReview(journalView, payrollView, reference) {
       link.href="/api/k11-review.xlsx";
     }
   }
-  const label=append(box,"label","Выбрать три файла Excel","ks-upload");
+  append(box,"p","КС-6а, КС-2 и одна или несколько редакций КС-3 за один период.","ks-how");
+  const controls=append(box,"div",null,"ks-tools");
+  const label=append(controls,"label","Выбрать файлы Excel","ks-upload");
   const files=append(label,"input"); files.type="file"; files.multiple=true; files.accept=".xlsx"; files.id="ksReviewFiles";
-  const selection=append(box,"p",null,"note ks-selection");
+  const clear=append(controls,"button","Очистить","ks-clear");
+  clear.type="button"; clear.id="ksReviewClear"; clear.hidden=true;
+  const selection=append(box,"p",null,"ks-selection");
   const check=append(box,"div"); check.setAttribute("aria-live","polite");
   let latest=0;
+  clear.onclick=()=>{
+    latest++;
+    files.value="";
+    check.classList.remove("ks-report");
+    check.replaceChildren();
+    selection.textContent="";
+    clear.hidden=true;
+  };
   files.onchange=async()=>{
     const seq=++latest, selected=Array.from(files.files);
-    selection.textContent=selected.map(f=>f.name).join(", ");
+    clear.hidden=!selected.length;
+    selection.textContent=selected.map(f=>f.name).join(" · ");
+    check.classList.remove("ks-report");
     check.replaceChildren();
     if (!selected.length) return;
-    if (selected.length!==3) {check.textContent="Выберите ровно три книги Excel.";return}
+    if(selected.length<3){check.textContent="Нужны КС-6а, КС-2 и минимум одна КС-3.";return}
+    if(selected.some(f=>/^~\$/.test(f.name))){check.textContent="Исключите временные файлы Excel с именем, начинающимся на ~$.";return}
     try {
       if(typeof XLSX==="undefined") throw new Error("Не удалось загрузить модуль Excel. Проверьте соединение и обновите страницу.");
       check.textContent="Читаем книги…";
       const books=await Promise.all(selected.map(async f=>XLSX.read(await f.arrayBuffer(),{type:"array"})));
-      if(seq===latest) showResult(check,compareKsBooks(books));
+      if(seq===latest) showResult(check,compareKsBooks(books,selected.map(f=>f.name)));
     } catch(e) {if(seq===latest) check.textContent=e.message || "Не удалось прочитать книги Excel."}
   };
   if (!payrollView || !reference) return;
@@ -4010,7 +5154,6 @@ function mountSmrReview(journalView, payrollView, reference) {
     if (a+b<100) append(result,"p","Вне расчёта по «Публицисту» — "+(100-a-b)+"%.","note");
   }
   employee.onchange=salary.oninput=calculate;
-
 }
 
 function smrReviewExample() {
@@ -4864,4 +6007,76 @@ mountSmrDistribution(document.getElementById("v-journal"));
   }
 })();
 
+
+// Сохраняем исходный текст для копирования. Поля ввода, данные и выгрузки не изменяем.
+(() => {
+  const part = /(?:Сотрудник|Монтажник|Подрядчик|Исполнитель|Бригада|Объект|Публицист|Корпус|КС-[23]|КС|Акт)[ \u00a0\u202f]+(?:№[ \u00a0\u202f]*)?(?:\d+[а-я]?|[А-Я](?![а-яё]))|[А-ЯЁ][а-яё]+(?:[-‑][А-ЯЁ][а-яё]+)*[ \u00a0\u202f]+[А-ЯЁ]\.[ \u00a0\u202f]*[А-ЯЁ]\.|[А-ЯЁ]\.[ \u00a0\u202f]*[А-ЯЁ]\.[ \u00a0\u202f]+[А-ЯЁ][а-яё]+(?:[-‑][А-ЯЁ][а-яё]+)*|№[ \u00a0\u202f]*\d+(?:[.-]\d+)*|\d{1,2}\.\d{2}\.\d{2,4}|[−+–-]?\d+(?:[ \u00a0\u202f]\d{3}(?!\d))*(?:[.,]\d+)?(?:[ \u00a0\u202f]*(?:(?:тыс\.?|млн|млрд)[ \u00a0\u202f]*)?(?:₽(?:\/(?:м[²³]?|шт|ч))?|%|руб\.?|м[²³]?|мп|пог\. м|шт\.?|ч|дн\.?|кг|мм|см|км|т)(?![а-яёА-ЯЁa-zA-Z0-9]))?/gu
+  const ignored='script,style,svg,textarea,input,option,select,pre,code,[contenteditable],bdi,.ma-columns,.ui-labels,[hidden]'
+  function prepare(node){
+    const text=node.data, p=node.parentElement
+    if(!p||!/[0-9А-ЯЁ]/.test(text)||p.closest(ignored))return
+    const hits=Array.from(text.matchAll(part)).filter(m=>/[ \u00a0\u202f%₽№]/.test(m[0])||/^\d{1,2}\.\d{2}\.\d{2,4}$/.test(m[0]))
+    if(!hits.length)return
+    const frag=document.createDocumentFragment()
+    let pos=0
+    for(const {0:value,index} of hits){
+      if(index>pos)frag.append(text.slice(pos,index))
+      const el=document.createElement('bdi')
+      el.className=value.length>=10?'smr-run smr-wide':'smr-run'
+      el.textContent=value
+      frag.append(el)
+      pos=index+value.length
+    }
+    if(pos<text.length)frag.append(text.slice(pos))
+    // Не превращаем одну текстовую часть flex/grid в несколько независимых элементов.
+    if(hits.length!==1||hits[0][0]!==text){
+      const inline=document.createElement('bdi')
+      inline.className='smr-copy'
+      inline.append(frag)
+      node.replaceWith(inline)
+    }else node.replaceWith(frag)
+  }
+  function visit(root){
+    if(!root.isConnected)return
+    if(root.nodeType===3){prepare(root);return}
+    if(root.nodeType!==1||root.closest(ignored))return
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT)
+    const nodes=[]
+    while(walker.nextNode())nodes.push(walker.currentNode)
+    nodes.forEach(prepare)
+  }
+  function sheet(table){
+    if(!table.rows.length||table.dataset.smrRows)return
+    table.dataset.smrRows='1'
+    const labels=Array.from(table.rows[0].cells,cell=>cell.textContent.trim())
+    table.setAttribute('role','table')
+    table.tBodies[0]?.setAttribute('role','rowgroup')
+    for(const row of table.rows){
+      row.setAttribute('role','row')
+      for(const td of row.cells){
+        td.setAttribute('role',td.tagName==='TH'?'columnheader':'cell')
+        if(!row.rowIndex){td.scope='col';continue}
+        if(td.tagName==='TH'){td.scope='row';td.setAttribute('role','rowheader')}
+        if(td.cellIndex>0&&td.colSpan===1)td.dataset.caption=labels[td.cellIndex]
+      }
+    }
+  }
+  function inspect(root){
+    if(root.nodeType===1&&root.isConnected&&!root.matches('bdi,script,style,svg')){
+      if(root.matches('table.tb-sheet'))sheet(root)
+      root.querySelectorAll('table.tb-sheet:not([data-smr-rows])').forEach(sheet)
+    }
+    visit(root)
+  }
+  inspect(document.body)
+  const observer=new MutationObserver(records=>{
+    const changed=new Set()
+    for(const record of records){
+      if(record.type==='childList')record.addedNodes.forEach(n=>changed.add(n))
+      else changed.add(record.target)
+    }
+    for(const node of changed)if(!changed.has(node.parentNode))inspect(node)
+  })
+  observer.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['hidden']})
+})()
 </script></body></html>
