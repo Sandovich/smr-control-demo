@@ -45,6 +45,12 @@ nav a.on svg{color:var(--accent)}
 .stamp{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:1px 8px;font-weight:600;color:var(--muted);white-space:nowrap}
 main{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 40px;max-width:1320px;width:100%;margin:0 auto}
 .view[hidden]{display:none}
+html:not([data-viewer="director"]) #v-journal .smr-review :is(details,a),
+html:not([data-viewer="director"]) .smr-distribution :is([id^="distAmount"],label:has([id^="distRate"]),label:has(#distBudget),.dist-summary dl,.dist-finance){display:none!important}
+html:not([data-viewer="director"]) .smr-distribution .dist-line{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)!important}
+#xTiles .d:empty{display:none}
+#workHours table{min-width:0;width:100%}
+#workHours td:first-child{overflow-wrap:anywhere;white-space:normal}
 h1{font-weight:600;margin:0 0 2px;text-wrap:balance;display:flex;align-items:center;gap:10px;min-height:36px}
 h1::before{content:"";width:18px;height:18px;border-radius:3px;background:var(--accent);flex:none;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
 .sub{color:var(--muted);margin:0 0 16px;max-width:90ch}
@@ -1051,7 +1057,7 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
     display:block!important;min-width:0!important;max-width:100%;width:100%!important;border:none!important;table-layout:auto
   }
   .view .ui-lines tr.ui-labels{display:none!important}
-  .view .ui-lines tr.ui-row:not([hidden]){display:block;position:relative;border-bottom:1px solid var(--ui-line);padding:12px 0;background:white}
+  .view .ui-lines tr.ui-row:not([hidden]){display:flex;flex-direction:column;position:relative;border-bottom:1px solid var(--ui-line);padding:12px 0;background:white}
   .view .ui-lines tr.ui-row:last-child{border-bottom:0}
   .view .ui-lines .ui-row td{
     display:block!important;white-space:normal!important;min-width:0!important;max-width:none!important;width:auto!important;height:auto!important;
@@ -1060,11 +1066,11 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
   }
   .view .ui-lines .ui-row td::before{content:attr(data-field);float:left;max-width:49%;padding-right:10px;color:var(--ui-muted);text-align:left;font-weight:400}
   .view .ui-lines .ui-row td::after{display:block;content:"";clear:both}
-  .view .ui-lines .ui-row td.ui-heading{font-size:15px;font-weight:600;line-height:1.4;text-align:left!important;padding:7px 44px 7px 0!important;min-height:40px!important}
+  .view .ui-lines .ui-row td.ui-heading{order:-1;position:relative!important;font-size:15px;font-weight:600;line-height:1.4;text-align:left!important;padding:7px 44px 7px 0!important;min-height:44px!important}
   .view .ui-lines .ui-row .ui-heading::before{display:none}
   .view .ui-lines .ui-row td.ui-summary{font-size:15px;font-weight:600}
   .view .ui-lines .ui-row:not(.ui-open) td:not(.ui-heading,.ui-summary),.view .ui-lines .ui-row td.ui-blank{display:none!important}
-  .view .ui-lines .ui-row .ui-row-toggle{position:absolute;top:10px;right:0;height:44px;min-height:44px;width:44px;display:grid;place-items:center;margin:0;padding:0;border:0;background:transparent;color:var(--ui-brand)}
+  .view .ui-lines .ui-row .ui-row-toggle{position:absolute;top:0;right:0;height:44px;min-height:44px;width:44px;display:grid;place-items:center;margin:0;padding:0;border:0;background:transparent;color:var(--ui-brand)}
   .view .ui-row-toggle::before{content:"";height:8px;width:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
   .view .ui-row-toggle[aria-expanded=true]::before{transform:rotate(225deg)}
   .view .ui-lines td button:not(.ui-row-toggle){max-width:100%;white-space:normal;justify-content:center}
@@ -1819,7 +1825,7 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
 <!--/PLUS-NAV-->
 
   </nav>
-  <span class="sp"><span class="period">май – октябрь 2026 · без НДС</span><span class="stamp">демо</span><button class="bell" id="bellBtn" type="button" aria-label="Входящие и отправленные" title="Входящие и отправленные"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z M10 20a2 2 0 0 0 4 0"/></svg><b id="bellN" hidden>0</b></button><div class="rolemenu inbox" id="inbox" hidden></div><button class="who" id="whoBtn" type="button" aria-haspopup="true"><span class="av"></span><span class="whoName" id="whoName">Берг М. С.<small id="whoRole">руководитель</small></span></button><div class="rolemenu" id="roleMenu" hidden><div class="cap">Войти как</div></div></span>
+  <span class="sp"><span class="period">май – октябрь 2026 · без НДС</span><span class="stamp">демо</span><button class="bell" id="bellBtn" type="button" aria-label="Входящие и отправленные" title="Входящие и отправленные"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z M10 20a2 2 0 0 0 4 0"/></svg><b id="bellN" hidden>0</b></button><div class="rolemenu inbox" id="inbox" hidden></div><button class="who" id="whoBtn" type="button" aria-haspopup="true"><span class="av"></span><span class="whoName" id="whoName">Демо 01<small id="whoRole">руководитель</small></span></button><div class="rolemenu" id="roleMenu" hidden><div class="cap">Войти как</div></div></span>
 </header>
 
 <div id="gate" hidden></div><div class="toast" id="toast" hidden>
@@ -1932,6 +1938,9 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
 <!-- ───────── СВОЙ ПЕРСОНАЛ ───────── -->
 <section class="view" id="v-staff" hidden>
   <h1>Свой персонал на объекте</h1>
+  <div class="panel" id="workHours" hidden><h2>Отработанное время <span>октябрь 2026</span></h2>
+    <div class="wrap"><table><thead><tr><th>Сотрудник</th><th class="n">Дней</th><th class="n">Часов</th></tr></thead><tbody></tbody></table></div>
+  </div>
 
 
   <div class="tiles" id="sTiles"></div>
@@ -2184,7 +2193,7 @@ h2.bgh{font-size:20px;line-height:28px;font-weight:600;margin:24px 0 12px}
 
 
   <div class="tiles" id="xTiles"></div>
-  <div class="panel"><h2>Допработы <span id="xCount"></span></h2><div class="seg" id="xSeg"></div><ul class="alerts" id="xMsg" hidden style="margin:8px 0"></ul><ul class="alerts" id="xMsg" hidden style="margin:8px 0"></ul><div class="wrap"><table id="xTable"></table></div></div>
+  <div class="panel"><h2>Допработы <span id="xCount"></span></h2><div class="seg" id="xSeg"></div><ul class="alerts" id="xMsg" hidden style="margin:8px 0"></ul><div class="wrap"><table id="xTable"></table></div></div>
 </section>
 
 <!-- ───────── АКТЫ ───────── -->
@@ -2254,7 +2263,7 @@ const SUB_VAT={"Подрядчик А":["22 %","общая система","с 0
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 
 // агрегаты по системам: доли из SYS_PROG × бюджет системы (демо), по позициям — реальные расценки
-const SYS = Object.keys(SYS_BUDGET).map(s=>{const b=SYS_BUDGET[s],[c,p]=SYS_PROG[s];return {s,b,client:b*c,sub:b*p,subPay:b*p*SUB_RATE[SYS_SUB[s]],who:SYS_SUB[s]}});
+const SYS = Object.keys(SYS_BUDGET).map(s=>{const b=SYS_BUDGET[s],[c,p]=SYS_PROG[s]||[0,0];return {s,b,client:b*c,sub:b*p,subPay:b*p*SUB_RATE[SYS_SUB[s]],who:SYS_SUB[s]}});
 const T_CONTRACT=sum(SYS,x=>x.b), T_CLIENT=sum(SYS,x=>x.client), T_SUB=sum(SYS,x=>x.sub), T_SUBPAY=sum(SYS,x=>x.subPay);
 const T_SKEW=sum(SYS,x=>Math.max(0,x.sub-x.client));
 const planMargin=.18 /* плановая маржинальность СМР из бюджета */, factMargin=1-T_SUBPAY/T_SUB;
@@ -2451,7 +2460,7 @@ function phone(){
   document.getElementById("pWho").innerHTML=SUBS.map(s=>`<option>${s}</option>`).join("");
   const upd=()=>{const r=rows[+sel.value];document.getElementById("pWho").value=r.who;
     const rest=r.qty-r.sub;document.getElementById("pRest").textContent=`По смете ${r.qty} ${r.unit} · принято ${r.sub} · остаток ${Math.max(0,rest).toFixed(rest%1?1:0)} ${r.unit}`;
-    const q=+document.getElementById("pQty").value||0;document.getElementById("pMoney").textContent=`× ${fmt(r.rate)} ₽ (расценка исполнителя) = ${fmt(q*r.rate)} ₽ · по смете ${fmt(q*r.ps)} ₽`;
+    const q=+document.getElementById("pQty").value||0;document.getElementById("pMoney").textContent=ROLE!=="director"?"":`× ${fmt(r.rate)} ₽ (расценка исполнителя) = ${fmt(q*r.rate)} ₽ · по смете ${fmt(q*r.ps)} ₽`;
     const w=document.getElementById("pWarn"),c=capCheck(r,q);w.hidden=c.lvl==="ok";w.textContent=c.msg;w.className="warnbox"+(c.lvl==="warn"?" soft":"");
     document.getElementById("pOk").hidden=true};
   sel.addEventListener("change",upd);document.getElementById("pQty").addEventListener("input",upd);
@@ -2467,6 +2476,21 @@ function phone(){
 function contractor(){
   const who=document.getElementById("cSel").value;
   const rs=rows.filter(r=>r.who===who);const ss=SYS.filter(x=>x.who===who);
+  if(ROLE==="pto"){
+    const counts=[["Позиций в смете",rs.length],["Систем",ss.length],["Актов",ACTS.filter(a=>a[1]===who).length],["Допработ",EXTRA.filter(x=>x.who===who).length]];
+    document.getElementById("cTiles").innerHTML=counts.map(([l,v])=>`<div class="tile"><div class="l">${l}</div><div class="v">${v}</div></div>`).join("");
+    document.getElementById("cTitle").textContent=who+" · объёмы";
+    const table=document.getElementById("cTable");
+    table.innerHTML='<tr><th>Шифр</th><th>Позиция</th><th class="n">По смете</th><th class="n">Сдано заказчику</th><th class="n">Принято у исполнителя</th></tr>';
+    for(const r of rs){
+      const tr=table.insertRow();
+      for(const text of [r.code,r.sys+" · "+r.name,r.qty+" "+r.unit,r.client,r.sub]){
+        const td=tr.insertCell();td.textContent=text;
+        if(td.cellIndex>1)td.className="n";
+      }
+    }
+    return;
+  }
   const closed=sum(ss,x=>x.sub),pay=sum(ss,x=>x.subPay),client=sum(ss,x=>x.client);
   const acted=ACTS.filter(a=>a[1]===who).reduce((s,a)=>s+a[4],0);const hold=acted*.05;
   const t=[["Принято у него (по сметным)",fmtM(closed),ss.map(x=>x.s).join(", "),""],["К оплате по его расценке",fmtM(pay),"средняя "+pct(SUB_RATE[who])+" от сметной",""],
@@ -2504,20 +2528,39 @@ function extra(){
   const late=EXTRA.filter(x=>x.st<3&&t743(x)[0]==="bad"), cl=sum(EXTRA,x=>x.cl), cost=sum(EXTRA,x=>x.sum);
   const hang=EXTRA.filter(x=>x.st<3), b30=hang.filter(x=>ago(x.d)<=30).length, b60=hang.filter(x=>ago(x.d)>30&&ago(x.d)<=60).length, b90=hang.filter(x=>ago(x.d)>60).length;
   const ch744=cl/T_CONTRACT;
-  document.getElementById("xTiles").innerHTML=[
+  document.getElementById("xTiles").innerHTML=(ROLE!=="director"?[["Выявлено",EXTRA.filter(x=>x.st===0).length,"",""],["Согласовано внутри",EXTRA.filter(x=>x.st===1).length,"",""],["У заказчика",out.length,"",""],["Принято",ok.length,"",""]]:[
    ["Без решения",fmt(sum(open,x=>x.sum))+" ₽",open.length+" поз. по цене субподрядчика · не попадут в акт","bad"],
    ["Выставлено заказчику",fmt(sum(out,x=>x.cl))+" ₽",out.length+" поз. · ждём ответа","warn"],
    ["Принято заказчиком (ДС)",fmt(sum(ok,x=>x.cl))+" ₽","ушло в версию сметы","ok"],
    ["Срок ст. 743 нарушен",late.length+" поз.",late.length?"не уведомлён или 10 дней без ответа":"все уведомлены вовремя",late.length?"bad":"ok"],
    ["Маржа на допработах",fmt(cl-cost)+" ₽",`заказчику ${fmt(cl)} − субам ${fmt(cost)} · ${pct((cl-cost)/cl)}`,""],
    ["Изменения к договору",(ch744*100).toLocaleString("ru-RU",{maximumFractionDigits:1})+" %",`из 10 % по ст. 744 · висят: до 30 дн. ${b30} · 30–60 ${b60} · > 60 ${b90}`,ch744>.08?"warn":""]
-  ].map(([l,v,d,c])=>`<div class="tile ${c}"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
+  ]).map(([l,v,d,c])=>`<div class="tile ${c}"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
   const F=window.X_FILTER??-1;
   const segs=[[-1,"Все"],[0,EX_ST[0]],[1,EX_ST[1]],[2,EX_ST[2]],[3,"Принято (ДС)"]];
   document.getElementById("xSeg").innerHTML=segs.map(([k,l])=>`<button type="button" data-k="${k}" class="${k===F?"on":""}">${l} <b>${k<0?EXTRA.length:EXTRA.filter(x=>x.st===k).length}</b></button>`).join("");
   document.querySelectorAll("#xSeg button").forEach(b=>b.addEventListener("click",()=>{window.X_FILTER=+b.dataset.k;extra()}));
   const list=EXTRA.map((x,i)=>({...x,i})).filter(x=>F<0||x.st===F);
   const pill=st=>`<span class="pill ${st<2?"bad":st===2?"warn":"ok"}">${EX_ST[st]}</span>`;
+  if(ROLE!=="director"){
+    document.getElementById("xCount").textContent=list.length+" из "+EXTRA.length;
+    const table=document.getElementById("xTable");
+    table.innerHTML="<tr><th>№</th><th>Дата</th><th>Что сделано</th><th>Система · исполнитель</th><th>Состояние</th></tr>";
+    for(const x of list){
+      const tr=table.insertRow();
+      const cell=(value,note)=>{
+        const td=tr.insertCell();td.textContent=value||"";
+        if(note){const small=document.createElement("div");small.className="who";small.textContent=note;td.append(small)}
+        return td;
+      };
+      cell("ДР-"+String(x.i+1).padStart(3,"0"));
+      cell(x.d);
+      cell(x.t,[x.init,x.inDog].filter(Boolean).join(" · "));
+      cell(x.sys,x.who);
+      cell().innerHTML=pill(x.st);
+    }
+    return;
+  }
   const NEXT=["Согласовать","Выставить заказчику","Принято заказчиком",""];
   const yes=(v,l)=>`<span class="pill ${v?"ok":"mut"}">${v?"✓":"—"} ${l}</span>`;
   document.getElementById("xTable").innerHTML=`<tr><th>№</th><th>Дата</th><th>Что сделано</th><th>Система · исполнитель</th><th class="n">Стоит нам</th><th class="n">Заказчику</th><th class="n">Маржа</th><th>Срок ст. 743</th><th>Согласие заказчика</th><th>Решение</th><th>Статус</th><th></th></tr>`+
@@ -2525,7 +2568,7 @@ function extra(){
      <td style="min-width:170px"><span class="pill ${t[0]}" style="white-space:normal">${t[1]}</span>${!x.notice&&x.st<3?`<div style="margin-top:4px"><button class="pri act-btn ntf-btn" type="button" data-i="${x.i}">Уведомить заказчика</button></div>`:""}</td>
      <td style="white-space:nowrap">${yes(x.y1,"объём")}<br>${yes(x.y2,"оплата")}</td>
      <td>${x.st<3?`<select class="dec-sel" style="max-width:170px" data-i="${x.i}" aria-label="Решение по допработе">${Object.entries(DEC_L).map(([k,l])=>`<option value="${k}"${x.dec===k?" selected":""}>${l}</option>`).join("")}</select>${x.dec?"":'<div class="who" style="color:var(--bad)">без решения — не в акте</div>'}`:DEC_L[x.dec]}</td>
-     <td>${pill(x.st)}<div class="who">${["у Берг М. С.","у ПТО","у заказчика","—"][x.st]}${x.st<3?" · "+(n>5?`<b style="color:var(--bad)">${n} дн.</b>`:n+" дн."):""}</div></td><td class="acts2">${x.st<3?`<button class="sec act-btn rev-btn" type="button" data-i="${x.i}">Уточнить</button>`:""}${NEXT[x.st]?`<button class="sec act-btn nx-btn" type="button" data-i="${x.i}">${NEXT[x.st]}</button>`:""}</td></tr>`}).join("")+
+     <td>${pill(x.st)}<div class="who">${["у руководителя","у ПТО","у заказчика","—"][x.st]}${x.st<3?" · "+(n>5?`<b style="color:var(--bad)">${n} дн.</b>`:n+" дн."):""}</div></td><td class="acts2">${x.st<3?`<button class="sec act-btn rev-btn" type="button" data-i="${x.i}">Уточнить</button>`:""}${NEXT[x.st]?`<button class="sec act-btn nx-btn" type="button" data-i="${x.i}">${NEXT[x.st]}</button>`:""}</td></tr>`}).join("")+
    `<tr class="tot"><td colspan="4">Итого по показанным</td><td class="n">${fmt(sum(list,x=>x.sum))}</td><td class="n">${fmt(sum(list,x=>x.cl))}</td><td class="n">${fmt(sum(list,x=>x.cl-x.sum))}</td><td colspan="5"></td></tr>`;
   const msg=(t,c="bad")=>{const m=document.getElementById("xMsg");m.innerHTML=`<li class="${c}">${t}</li>`;m.hidden=false};
   document.querySelectorAll("#xTable .rev-btn").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.i,x=EXTRA[i],td=document.getElementById("xs"+i);
@@ -2767,18 +2810,53 @@ function staff(){
 
 // ───────── личные кабинеты ─────────
 const ROLES={
-  director:{name:"Берг М. С.",role:"руководитель",home:"dashboard",tools:["dashboard","journal","contractors","staff","extra","acts","pay","forecast","estimate","ai"]},
-  pto:{name:"Костылева Е. Ю.",role:"ПТО",home:"journal",tools:["journal","contractors","staff","extra","acts","pay","estimate","ai"]},
-  foreman:{name:"Иванов А. В.",role:"прораб",home:"foreman",tools:["foreman","journal","extra"]},
+  director:{name:"Демо 01",role:"руководитель",home:"dashboard",tools:["dashboard","journal","contractors","staff","extra","acts","pay","forecast","estimate","ai"]},
+  pto:{name:"Демо 02",role:"ПТО",home:"journal",tools:["journal","contractors","staff","extra","acts"]},
+  foreman:{name:"Демо 03",role:"прораб",home:"foreman",tools:["foreman","journal","extra"]},
   sub:{name:"Подрядчик Б",role:"субподрядчик",home:"sub",tools:["sub"]},
   client:{name:"Монолит",role:"заказчик",home:"client",tools:["client"]},
 };
 const TOOL_LABEL={foreman:["Мой день",'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>'],sub:["Мои объёмы и акты",'<svg viewBox="0 0 24 24"><path d="M6 3h9l5 5v13H6z M14 3v6h6"/></svg>'],client:["Ход работ",'<svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l4-6 4 3 4-7"/></svg>']};
 let ROLE="director";
+// Представление учебных данных. При установке состав данных определяет viewFor на сервере.
+function applyWorkView(role){
+  const el=id=>document.getElementById(id);
+  const management=role==="director";
+  document.documentElement.dataset.viewer=role;
+  el("inbox").hidden=true;
+  el("xMsg").hidden=true;
+  el("pMoney").hidden=!management;
+  if(window.SMR&&!window.SMR.sample)return;
+  el("ruleSeg").closest(".panel").hidden=!management;
+  for(const p of document.querySelectorAll('#v-contractors .grid2,#v-staff > :not(.m-head,h1,#workHours),#v-contractors .subnav,[data-s="#ruleSeg"]')){
+    if(!management&&!p.hidden){p.dataset.managerPanel="";p.hidden=true}
+    if(management&&p.hasAttribute("data-manager-panel")){p.hidden=false;delete p.dataset.managerPanel}
+  }
+  el("cChain").closest(".panel").hidden=!management;
+  el("workHours").hidden=role!=="pto";
+  if(role==="pto"){
+    const table=el("workHours").querySelector("tbody");
+    table.replaceChildren();
+    STAFF.forEach(([name,,,hours,days])=>{
+      const row=table.insertRow();
+      for(const value of [name,days,hours]){
+        const cell=row.insertCell();
+        cell.textContent=value;
+        if(cell.cellIndex)cell.className="n";
+      }
+    });
+  }
+  if(management||role==="pto"){
+    if(el("cSel").value)contractor();
+    if(rows[+el("pPos").value])el("pQty").dispatchEvent(new Event("input"));
+  }
+  extra();
+}
 function setRole(r){
   dismissToast();
   ROLE=r; const R=ROLES[r];
-  document.querySelectorAll("[data-pilot-boss]").forEach(el=>el.hidden=!["director","pto"].includes(r));
+  applyWorkView(r);
+  document.querySelectorAll("[data-pilot-boss]").forEach(el=>el.hidden=r!=="director"&&(r!=="pto"||!!el.closest("#v-staff")));
   document.getElementById("whoName").firstChild.textContent=R.name; document.getElementById("whoRole").textContent=R.role;
   const nav=document.getElementById("nav");
   // пункты ролевых экранов добавляем в начало, остальные показываем/прячем
@@ -2809,7 +2887,7 @@ function foreman(){
   const sel=document.getElementById("fPos");sel.innerHTML=rows.map((r,i)=>`<option value="${i}">${r.code} · ${r.name.slice(0,44)}</option>`).join("");sel.value=rows.findIndex(r=>r.sys==="ККСС");
   const ss=document.getElementById("fSysSel");ss.innerHTML=Object.keys(SYS_BUDGET).map(s=>`<option>${s}</option>`).join("");
   const upd=()=>{if(!sel.value)return;const r=rows[+sel.value];ss.value=r.sys;const rest=r.qty-r.sub;document.getElementById("fRest").textContent=`По смете ${r.qty} ${r.unit} · принято ${r.sub} · остаток ${Math.max(0,rest).toFixed(rest%1?1:0)} ${r.unit}`;
-    const q=+document.getElementById("fQty").value||0;document.getElementById("fMoney").textContent=`${r.who} · × ${fmt(r.rate)} ₽ = ${fmt(q*r.rate)} ₽`;
+    const q=+document.getElementById("fQty").value||0;document.getElementById("fMoney").textContent=r.who;
     const w=document.getElementById("fWarn"),c=capCheck(r,q);w.hidden=c.lvl==="ok";w.textContent=c.msg;w.className="warnbox"+(c.lvl==="warn"?" soft":"");document.getElementById("fOk").hidden=true};
   sel.addEventListener("change",upd);document.getElementById("fQty").addEventListener("input",upd);upd();
   const table=()=>{document.getElementById("fToday").innerHTML=`<tr><th>Время</th><th>Позиция</th><th>Система</th><th class="n">Объём</th><th>Исполнитель</th><th>Статус</th></tr>`+TODAY.map(x=>`<tr><td class="n" style="text-align:left">${x.t}</td><td>${x.code!=="—"?x.code+" · ":""}${x.name}</td><td>${x.sys}</td><td class="n">${x.qty}</td><td>${x.who}${x.worker?" · "+bgEsc(x.worker):""}</td><td>${x.st==="sent"?'<span class="pill ok">в журнале</span>':x.st==="queue"?'<span class="pill queue">ожидает сети</span>':x.st==="adv"?'<span class="pill warn">ожидает сдачи</span>':'<span class="pill warn">допработа · на решении</span>'}</td></tr>`).join("");
@@ -2843,7 +2921,7 @@ function crewHours(){
   document.getElementById("hSave").onclick=()=>{const miss=hs().filter(x=>!x.value).length,w=document.getElementById("hWarn"),o=document.getElementById("hOk");
     if(miss){w.hidden=false;o.hidden=true;w.textContent=`Не отправлено: у ${miss} чел. не выбрана система. Час без системы не сохраняется.`;return}
     const by={};hs().forEach((x,i)=>by[x.value]=(by[x.value]||0)+(+hh()[i].value||0));const tot=Object.values(by).reduce((a,b)=>a+b,0);
-    w.hidden=true;o.hidden=false;o.textContent=`Отправлено ${tot} ч: `+Object.entries(by).map(([k,v])=>`${k} ${v} ч · ${fmt(v*HOUR_FULL)} ₽`).join("; ")+" — в себестоимость систем.";
+    w.hidden=true;o.hidden=false;o.textContent=`Отправлено ${tot} ч: `+Object.entries(by).map(([k,v])=>`${k} ${v} ч`).join(", ")+".";
     send("pto",`Часы бригады 1 за 02.11: ${tot} ч — `+Object.entries(by).map(([k,v])=>`${k} ${v} ч`).join(", "),"staff");};
 }
 // субподрядчик
@@ -2999,7 +3077,7 @@ const DEMO_CODE="2026";
 const LOCKED=["director","pto"];
 let UNLOCKED=false;
 const OUTBOX=[]; // кто → кому, что, куда ведёт
-const ROLE_ADDR={director:"Руководитель · Берг М. С.",pto:"ПТО · Костылева Е. Ю.",foreman:"Прораб · Иванов А. В.",sub:"Подрядчик Б",client:"Заказчик · Монолит"};
+const ROLE_ADDR={director:"Руководитель · Демо 01",pto:"ПТО · Демо 02",foreman:"Прораб · Демо 03",sub:"Подрядчик Б",client:"Заказчик · Монолит"};
 const ROLE_RU={director:"Руководитель",pto:"ПТО",foreman:"Прораб",sub:"Субподрядчик",client:"Заказчик"};
 // to: роль или массив ролей; ext — субподрядчик без демо-кабинета (label — его имя)
 function send(to,what,link,label){
@@ -3042,10 +3120,11 @@ document.addEventListener("keydown",event=>{
 });
 let INBOX_TAB="in";
 function bell(){
-  const n=OUTBOX.filter(x=>x.to===ROLE&&!x.read).length, b=document.getElementById("bellN");
+  const visible=OUTBOX.filter(x=>!["foreman","pto"].includes(ROLE)||!/[₽]|зарплат|оклад|марж|бюджет|оплат|преми|платёж|расценк|стоимост/i.test(x.what));
+  const n=visible.filter(x=>x.to===ROLE&&!x.read).length, b=document.getElementById("bellN");
   b.textContent=n; b.hidden=!n;
   const box=document.getElementById("inbox"); if(box.hidden) return;
-  const L=INBOX_TAB==="in"?OUTBOX.filter(x=>x.to===ROLE):OUTBOX.filter(x=>x.from===ROLE);
+  const L=INBOX_TAB==="in"?visible.filter(x=>x.to===ROLE):visible.filter(x=>x.from===ROLE);
   box.innerHTML=`<div class="tabs"><button type="button" data-t="in" class="${INBOX_TAB==="in"?"on":""}">Входящие ${n?`<b>${n}</b>`:""}</button><button type="button" data-t="out" class="${INBOX_TAB==="out"?"on":""}">Отправлено</button></div>`+
    (L.length?L.map((x,i)=>`<div class="it${INBOX_TAB==="in"&&!x.read?" new":""}"><small>${x.t} · ${INBOX_TAB==="in"?"от: "+ROLE_ADDR[x.from]:"кому: "+x.label}</small>${x.what}${INBOX_TAB==="in"&&x.link?`<div><button type="button" class="sec act-btn ib-go" data-i="${OUTBOX.indexOf(x)}">Открыть</button></div>`:""}</div>`).join(""):`<div class="it">${INBOX_TAB==="in"?"Нет входящих":"Нет отправленных"}</div>`);
   box.querySelectorAll(".tabs button").forEach(t=>t.addEventListener("click",e=>{e.stopPropagation();INBOX_TAB=t.dataset.t;bell()}));
@@ -3072,15 +3151,15 @@ function gate(){
   if(navigator.webdriver&&!q.has("gate")){UNLOCKED=true;lockMarks();return} // автотесты и скриншоты — без экрана входа
   const g=document.getElementById("gate");
   const ok='<svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>';
-  const GATE_INFO={director:["БМ","hsl(19,100%,45%)","Деньги, маржа и решения"],pto:["КЕ","hsl(210,55%,42%)","Журнал КС, акты, допработы"],foreman:["ИА","hsl(150,40%,34%)","Объёмы и часы бригады за день"],sub:["ПБ","hsl(265,30%,46%)","Свои объёмы, акты и оплаты"],client:["М","hsl(200,8%,35%)","Ход работ и уведомления"]};
+  const GATE_INFO={director:["РК","hsl(19,100%,45%)","Экономика объекта и решения"],pto:["ПТ","hsl(210,55%,42%)","Журнал КС, акты, допработы"],foreman:["ПР","hsl(150,40%,34%)","Объёмы и часы бригады за день"],sub:["ПБ","hsl(265,30%,46%)","Свои объёмы, акты и оплаты"],client:["М","hsl(200,8%,35%)","Ход работ и уведомления"]};
   g.innerHTML=`<aside class="gside"><div><div class="gbrand"><i>СК</i>СМР·КОНТРОЛЬ</div><div class="gproj">Публицист 11 · АСТЭКС → Монолит</div></div>
    <h1>Деньги объекта — по каждой позиции</h1>
-   <ul><li>${ok}<span>Сдано → заактировано → оплачено</span></li><li>${ok}<span>Субподрядчику не закрыть больше, чем принял заказчик</span></li><li>${ok}<span>Каждый видит только своё: роли и права разделены</span></li></ul>
+   <ul><li>${ok}<span>Сдано → заактировано → оплачено</span></li><li>${ok}<span>Общий остаток для подрядчиков и штатных монтажников</span></li><li>${ok}<span>Проверьте задачи каждого участника</span></li></ul>
    <div class="gfoot">Демо-версия. Данные условные, отправки между ролями имитируются.</div></aside>
    <div class="gmain"><div class="gbox"><h2>Кто входит?</h2><p class="gsub">Руководитель и ПТО входят по коду</p>
    <div class="groles" role="list">${Object.entries(ROLES).map(([k,v])=>{const [ini,col,what]=GATE_INFO[k];return `<button type="button" role="listitem" data-role="${k}"><span class="gav" style="background:${col}">${ini}</span><span class="gtx"><span class="gt1"><b>${ROLE_RU[k]}</b><span>${v.name}</span></span><span class="gt2">${what}</span></span><span class="gend">${LOCKED.includes(k)?'<span class="glock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><em style="font-style:normal">код</em></span>':''}<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>`}).join("")}</div>
    <div class="gcode" hidden><label for="gCode" id="gLbl">Код доступа</label><div class="qrow"><input id="gCode" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="••••"><button class="pri" id="gGo" type="button">Войти</button></div><div class="warnbox" id="gErr" hidden>Неверный код. Без кода доступны кабинеты заказчика, субподрядчика и прораба.</div></div>
-   <p class="gnote">В демо код проверяется в браузере. В рабочей платформе — логин, пароль и двухфакторная проверка, права каждой роли проверяет сервер.</p></div></div>`;
+   <p class="gnote">В демо код проверяется в браузере. В установленной программе права проверяет сервер. Используйте в демо только учебные данные.</p></div></div>`;
   g.hidden=false; document.body.classList.add("gated");
   let pick=null;
   const enter=r=>{g.hidden=true;document.body.classList.remove("gated");lockMarks();setRole(r);location.hash="#"+ROLES[r].home;bell();pinRole(r)};
@@ -3129,7 +3208,7 @@ function addExtraFrom(r,q,sys){
   const sumv=Math.round(q*r.rate);
   EXTRA.push({t:`Сверх сметы: ${r.code} · ${r.name.slice(0,48)}, ${q} ${r.unit}`,who:r.who,sys:sys||r.sys,sum:sumv,cl:Math.round(sumv*1.12),st:0,d:"05.11",init:"прораб · на объекте",inDog:"уточнить",notice:null,ans:"",y1:false,y2:false,dec:""});
   extra();tiles();
-  send(["director","pto"],`Прораб: допработа ДР-${String(EXTRA.length).padStart(3,"0")} — ${r.code}, ${q} ${r.unit}, ≈ ${fmt(sumv)} ₽ по цене субподрядчика. Нужно решение и уведомление заказчика`,"extra");
+  send(["director","pto"],`Прораб: допработа ДР-${String(EXTRA.length).padStart(3,"0")} — ${r.code}, ${q} ${r.unit}. Нужно решение и уведомление заказчика`,"extra");
 }
 function uxInit(){folds();subnavs();inboxInit();actBars();lockMarks();bell();gate()}
 /*PLUS-JS*/
@@ -3247,7 +3326,7 @@ function digestData(){
    ["Решить на этой неделе","1) придержать оплату по ККСС до сдачи заказчику; 2) решение по допработам; 3) отметка системы в часах прораба."],
   ];
 }
-function digest(){document.getElementById("pDigest").innerHTML=`<p class="dhead">Публицист 11 · неделя с 02.11.2026 · для Берга М. С.</p>`+digestData().map(([h,t])=>`<p><b>${h}.</b> ${t}</p>`).join("")}
+function digest(){document.getElementById("pDigest").innerHTML=`<p class="dhead">Публицист 11 · неделя с 02.11.2026 · для руководителя</p>`+digestData().map(([h,t])=>`<p><b>${h}.</b> ${t}</p>`).join("")}
 function digestDocx(){
   if(!window.docx){toast("Нет библиотеки Word","Проверьте интернет и нажмите ещё раз.");return}
   const D=window.docx,F="Times New Roman",P=(t,o={})=>new D.Paragraph({spacing:{after:o.a||120},alignment:o.c?D.AlignmentType.CENTER:D.AlignmentType.JUSTIFIED,children:[].concat(t).map(x=>typeof x==="string"?new D.TextRun({text:x,font:F,size:o.sz||24,bold:!!o.b}):x)});
@@ -4146,15 +4225,21 @@ function mountSmrDistribution(journalView) {
     render(record, true);
     const entry = document.createElement("li");
     const dates = dateRu(record.from) + " – " + dateRu(record.to);
-    entry.textContent = dates + " · закрыто " + quantity(record.total) + " на " + money(record.cost);
+    const finance = text => {
+      const span=document.createElement("span");
+      span.className="dist-finance";
+      span.textContent=text;
+      return span;
+    };
+    entry.append(dates + " · закрыто " + quantity(record.total),finance(" на " + money(record.cost)));
     const basis = document.createElement("p");
     basis.textContent = "План — " + quantity(record.plan) + " · чек-лист — " + quantity(record.check)
-      + (record.signed === null ? " · " + waiting : " · подписано с начала работ — " + quantity(record.signed))
-      + " · бюджет на закрытый объём — " + money(record.planned);
+      + (record.signed === null ? " · " + waiting : " · подписано с начала работ — " + quantity(record.signed));
+    basis.append(finance(" · бюджет на закрытый объём — " + money(record.planned)));
     const detail = document.createElement("p");
-    detail.textContent = record.lines.filter(line => line.qty).map(line =>
-      line.name + " — " + quantity(line.qty) + " × " + money(line.rate) + "/м"
-    ).join(" · ");
+    record.lines.filter(line=>line.qty).forEach((line,i)=>{
+      detail.append((i?" · ":"")+line.name+" — "+quantity(line.qty),finance(" × "+money(line.rate)+"/м"));
+    });
     entry.append(basis, detail);
     byId("History").querySelector("ol").prepend(entry);
     byId("History").hidden = false;
@@ -4396,9 +4481,10 @@ mountSmrDistribution(document.getElementById("v-journal"));
       if (!headers) return;
       const labels = [...headers.cells].map(text);
       const boss = !demo && labels.length === 9;
-      const status = demo ? 10 : labels.indexOf("Состояние");
+      const detailed = demo && labels.length > 5;
+      const status = detailed ? 10 : labels.indexOf("Состояние");
       if (status < 0) return;
-      const cost = demo || boss ? 4 : labels.findIndex(x => x.includes("₽"));
+      const cost = detailed || boss ? 4 : labels.findIndex(x => x.includes("₽"));
       for (const row of body) {
         if (row.classList.contains("tot")) {
           const names = ["","Стоит нам, ₽","Заказчику, ₽","Маржа, ₽"];
@@ -4416,7 +4502,7 @@ mountSmrDistribution(document.getElementById("v-journal"));
         const badge = cells[status].querySelector(".pill");
         const job = cells[demo ? 2 : 1];
         const sys = cells[demo ? 3 : 2];
-        const who = demo ? text(sys.querySelector(".who")) : boss ? text(cells[3]) : "";
+        const who = demo ? text(sys.querySelector(".who")) : boss || labels[3]==="Исполнитель" ? text(cells[3]) : "";
         const sum = cost < 0 ? "" : text(demo ? cells[cost].querySelector("span") : cells[cost]);
         const opener = node("button", "mx-summary");
         opener.type = "button";
@@ -4444,7 +4530,7 @@ mountSmrDistribution(document.getElementById("v-journal"));
             const original = node("span", "mx-original");
             original.append(...cell.childNodes);
             cell.append(original, opener);
-          } else if ((demo && i === 1) || cell === sys || (boss && i===3)) {
+          } else if ((demo && i === 1) || cell === sys || (!demo && labels[i]==="Исполнитель")) {
             cell.classList.add("mx-repeat");
           } else if (cell === job || cell===cells[status]) {
             // Заголовок и состояние уже выведены в сводке.
